@@ -16,7 +16,7 @@
 [![Languages](https://img.shields.io/badge/UI%20Languages-7%20(EN%2FRU%2FDE%2FIT%2FZH%2FHI%2FAR)-64748b?style=flat-square)](#key-capabilities-v220)
 [![License](https://img.shields.io/badge/Community-Free%20Forever-16a34a?style=flat-square)](EULA.md)
 
-[Live Website](https://greeds74.github.io/plclogic-community/) · [Screenshots](#live-screenshots) · [English](#overview) · [Русская версия](#обзор) · [Downloads (`v2.2.0`)](#downloads-v220) · [Quick Start](#quick-start)
+[Live Website](https://greeds74.github.io/plclogic-community/) · [Screenshots](#live-screenshots) · [What is LC-RTX?](LC_RTX_OVERVIEW.md) · [English](#overview) · [Русская версия](#обзор) · [Downloads (`v2.2.0`)](#downloads-v220) · [Quick Start](#quick-start)
 
 </div>
 
@@ -107,6 +107,9 @@ flowchart LR
 
 **PLCLogic LC-RTX & VectorWorX32 SCADA (Community Edition v2.2.0, `x86_64`)** is a self-contained industrial automation workbench combining a clean-room **STEP 7 v5.x (MC7) SoftPLC** and an integrated **HTML5 Web SCADA / HMI Studio** in a ready-to-run **VirtualBox `.ova`** appliance and **Docker** image.
 
+### What Is LC-RTX?
+**LC-RTX** is an independent **SoftPLC runtime** that executes native compiled **SIMATIC STEP 7 v5.x (`.MC7`)** machine code directly on Linux (`x86_64`) — not a browser ladder simulator, not a `PLCSIM` wrapper, and not a script transpiler. To `SIMATIC Manager`, it appears as a standard **`WinLC RTX`** station over `S7comm` (`TCP :102`) with block download/upload, `RUN/STOP` control, and live online monitoring ("glasses"). It runs deterministic `OB1 / OB35 / OB100` cycles with native **`SFB 58 (TCONT_CP)`** and **`SFB 206 (PROC_C)`**, parses hardware topology straight from STEP 7 `SDB` blocks (`PROFINET RT` in `.ova` Bridged mode), and couples cleanly to `VectorWorX32` over unlimited local **`SoftBus (127.0.0.1:102)`**. For a deeper architectural breakdown (including a comparison with `PLCSIM` and hardware S7 CPUs), see [`LC_RTX_OVERVIEW.md`](LC_RTX_OVERVIEW.md).
+
 ### Key Capabilities (`v2.2.0`)
 - **Clean-Room STEP 7 v5.x SoftPLC (`LC-RTX-H`)**:
   - Executes standard SIMATIC STEP 7 v5.x (`.MC7`) blocks (`OB1`, `OB35`, `OB100`, `FC`, `FB`, `DB`, `SFB`, `SFC`) over `S7comm` (`ISO-on-TCP :102`), including online monitoring and block download/upload directly from SIMATIC Manager.
@@ -146,6 +149,7 @@ Download binaries and checksums from the GitHub Releases page:
 | `plclogic-lcrtx-community-docker-2.2.0.tar.gz` | `49.18 MiB` | Docker OCI (`linux/amd64`) | Unprivileged container (`S7comm :102`, `Modbus TCP :502`, `HTTP :80 → HTTPS :443`) |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | — | Text | SHA-256 verification checksums |
 | [`QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md) | — | Markdown | Step-by-step installation & PID demo walkthrough (EN / RU) |
+| [`LC_RTX_OVERVIEW.md`](LC_RTX_OVERVIEW.md) | — | Markdown | Technical overview: what LC-RTX is, MC7 VM, SDB PROFINET & SoftBus (EN / RU) |
 
 ```text
 eade8282736000b52689fc689850078b7de3c6ca00c23b0f7d7166cfa9ab145f  PLCLogic_Community_v2.2.0_x86_64.ova
@@ -206,6 +210,9 @@ Short technical walkthrough videos (setup, first-boot login, `.migpkg` import, l
 
 **PLCLogic LC-RTX & VectorWorX32 SCADA (Community Edition v2.2.0, `x86_64`)** — готовый программно-аппаратный стенд промышленной автоматизации, объединяющий clean-room SoftPLC уровня **STEP 7 v5.x (MC7)** (`LC-RTX-H`) и встроенную **Web SCADA / HMI-студию `VectorWorX32`** в виде образа **VirtualBox (`.ova`)** и **Docker-контейнера**.
 
+### Что такое LC-RTX?
+**LC-RTX** — это независимый **SoftPLC-рантайм**, который напрямую исполняет скомпилированный машинный байткод **SIMATIC STEP 7 v5.x (`.MC7`)** на Linux (`x86_64`) — это не браузерный симулятор, не обёртка над `PLCSIM` и не транслятор логики в скрипты. Для `SIMATIC Manager` узел виден как стандартная станция **`WinLC RTX`** по `S7comm` (`TCP :102`) с загрузкой/выгрузкой блоков, управлением `RUN/STOP` и онлайн-мониторингом «в очках». Ядро выполняет циклы `OB1 / OB35 / OB100` с нативными **`SFB 58 (TCONT_CP)`** и **`SFB 206 (PROC_C)`**, читает топологию напрямую из системных блоков **`SDB`** (`PROFINET RT` в режиме Bridged `.ova`) и связано с `VectorWorX32` по безлимитной локальной шине **`SoftBus (127.0.0.1:102)`**. Подробный архитектурный разбор и сравнение с `PLCSIM` и аппаратными ПЛК S7 вынесены в [`LC_RTX_OVERVIEW.md`](LC_RTX_OVERVIEW.md#русская-версия).
+
 ### Основные возможности (`v2.2.0`)
 - **SoftPLC стандарта STEP 7 v5.x (`LC-RTX-H`)**:
   - Нативное исполнение байткода `.MC7` (`OB1`, `OB35`, `OB100`, `FC`, `FB`, `DB`, `SFB`, `SFC`) по `S7comm` (`TCP :102`), включая загрузку/выгрузку блоков и онлайн-мониторинг из SIMATIC Manager.
@@ -224,6 +231,7 @@ Short technical walkthrough videos (setup, first-boot login, `.migpkg` import, l
 ### Ссылки и обратная связь
 - **Сайт проекта (EN / RU):** **[https://greeds74.github.io/plclogic-community/?lang=ru](https://greeds74.github.io/plclogic-community/?lang=ru)**
 - **Инструкция по установке и запуску демо:** [`QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md)
+- **Технический обзор LC-RTX (EN / RU):** [`LC_RTX_OVERVIEW.md`](LC_RTX_OVERVIEW.md#русская-версия)
 - **Загрузка образов (`v2.2.0`):** **[GitHub Releases `v2.2.0`](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0)** + [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - **Обратная связь:** **[GitHub Issues](https://github.com/Greeds74/plclogic-community/issues)** (ошибки) · **[GitHub Discussions](https://github.com/Greeds74/plclogic-community/discussions)** (вопросы и идеи)
 

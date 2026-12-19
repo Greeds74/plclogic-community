@@ -582,6 +582,65 @@
       color: var(--link);
     }
 
+    /* ── LC-RTX Concept Grid (SIOS) ── */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .concept-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--petrol);
+      padding: 14px 16px;
+    }
+    .concept-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--petrol-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .concept-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .concept-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+    .concept-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .concept-foot a {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--petrol-dark);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .concept-foot a:hover {
+      text-decoration: underline;
+    }
+
     /* ── Architecture Sheet (DIN) ── */
     .din-sheet {
       background: #FFFFFF;
@@ -907,6 +966,7 @@
     @media (max-width: 1024px) {
       .nav-links { display: none; }
       .hero-grid,
+      .concept-grid,
       .qs-grid,
       .docs-grid {
         grid-template-columns: 1fr;
@@ -1244,6 +1304,33 @@
           Field communication passes through the 64-byte Community quota boundary. Internal coupling between the MC7 engine and VectorWorX32 SCADA uses local SoftBus (127.0.0.1:102) with no byte limit.
         </p>
 
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag" data-i18n="con_1_k">01 · MC7 SOFTPLC</div>
+            <h3 data-i18n="con_1_t">Native STEP 7 Bytecode — Not a Simulator</h3>
+            <p data-i18n="con_1_p">Executes compiled STEP 7 v5.x (.MC7) blocks directly on Linux (x86_64). Connects to SIMATIC Manager as WinLC RTX over TCP :102 with block download/upload, RUN/STOP control, and live LAD/CFC monitoring.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag" data-i18n="con_2_k">02 · OB1 / OB35 &amp; SFB 58</div>
+            <h3 data-i18n="con_2_t">Deterministic Scan &amp; Built-In PID Blocks</h3>
+            <p data-i18n="con_2_p">Runs OB100 startup, OB1 cyclic scan, and OB35 (100 ms) interrupts with full Big-Endian S7 memory (I/Q/M/DB/L/T/C), native SFB 58 (TCONT_CP) PID/PWM with auto-tuning, and SFB 206 (PROC_C) plant model.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag" data-i18n="con_3_k">03 · SDB &amp; FIELDBUS</div>
+            <h3 data-i18n="con_3_t">Real Field Protocols from HW Config</h3>
+            <p data-i18n="con_3_p">Supports S7comm (:102), Modbus TCP/RTU (:502), and L2 PROFINET IO RT (0x8892 in .ova Bridged mode) configured directly from STEP 7 SDB blocks under a strict Zero-Invention .scp polling perimeter.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag" data-i18n="con_4_k">04 · SOFTBUS &amp; SCADA</div>
+            <h3 data-i18n="con_4_t">Co-Located VectorWorX32 HTML5 Runtime</h3>
+            <p data-i18n="con_4_p">SoftPLC and browser SCADA share one node over unlimited local SoftBus (127.0.0.1:102). The DB inspector decodes member types straight from .MC7 descriptors with 100 ms historical trends and honest hex fallback.</p>
+          </div>
+        </div>
+        <div class="concept-foot">
+          <span data-i18n="con_more_t">Detailed technical breakdown: PLCSIM vs LC-RTX vs hardware S7 CPUs, MC7 VM internals, SDB PROFINET, and SoftBus architecture.</span>
+          <a href="https://github.com/Greeds74/plclogic-community/blob/main/LC_RTX_OVERVIEW.md" data-i18n="con_more_a">LC_RTX_OVERVIEW.md -&gt;</a>
+        </div>
+
         <div class="din-sheet">
           <svg viewBox="0 0 980 296" role="img" aria-label="PLCLogic LC-RTX v2.2.0 System Architecture">
             <defs>
@@ -1559,6 +1646,13 @@ docker compose up -d</pre>
                 </span>
                 <span class="link-arrow">-&gt;</span>
               </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/blob/main/LC_RTX_OVERVIEW.md">
+                <span>
+                  <strong data-i18n="lk_ov_t">LC-RTX Technical Overview (EN / RU)</strong>
+                  <span class="desc" data-i18n="lk_ov_d">What LC-RTX is, MC7 VM execution, SDB PROFINET, and SoftBus architecture</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
               <a class="link-item" href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">
                 <span>
                   <strong data-i18n="lk_rel_t">GitHub Releases — v2.2.0</strong>
@@ -1612,6 +1706,7 @@ docker compose up -d</pre>
         <div class="foot-links">
           <a href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">Releases v2.2.0</a>
           <a href="https://github.com/Greeds74/plclogic-community/blob/main/QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md">QuickStart</a>
+          <a href="https://github.com/Greeds74/plclogic-community/blob/main/LC_RTX_OVERVIEW.md">LC-RTX Overview</a>
           <a href="https://github.com/Greeds74/plclogic-community/blob/main/EULA.md">EULA</a>
           <a href="https://github.com/Greeds74/plclogic-community/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
           <a href="https://github.com/Greeds74/plclogic-community/issues">Issues</a>
@@ -1782,6 +1877,20 @@ docker compose up -d</pre>
           sp_17_n: "VirtualBox .ova (2 vCPU, 2 GB RAM, ~1 GB host disk / 16 GB thin, VirtualBox 6.1/7.x) and unprivileged Docker OCI image (posix_only).",
           arch_title: "System Architecture",
           arch_lead: "Field communication passes through the 64-byte Community quota boundary. Internal coupling between the MC7 engine and VectorWorX32 SCADA uses local SoftBus (127.0.0.1:102) with no byte limit.",
+          con_1_k: "01 · MC7 SOFTPLC",
+          con_1_t: "Native STEP 7 Bytecode — Not a Simulator",
+          con_1_p: "Executes compiled STEP 7 v5.x (.MC7) blocks directly on Linux (x86_64). Connects to SIMATIC Manager as WinLC RTX over TCP :102 with block download/upload, RUN/STOP control, and live LAD/CFC monitoring.",
+          con_2_k: "02 · OB1 / OB35 & SFB 58",
+          con_2_t: "Deterministic Scan & Built-In PID Blocks",
+          con_2_p: "Runs OB100 startup, OB1 cyclic scan, and OB35 (100 ms) interrupts with full Big-Endian S7 memory (I/Q/M/DB/L/T/C), native SFB 58 (TCONT_CP) PID/PWM with auto-tuning, and SFB 206 (PROC_C) plant model.",
+          con_3_k: "03 · SDB & FIELDBUS",
+          con_3_t: "Real Field Protocols from HW Config",
+          con_3_p: "Supports S7comm (:102), Modbus TCP/RTU (:502), and L2 PROFINET IO RT (0x8892 in .ova Bridged mode) configured directly from STEP 7 SDB blocks under a strict Zero-Invention .scp polling perimeter.",
+          con_4_k: "04 · SOFTBUS & SCADA",
+          con_4_t: "Co-Located VectorWorX32 HTML5 Runtime",
+          con_4_p: "SoftPLC and browser SCADA share one node over unlimited local SoftBus (127.0.0.1:102). The DB inspector decodes member types straight from .MC7 descriptors with 100 ms historical trends and honest hex fallback.",
+          con_more_t: "Detailed technical breakdown: PLCSIM vs LC-RTX vs hardware S7 CPUs, MC7 VM internals, SDB PROFINET, and SoftBus architecture.",
+          con_more_a: "LC_RTX_OVERVIEW.md ->",
           dl_title: "Downloads & Commissioning",
           dl_lead: "Binary artifacts are published on GitHub Releases. Verify the SHA-256 checksum against SHA256SUMS.txt before importing into VirtualBox or loading into Docker.",
           dl_th_file: "Release File",
@@ -1844,6 +1953,8 @@ docker compose up -d</pre>
           res_head: "Project Documents & Channels",
           lk_qs_t: "QuickStart Guide (EN / RU)",
           lk_qs_d: "Step-by-step setup for VirtualBox, Docker, and STEP 7 connection",
+          lk_ov_t: "LC-RTX Technical Overview (EN / RU)",
+          lk_ov_d: "What LC-RTX is, MC7 VM execution, SDB PROFINET, and SoftBus architecture",
           lk_rel_t: "GitHub Releases — v2.2.0",
           lk_rel_d: "Download .ova, Docker tarball, and SHA256SUMS.txt",
           lk_iss_t: "Issue Tracker",
@@ -1952,6 +2063,20 @@ docker compose up -d</pre>
           sp_17_n: "Образ VirtualBox .ova (2 vCPU, 2 ГБ ОЗУ, ~1 ГБ на диске / 16 ГБ thin, VirtualBox 6.1/7.x) и непривилегированный контейнер Docker OCI (posix_only).",
           arch_title: "Архитектура системы",
           arch_lead: "Внешний обмен с полем проходит через границу квоты 64 байта. Внутренняя связь между ядром MC7 и VectorWorX32 SCADA идёт по локальной шине SoftBus (127.0.0.1:102) без ограничения объёма.",
+          con_1_k: "01 · MC7 SOFTPLC",
+          con_1_t: "Нативный байткод STEP 7, а не симулятор",
+          con_1_p: "Исполняет скомпилированные блоки STEP 7 v5.x (.MC7) прямо на Linux (x86_64). Виден в SIMATIC Manager как WinLC RTX по TCP :102 — с загрузкой/выгрузкой блоков, RUN/STOP и живым мониторингом LAD/CFC.",
+          con_2_k: "02 · OB1 / OB35 И SFB 58",
+          con_2_t: "Детерминированный цикл и встроенный ПИД",
+          con_2_p: "Выполняет OB100, цикл OB1 и прерывание OB35 (100 мс) со строгой Big-Endian памятью S7 (I/Q/M/DB/L/T/C), нативным ПИД/ШИМ SFB 58 (TCONT_CP) с автонастройкой и моделью объекта SFB 206 (PROC_C).",
+          con_3_k: "03 · SDB И ПОЛЕВАЯ ШИНА",
+          con_3_t: "Полевые протоколы из HW Config",
+          con_3_p: "Поддерживает S7comm (:102), Modbus TCP/RTU (:502) и L2 PROFINET IO RT (0x8892 в режиме Bridged .ova), настраиваемые напрямую из блоков SDB проекта STEP 7 в строгом периметре Zero-Invention .scp.",
+          con_4_k: "04 · SOFTBUS И SCADA",
+          con_4_t: "Единый узел с VectorWorX32 HTML5 SCADA",
+          con_4_p: "SoftPLC и браузерная SCADA связаны по безлимитной шине SoftBus (127.0.0.1:102). Инспектор DB декодирует типы и смещения прямо из дескрипторов .MC7 с трендами 100 мс и честным HEX-режимом.",
+          con_more_t: "Подробный разбор: сравнение PLCSIM / LC-RTX / аппаратных ЦПУ S7, устройство ВМ MC7, SDB PROFINET и шины SoftBus.",
+          con_more_a: "LC_RTX_OVERVIEW.md ->",
           dl_title: "Загрузка и ввод в работу",
           dl_lead: "Бинарные файлы опубликованы в разделе GitHub Releases. Перед импортом в VirtualBox или загрузкой в Docker проверьте контрольную сумму SHA-256 по файлу SHA256SUMS.txt.",
           dl_th_file: "Файл релиза",
@@ -2014,6 +2139,8 @@ docker compose up -d</pre>
           res_head: "Документы и каналы проекта",
           lk_qs_t: "Руководство быстрого старта (EN / RU)",
           lk_qs_d: "Пошаговый запуск в VirtualBox, Docker и подключение STEP 7",
+          lk_ov_t: "Технический обзор LC-RTX (EN / RU)",
+          lk_ov_d: "Что такое LC-RTX, устройство ВМ MC7, SDB PROFINET и шина SoftBus",
           lk_rel_t: "GitHub Releases — v2.2.0",
           lk_rel_d: "Скачивание .ova, архива Docker и SHA256SUMS.txt",
           lk_iss_t: "Трекер задач (Issues)",
