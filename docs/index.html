@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCLogic LC-RTX &amp; VectorWorX32 SCADA — Community Edition v2.2.0</title>
+  <meta name="description" content="Independent STEP 7 v5.x (MC7) SoftPLC and HTML5 Web SCADA. Technical documentation and downloads for Community Edition v2.2.0 (VirtualBox .ova and Docker linux/amd64).">
+  <meta property="og:url" content="https://greeds74.github.io/plclogic-community/">
+  <meta property="og:title" content="PLCLogic LC-RTX &amp; VectorWorX32 SCADA — Community Edition v2.2.0">
+  <meta property="og:description" content="STEP 7 v5.x (MC7) SoftPLC with built-in SFB 58 PID/PWM and browser-based Web SCADA. Free Community build without dongle.">
+  <meta property="og:image" content="https://greeds74.github.io/plclogic-community/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://greeds74.github.io/plclogic-community/assets/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000028'/%3E%3Crect width='32' height='4' fill='%23009999'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EPL%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #000028;
+      --navy-soft: #101638;
+      --petrol: #009999;
+      --petrol-dark: #007A7A;
+      --link: #006B6B;
+      --petrol-tint: #E9F6F6;
+      --bg-white: #FFFFFF;
+      --bg-alt: #F3F5F7;
+      --bg-head: #EBEEF2;
+      --border: #CFD6DE;
+      --border-strong: #B6C0CC;
+      --border-light: #DFE4EA;
+      --ink: #000028;
+      --text: #222B35;
+      --muted: #576370;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --mono: Consolas, "Cascadia Mono", "Liberation Mono", monospace;
+      --maxw: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg-white);
+      overflow-x: clip;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .mono { font-family: var(--mono); }
+    code {
+      font-size: 12.5px;
+      background: #EDF1F4;
+      color: #000028;
+      padding: 1px 4px;
+      border: 1px solid #DCE2E8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Top Masthead ── */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--navy);
+      border-bottom: 3px solid var(--petrol);
+    }
+    .mast-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-word {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 18px;
+      background: #485070;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #CFD6E6;
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #D8DEEC;
+      font-size: 13px;
+      padding: 15px 10px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom-color: var(--petrol);
+    }
+    .mast-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #4E5676;
+      background: var(--navy-soft);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: #CFD6E6;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .lang-switch button + button {
+      border-left: 1px solid #4E5676;
+    }
+    .lang-switch button.active {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+    .btn-mast {
+      display: inline-flex;
+      align-items: center;
+      background: var(--petrol);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border: 1px solid var(--petrol);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .btn-mast:hover {
+      background: var(--petrol-dark);
+      border-color: var(--petrol-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* ── Breadcrumb / Release Bar ── */
+    .crumb-bar {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .crumb-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 36px;
+      padding: 6px 24px;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .crumb-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.bg-white { background: var(--bg-white); }
+    section.bg-alt { background: var(--bg-alt); }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .sec-ref {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sec-lead {
+      margin: 0 0 20px;
+      max-width: 820px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary {
+      background: var(--petrol);
+      border-color: var(--petrol);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--petrol-dark);
+      border-color: var(--petrol-dark);
+      color: #FFFFFF;
+    }
+    .btn-outline-navy {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .btn-outline-navy:hover {
+      background: #EEF1F5;
+      color: var(--navy);
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: var(--bg-alt);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    /* ── Hero / Product Overview ── */
+    .hero-section {
+      padding: 34px 0 38px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .prod-cat {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--petrol-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .hero-left h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .hero-subtitle {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .hero-copy {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text);
+      max-width: 650px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 20px;
+    }
+    .tech-note {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--petrol);
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .tech-note strong { color: var(--ink); }
+    .notice-bar {
+      background: #FDF8EC;
+      border: 1px solid #D9B87A;
+      border-left: 3px solid #9A6700;
+      color: #3D2B00;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .notice-bar strong { color: #2B1E00; }
+
+    /* Key Technical Data Box */
+    .kv-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+    }
+    .kv-panel-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kv-panel-head span.mono {
+      font-weight: 400;
+      color: #B9C4D8;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .kv-table tr + tr td,
+    .kv-table tr + tr th {
+      border-top: 1px solid var(--border-light);
+    }
+    .kv-table th {
+      width: 40%;
+      text-align: left;
+      padding: 8px 14px;
+      background: var(--bg-alt);
+      color: var(--muted);
+      font-weight: 600;
+      vertical-align: top;
+      border-right: 1px solid var(--border-light);
+    }
+    .kv-table td {
+      padding: 8px 14px;
+      color: var(--ink);
+      vertical-align: top;
+    }
+
+    /* ── Gallery (Catalog Viewer) ── */
+    .gallery-stage {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+    }
+    .stage-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #0F1722;
+      cursor: zoom-in;
+      line-height: 0;
+    }
+    .stage-img-btn img {
+      display: block;
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      background: #0F1722;
+    }
+    .stage-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+    .stage-fig {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--petrol-dark);
+      margin-bottom: 2px;
+    }
+    .stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .stage-cap {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb-btn {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .thumb-btn:hover {
+      border-color: var(--navy);
+      border-top-color: var(--navy);
+    }
+    .thumb-btn.active {
+      background: var(--petrol-tint);
+      border-color: var(--petrol);
+      border-top: 2px solid var(--petrol);
+    }
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-light);
+      background: #141C24;
+    }
+    .thumb-meta {
+      padding: 7px 9px;
+    }
+    .thumb-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--petrol-dark);
+    }
+    .thumb-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    /* ── Technical Data & Comparison Tables ── */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 640px;
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+    table.data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.data-table thead th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--petrol);
+    }
+    table.data-table thead th.col-hi {
+      background: #0A3A47;
+      border-top: 2px solid var(--petrol);
+      border-bottom: 2px solid var(--petrol);
+    }
+    table.data-table td.col-hi {
+      background: var(--petrol-tint);
+      font-weight: 600;
+      color: var(--ink);
+      border-left: 1px solid #C2DFDF;
+      border-right: 1px solid #C2DFDF;
+    }
+    table.data-table tr.group-row td {
+      background: var(--bg-head);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    table.spec-table td:first-child {
+      width: 28%;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FAFBFD;
+      border-right: 1px solid var(--border-light);
+    }
+    table.spec-table td:nth-child(2) {
+      width: 24%;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      border-right: 1px solid var(--border-light);
+    }
+    .hash-cell {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .file-name {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--link);
+    }
+
+    /* ── Architecture Sheet (DIN) ── */
+    .din-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .din-sheet svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+    .din-caption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ── Downloads Tabs (Siemens SIOS style) ── */
+    .dl-subhead {
+      margin: 26px 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: 10px 18px;
+      margin-bottom: -1px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+      background: #F7F9FA;
+    }
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--petrol);
+      background: #FFFFFF;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .qs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .qs-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+    .steps-ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+    .steps-ol li {
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .steps-ol li:last-child { margin-bottom: 0; }
+    .cmd-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--petrol);
+    }
+    .cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--bg-head);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .copy-btn {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--petrol);
+      color: var(--petrol-dark);
+    }
+    .cmd-box pre {
+      margin: 0;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .qs-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .hash-block {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    /* ── Docs, Videos & Support ── */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .sub-label {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .vid-announce {
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--petrol);
+      background: #FFFFFF;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .vid-announce p {
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+    .vid-announce-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .vid-announce-foot a {
+      color: var(--link);
+      font-weight: 600;
+    }
+    .link-list {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .link-item:last-child { border-bottom: 0; }
+    .link-item:hover {
+      background: var(--petrol-tint);
+      text-decoration: none;
+    }
+    .link-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--link);
+    }
+    .link-item span.desc {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .link-arrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--petrol-dark);
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: #CFD6E6;
+      padding: 28px 0 32px;
+      border-top: 3px solid var(--petrol);
+      font-size: 12.5px;
+    }
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #2A3254;
+    }
+    .foot-title {
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-links a {
+      color: #D8DEEC;
+      font-size: 12.5px;
+    }
+    .foot-links a:hover { color: #FFFFFF; }
+    .trademark {
+      margin: 14px 0 0;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #A2ADC4;
+      max-width: 980px;
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 20, 0.94);
+      padding: 18px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .lb-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-body img {
+      max-width: 100%;
+      max-height: 100%;
+      border: 1px solid #4E5676;
+      background: #0B121B;
+    }
+    .lb-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #E2E8F0;
+      font-size: 13px;
+    }
+    .lb-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .lb-btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      background: var(--navy-soft);
+      color: #FFFFFF;
+      border: 1px solid #5D678C;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .lb-btn:hover {
+      border-color: var(--petrol);
+      background: var(--petrol-dark);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .qs-grid,
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+      .thumb-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .container, .mast-inner, .crumb-inner { padding-left: 16px; padding-right: 16px; }
+      .brand-sub, .brand-sep { display: none; }
+      .btn-mast { padding: 5px 10px; font-size: 12px; }
+      .hero-left h1 { font-size: 24px; }
+      .hero-subtitle { font-size: 14px; }
+      section { padding: 30px 0; }
+      .stage-bar { flex-direction: column; }
+      .thumb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kv-table th { width: 42%; padding: 7px 10px; font-size: 12.5px; }
+      .kv-table td { padding: 7px 10px; font-size: 12.5px; }
+      .cta-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-word">PLCLOGIC</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">LC-RTX / VectorWorX32</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#screenshots" data-i18n="nav_shots">Screenshots</a>
+        <a href="#specs" data-i18n="nav_specs">Technical Data</a>
+        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="#downloads" data-i18n="nav_dl">Downloads</a>
+        <a href="#editions" data-i18n="nav_editions">Editions</a>
+        <a href="#docs" data-i18n="nav_docs">Docs &amp; Support</a>
+      </nav>
+      <div class="mast-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en" class="active">EN</button>
+          <button type="button" id="lang-ru">RU</button>
+        </div>
+        <a class="btn-mast" href="#downloads" data-i18n="nav_btn_dl">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div class="crumb-bar">
+    <div class="crumb-inner">
+      <span data-i18n="crumb_path">Automation Systems / SoftPLC &amp; Web SCADA / PLCLogic LC-RTX Community</span>
+      <span class="crumb-meta" data-i18n="crumb_meta">Release v2.2.0 · x86_64 · 2026-12</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Overview / Hero -->
+    <section id="overview" class="bg-white hero-section">
+      <div class="container">
+        <div class="notice-bar" data-i18n-html="intended_use_notice">
+          <strong>Intended Use:</strong> Community Edition v2.2.0 is provided strictly for education, training, and product evaluation. It is <strong>not intended for field deployment or industrial production use</strong>. The authors assume no liability for any damage or consequences resulting from improper or unintended use.
+        </div>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="prod-cat" data-i18n="hero_cat">Community Edition · Technical Datasheet</div>
+            <h1>PLCLogic LC-RTX &amp; VectorWorX32 SCADA</h1>
+            <p class="hero-subtitle" data-i18n="hero_sub">Community Edition v2.2.0 — STEP 7 v5.x (MC7) SoftPLC and HTML5 Web SCADA</p>
+            <p class="hero-copy" data-i18n="hero_p1">
+              An independent runtime that executes standard STEP 7 v5.x (.MC7) user blocks directly on x86_64 Linux, paired with a browser-based HMI editor and operator server. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.
+            </p>
+            <p class="hero-copy" data-i18n="hero_p2">
+              Delivered as a ready-to-boot VirtualBox appliance (.ova) and a Docker OCI image. No hardware dongle, no activation key, no expiration timer. External field I/O is limited to 64 bytes; internal logic and local SoftBus visualization have no quota.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0" data-i18n="cta_ova">Download .ova — 251 MiB</a>
+              <a class="btn btn-outline-navy" href="#downloads" data-tab-jump="docker" data-i18n="cta_docker">Docker Image — 49 MiB</a>
+              <a class="btn btn-outline" href="https://github.com/Greeds74/plclogic-community" data-i18n="cta_gh">GitHub Repository</a>
+            </div>
+
+            <div class="tech-note" data-i18n-html="hero_note">
+              <strong>Included in the image:</strong> Dual-loop PID bench package <code>Demo_TCONT_CP_PID.migpkg</code> (<code>SFB 58</code> + <code>SFB 206</code>, 100 ms trend archive) and pre-patched STEP 7 v5.x <code>LAD</code> / <code>CFC</code> sample projects downloadable directly from the web interface.
+            </div>
+          </div>
+
+          <aside class="kv-panel" aria-label="Key technical data">
+            <div class="kv-panel-head">
+              <span data-i18n="ktd_head">Key Technical Data</span>
+              <span class="mono">v2.2.0</span>
+            </div>
+            <table class="kv-table">
+              <tbody>
+                <tr>
+                  <th data-i18n="ktd_rel_k">Release</th>
+                  <td class="mono">2.2.0 (2026-12)</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_core_k">PLC Core</th>
+                  <td data-i18n="ktd_core_v">LC-RTX MC7 VM (OB1, OB35, OB100, FC, FB, DB, SFB, SFC)</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_pid_k">PID / PWM</th>
+                  <td><code>SFB 58 (TCONT_CP)</code>, <code>SFB 206 (PROC_C)</code></td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_scada_k">Web SCADA</th>
+                  <td data-i18n="ktd_scada_v">VectorWorX32 HTML5 Studio &amp; Runtime (HTTPS :443)</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_io_k">External I/O Quota</th>
+                  <td data-i18n="ktd_io_v">64 Bytes (PAE + PAA, ≈ 16 REAL) · SoftBus: unlimited</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_proto_k">Protocols</th>
+                  <td>S7comm (:102), Modbus (:502), PROFINET RT (L2, .ova)</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_dist_k">Distribution</th>
+                  <td>VirtualBox <code>.ova</code> (251 MiB) / Docker (49 MiB)</td>
+                </tr>
+                <tr>
+                  <th data-i18n="ktd_lic_k">License</th>
+                  <td data-i18n="ktd_lic_v">Free · education &amp; evaluation only (non-industrial)</td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Catalog Viewer -->
+    <section id="screenshots" class="bg-alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="gal_title">Screenshots</h2>
+          <span class="sec-ref" data-i18n="gal_ref">CAPTURED FROM LIVE VM · v2.2.0</span>
+        </div>
+        <p class="sec-lead" data-i18n="gal_lead">
+          All captures come directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg. Select a thumbnail below to switch the preview, or click the image to open it full screen.
+        </p>
+
+        <div class="gallery-stage">
+          <button type="button" class="stage-img-btn" id="stage-zoom-btn" aria-label="Open screenshot full screen">
+            <img id="stage-img" src="assets/01-pid-runtime-live.png" alt="Dual-loop SFB 58 PID runtime screen">
+          </button>
+          <div class="stage-bar">
+            <div>
+              <div class="stage-fig" id="stage-fig">Fig. 1 / 6</div>
+              <div class="stage-title" id="stage-title">Operator Runtime — Dual-Loop SFB 58 PID + SFB 206</div>
+              <div class="stage-cap" id="stage-cap">Live step responses on the 100 ms trend (ARC_SFB58_PID), valve actuators, level indicators, PLC write readback confirmation, and OB1 scan time over SoftBus.</div>
+            </div>
+            <button type="button" class="btn btn-outline-navy btn-sm" id="stage-full-btn" data-i18n="btn_full">Full Size</button>
+          </div>
+        </div>
+
+        <div class="thumb-grid" role="tablist" aria-label="Screenshot selector">
+          <button type="button" class="thumb-btn active" data-shot-index="0" role="tab" aria-selected="true">
+            <img src="assets/01-pid-runtime-live.png" alt="Thumbnail 1: PID Runtime">
+            <span class="thumb-meta">
+              <span class="thumb-num">01</span>
+              <span class="thumb-lbl" data-i18n="th_1">PID Runtime (100 ms)</span>
+            </span>
+          </button>
+          <button type="button" class="thumb-btn" data-shot-index="1" role="tab" aria-selected="false">
+            <img src="assets/02-vectorworx-studio.png" alt="Thumbnail 2: HMI Studio">
+            <span class="thumb-meta">
+              <span class="thumb-num">02</span>
+              <span class="thumb-lbl" data-i18n="th_2">VectorWorX32 Studio</span>
+            </span>
+          </button>
+          <button type="button" class="thumb-btn" data-shot-index="2" role="tab" aria-selected="false">
+            <img src="assets/03-vectordriver-protocols.png" alt="Thumbnail 3: VectorDriver">
+            <span class="thumb-meta">
+              <span class="thumb-num">03</span>
+              <span class="thumb-lbl" data-i18n="th_3">VectorDriver Cores</span>
+            </span>
+          </button>
+          <button type="button" class="thumb-btn" data-shot-index="3" role="tab" aria-selected="false">
+            <img src="assets/04-db21-mc7-inspector.png" alt="Thumbnail 4: DB21 Inspector">
+            <span class="thumb-meta">
+              <span class="thumb-num">04</span>
+              <span class="thumb-lbl" data-i18n="th_4">DB21 MC7 Inspector</span>
+            </span>
+          </button>
+          <button type="button" class="thumb-btn" data-shot-index="4" role="tab" aria-selected="false">
+            <img src="assets/05-community-quota.png" alt="Thumbnail 5: Community Quota">
+            <span class="thumb-meta">
+              <span class="thumb-num">05</span>
+              <span class="thumb-lbl" data-i18n="th_5">Quota &amp; Demo Packs</span>
+            </span>
+          </button>
+          <button type="button" class="thumb-btn" data-shot-index="5" role="tab" aria-selected="false">
+            <img src="assets/06-step7-online-live.png" alt="Thumbnail 6: STEP 7 Online LAD">
+            <span class="thumb-meta">
+              <span class="thumb-num">06</span>
+              <span class="thumb-lbl" data-i18n="th_6">STEP 7 Online (LAD)</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Data Sheet -->
+    <section id="specs" class="bg-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="spec_title">Technical Data</h2>
+          <span class="sec-ref">SPEC SHEET · COMMUNITY v2.2.0</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table spec-table">
+            <thead>
+              <tr>
+                <th data-i18n="sp_col_param">Parameter</th>
+                <th data-i18n="sp_col_val">Value</th>
+                <th data-i18n="sp_col_note">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="3" data-i18n="grp_plc">1. PLC Runtime (LC-RTX)</td></tr>
+              <tr>
+                <td data-i18n="sp_1_p">Executable block types</td>
+                <td>OB, FC, FB, DB, SFB, SFC</td>
+                <td data-i18n="sp_1_n">Native STEP 7 v5.x (.MC7) bytecode including OB1, OB35 (cyclic interrupt), and OB100 (startup).</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_2_p">Engineering access</td>
+                <td>STEP 7 v5.5–v5.7 · :102</td>
+                <td data-i18n="sp_2_n">Block download/upload, RUN/STOP control, and live LAD/CFC online status directly from SIMATIC Manager (WinLC RTX target; no custom GSD/HSP required; demo projects include auto-patched VM IP).</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_3_p">PID &amp; process simulation</td>
+                <td>SFB 58 / SFB 206</td>
+                <td data-i18n="sp_3_n">TCONT_CP continuous and pulse PID with real PWM output (QPULSE), auto-tuning (TUN_ON), and PROC_C plant model.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_4_p">Internal SoftBus</td>
+                <td>127.0.0.1:102 (∞)</td>
+                <td data-i18n="sp_4_n">Local link between LC-RTX and VectorWorX32 SCADA. Excluded from the 64-byte external I/O limit.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_5_p">Project archive format</td>
+                <td>.migpkg</td>
+                <td data-i18n="sp_5_n">Single file holding PLC blocks, HMI screens, tags, and archive definitions for backup or transfer.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grp_comm">2. Communication &amp; Protocols</td></tr>
+              <tr>
+                <td data-i18n="sp_6_p">S7comm (RFC 1006)</td>
+                <td>TCP :102</td>
+                <td data-i18n="sp_6_n">Server for engineering tools and client driver for external S7-compatible controllers.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_7_p">Modbus TCP / RTU</td>
+                <td>TCP :502</td>
+                <td data-i18n="sp_7_n">Polling driver with selectable 32-bit word order (ABCD / CDAB / BADC / DCBA) and register inspector.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_8_p">PROFINET DCP &amp; RT</td>
+                <td>L2 EtherType 0x8892</td>
+                <td data-i18n="sp_8_n">Supported in VirtualBox (.ova) with Bridged Adapter. Disabled in unprivileged Docker (posix_only).</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_9_p">Startup network perimeter</td>
+                <td data-i18n="sp_9_v">Active .scp only</td>
+                <td data-i18n="sp_9_n">Clean initial state with no default tags or background TCP :102 traffic outside the configured project.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_10_p">Community external I/O</td>
+                <td data-i18n="sp_10_v">64 Bytes (PAE + PAA, ≈ 16 REAL / 32 INT)</td>
+                <td data-i18n="sp_10_n">Combined budget for external PROFINET, Modbus, S7 Partner, and remote SCADA connections.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grp_scada">3. Web SCADA &amp; Historian (VectorWorX32)</td></tr>
+              <tr>
+                <td data-i18n="sp_11_p">Editor &amp; operator client</td>
+                <td>HTML5 · HTTPS :443</td>
+                <td data-i18n="sp_11_n">Runs in modern desktop browsers without plugins. HTTP :80 automatically redirects (301) to HTTPS :443.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_12_p">Historical trends</td>
+                <td data-i18n="sp_12_v">Down to 100 ms</td>
+                <td data-i18n="sp_12_n">Time-series logging and live chart zooming (1m / 5m / 15m / 1h / 6h / 24h / 7d) plus alarm journal.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_13_p">Live DB Inspector</td>
+                <td>.MC7 descriptors</td>
+                <td data-i18n="sp_13_n">Decodes online DB structs straight from MC7 type descriptors alongside raw big-endian hex dump and 1-click tag binding.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_14_p">UI languages</td>
+                <td data-i18n="sp_14_v">7 languages</td>
+                <td data-i18n="sp_14_n">English (default), Russian, German, Italian, Chinese, Hindi, Arabic.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grp_sec">4. Security &amp; Packaging</td></tr>
+              <tr>
+                <td data-i18n="sp_15_p">Transport security</td>
+                <td>TLS + Device Root CA</td>
+                <td data-i18n="sp_15_n">Per-instance self-signed certificate; downloadable Device Root CA (.crt) for browser trust.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_16_p">Access control</td>
+                <td>RBAC + First-Boot PW</td>
+                <td data-i18n="sp_16_n">Role-based operator/engineer/admin accounts. Permanent password required on first sign-in.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sp_17_p">Target platforms</td>
+                <td>x86_64 / linux/amd64</td>
+                <td data-i18n="sp_17_n">VirtualBox .ova (2 vCPU, 2 GB RAM, ~1 GB host disk / 16 GB thin, VirtualBox 6.1/7.x) and unprivileged Docker OCI image (posix_only).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture DIN Schematic -->
+    <section id="architecture" class="bg-alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="arch_title">System Architecture</h2>
+          <span class="sec-ref">FIG. A · SIGNAL &amp; PORT TOPOLOGY</span>
+        </div>
+        <p class="sec-lead" data-i18n="arch_lead">
+          Field communication passes through the 64-byte Community quota boundary. Internal coupling between the MC7 engine and VectorWorX32 SCADA uses local SoftBus (127.0.0.1:102) with no byte limit.
+        </p>
+
+        <div class="din-sheet">
+          <svg viewBox="0 0 980 296" role="img" aria-label="PLCLogic LC-RTX v2.2.0 System Architecture">
+            <defs>
+              <marker id="arr-navy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" fill="#000028"/>
+              </marker>
+              <marker id="arr-petrol" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" fill="#007A7A"/>
+              </marker>
+            </defs>
+
+            <!-- Outer Drawing Frame -->
+            <rect x="4" y="4" width="972" height="288" fill="#FFFFFF" stroke="#CFD6DE" stroke-width="1"/>
+            <!-- Subtle engineering grid lines -->
+            <line x1="252" y1="16" x2="252" y2="262" stroke="#E6EBF0" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="744" y1="16" x2="744" y2="262" stroke="#E6EBF0" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Zone labels -->
+            <text x="120" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#576370">ENGINEERING &amp; CLIENTS</text>
+            <text x="488" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#007A7A">PLCLOGIC RUNTIME NODE (VM / DOCKER)</text>
+            <text x="862" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#576370">FIELD LEVEL (64 B LIMIT)</text>
+
+            <!-- Left Column: SIMATIC Manager -->
+            <rect x="28" y="48" width="184" height="72" fill="#F3F5F7" stroke="#000028" stroke-width="1.5"/>
+            <rect x="28" y="48" width="184" height="20" fill="#000028"/>
+            <text x="38" y="62" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">SIMATIC Manager</text>
+            <text x="120" y="88" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#000028">STEP 7 v5.x (LAD / CFC)</text>
+            <text x="120" y="106" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">Download · Online Monitor</text>
+
+            <!-- Left Column: Browser -->
+            <rect x="28" y="148" width="184" height="72" fill="#F3F5F7" stroke="#000028" stroke-width="1.5"/>
+            <rect x="28" y="148" width="184" height="20" fill="#000028"/>
+            <text x="38" y="162" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Web Browser Client</text>
+            <text x="120" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#000028">Engineer / Operator UI</text>
+            <text x="120" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">HTTP :80 → HTTPS :443</text>
+
+            <!-- Center Container: Runtime -->
+            <rect x="284" y="42" width="400" height="190" fill="#FAFDFE" stroke="#009999" stroke-width="2"/>
+            <rect x="284" y="42" width="400" height="22" fill="#E9F6F6" stroke="#009999" stroke-width="1"/>
+            <text x="296" y="57" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#000028">LC-RTX v2.2.0 Appliance / OCI Container</text>
+
+            <!-- Inner Left: LC-RTX SoftPLC -->
+            <rect x="300" y="80" width="166" height="114" fill="#FFFFFF" stroke="#000028" stroke-width="1.5"/>
+            <rect x="300" y="80" width="166" height="20" fill="#000028"/>
+            <text x="383" y="94" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">LC-RTX SoftPLC (MC7)</text>
+            <text x="383" y="118" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#000028">OB1 · OB35 · OB100</text>
+            <text x="383" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#000028">FC · FB · DB · SFC</text>
+            <text x="383" y="156" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#007A7A">SFB 58 + SFB 206</text>
+            <text x="383" y="176" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#576370">S7comm Server (:102)</text>
+
+            <!-- Inner Right: VectorWorX32 SCADA -->
+            <rect x="502" y="80" width="166" height="114" fill="#FFFFFF" stroke="#000028" stroke-width="1.5"/>
+            <rect x="502" y="80" width="166" height="20" fill="#007A7A"/>
+            <text x="585" y="94" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">VectorWorX32 SCADA</text>
+            <text x="585" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#000028">Studio &amp; Runtime</text>
+            <text x="585" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">100 ms Trends / Alarms</text>
+            <text x="585" y="156" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">VectorDriver (.scp)</text>
+            <text x="585" y="176" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#576370">Nginx TLS (:443) + RBAC</text>
+
+            <!-- Bottom strip inside container -->
+            <rect x="300" y="204" width="368" height="20" fill="#EBEEF2" stroke="#B6C0CC" stroke-width="1"/>
+            <text x="484" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#000028">SoftBus 127.0.0.1:102 — Unlimited Local I/O | Ext: 64 B MAX</text>
+
+            <!-- Right Column: Field Devices -->
+            <rect x="772" y="48" width="182" height="50" fill="#F3F5F7" stroke="#000028" stroke-width="1.5"/>
+            <text x="863" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#000028">S7 Partner PLCs</text>
+            <text x="863" y="87" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">S7comm · TCP :102</text>
+
+            <rect x="772" y="110" width="182" height="50" fill="#F3F5F7" stroke="#000028" stroke-width="1.5"/>
+            <text x="863" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#000028">Modbus Devices</text>
+            <text x="863" y="149" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">Modbus TCP :502 / RTU</text>
+
+            <rect x="772" y="172" width="182" height="50" fill="#F3F5F7" stroke="#000028" stroke-width="1.5"/>
+            <text x="863" y="194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#000028">PROFINET IO Devices</text>
+            <text x="863" y="211" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#576370">L2 0x8892 (.ova Bridged)</text>
+
+            <!-- Orthogonal Connection Lines -->
+            <!-- SIMATIC Manager -> LC-RTX -->
+            <line x1="212" y1="84" x2="297" y2="84" stroke="#000028" stroke-width="1.5" marker-start="url(#arr-navy)" marker-end="url(#arr-navy)"/>
+            <rect x="223" y="66" width="54" height="14" fill="#FFFFFF"/>
+            <text x="250" y="76" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#000028">TCP :102</text>
+
+            <!-- Browser -> SCADA (cleanly terminated at container bottom border with zero text overlap) -->
+            <polyline points="212,184 268,184 268,254 585,254 585,235" fill="none" stroke="#007A7A" stroke-width="1.5" marker-start="url(#arr-petrol)" marker-end="url(#arr-petrol)"/>
+            <rect x="372" y="246" width="118" height="15" fill="#FFFFFF"/>
+            <text x="431" y="257" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#007A7A">HTTPS :443 / WS</text>
+
+            <!-- Internal SoftBus arrow -->
+            <line x1="466" y1="137" x2="500" y2="137" stroke="#007A7A" stroke-width="2" marker-start="url(#arr-petrol)" marker-end="url(#arr-petrol)"/>
+            <text x="484" y="128" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#007A7A">∞</text>
+
+            <!-- VectorDriver -> Field bus vertical spine -->
+            <line x1="668" y1="135" x2="748" y2="135" stroke="#000028" stroke-width="1.5"/>
+            <line x1="748" y1="73" x2="748" y2="197" stroke="#000028" stroke-width="1.5"/>
+            <line x1="748" y1="73" x2="769" y2="73" stroke="#000028" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+            <line x1="748" y1="135" x2="769" y2="135" stroke="#000028" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+            <line x1="748" y1="197" x2="769" y2="197" stroke="#000028" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+
+            <!-- Quota tag cleanly placed above horizontal segment (no spine overlap) -->
+            <rect x="692" y="114" width="48" height="15" fill="#FFFFFF" stroke="#009999" stroke-width="1"/>
+            <text x="716" y="125" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#000028">64 B MAX</text>
+
+            <!-- DIN Title Strip -->
+            <rect x="4" y="272" width="972" height="20" fill="#F3F5F7" stroke="#CFD6DE" stroke-width="1"/>
+            <text x="16" y="286" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#000028">FIG. A — SYSTEM ARCHITECTURE (PLCLOGIC LC-RTX v2.2.0 COMMUNITY)</text>
+            <text x="964" y="286" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#576370">REV 2.2.0 / 2026-12</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & Commissioning -->
+    <section id="downloads" class="bg-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="dl_title">Downloads &amp; Commissioning</h2>
+          <span class="sec-ref">RELEASE v2.2.0 · SHA-256 VERIFIED</span>
+        </div>
+        <p class="sec-lead" data-i18n="dl_lead">
+          Binary artifacts are published on GitHub Releases. Verify the SHA-256 checksum against SHA256SUMS.txt before importing into VirtualBox or loading into Docker.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="dl_th_file">Release File</th>
+                <th data-i18n="dl_th_plat">Target</th>
+                <th data-i18n="dl_th_size">Size</th>
+                <th>SHA-256</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a class="file-name" href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">PLCLogic_Community_v2.2.0_x86_64.ova</a></td>
+                <td>VirtualBox (x86_64)</td>
+                <td class="mono" data-i18n-html="dl_sz_ova">251.14 MiB<br><span style="color:var(--muted);font-size:11.5px;">263 342 080 B</span></td>
+                <td class="hash-cell">eade8282736000b52689fc689850078b7de3c6ca00c23b0f7d7166cfa9ab145f</td>
+              </tr>
+              <tr>
+                <td><a class="file-name" href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">plclogic-lcrtx-community-docker-2.2.0.tar.gz</a></td>
+                <td>Docker OCI (linux/amd64)</td>
+                <td class="mono" data-i18n-html="dl_sz_doc">49.18 MiB<br><span style="color:var(--muted);font-size:11.5px;">51 573 338 B</span></td>
+                <td class="hash-cell">a40b8f1ed968431fee5c062e76570eb96b9357904b034a25ca0e1f82f0e74136</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="dl-subhead" data-i18n="qs_subhead">Quick Setup Instructions</h3>
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="ova" role="tab" aria-selected="true" data-i18n="tab_ova">VirtualBox Appliance (.ova)</button>
+          <button type="button" class="tab-btn" data-tab="docker" role="tab" aria-selected="false" data-i18n="tab_docker">Docker Container (linux/amd64)</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-ova">
+          <div class="qs-grid">
+            <div class="qs-box">
+              <ol class="steps-ol">
+                <li data-i18n-html="ova_1">Download <code>PLCLogic_Community_v2.2.0_x86_64.ova</code> and <code>SHA256SUMS.txt</code> from GitHub Releases and verify the hash.</li>
+                <li data-i18n-html="ova_2">In VirtualBox run <code>File → Import Appliance</code>, then set Network Adapter 1 to <strong>Bridged Adapter</strong> on your active NIC.</li>
+                <li data-i18n="ova_3">Start the VM and read the DHCP IP address printed on the console login prompt.</li>
+                <li data-i18n-html="ova_4">Open <code>http://&lt;VM-IP&gt;</code> in a browser (redirects to <code>https://&lt;VM-IP&gt;</code>) and accept the certificate (or install Device Root CA <code>.crt</code>). On first boot, <code>admin</code> and the generated password are <strong>auto-filled in the login form</strong> (no Linux console lookup needed); sign in and set your permanent password.</li>
+                <li data-i18n-html="ova_5">Click the <strong>Community / License</strong> badge in the top Web UI bar to download <code>Demo_TCONT_CP_PID.migpkg</code> (STEP 7 LAD/CFC demos are there as well). Then import it via <code>File → Package Manager</code>, switch CPU to <strong>RUN-P</strong>, and open Runtime mode.</li>
+              </ol>
+              <div class="cmd-box">
+                <div class="cmd-head">
+                  <span data-i18n="cmd_sha">Verify checksum (Linux / Git Bash)</span>
+                  <button type="button" class="copy-btn" data-copy="sha256sum -c SHA256SUMS.txt" data-i18n="btn_copy">Copy</button>
+                </div>
+                <pre>sha256sum -c SHA256SUMS.txt</pre>
+              </div>
+            </div>
+            <div class="qs-box">
+              <table class="kv-table" style="border:1px solid var(--border);background:#FFFFFF;">
+                <tbody>
+                  <tr><th data-i18n="ov_k0">Host Requirements</th><td data-i18n="ov_v0">2 vCPU · 2 GB RAM · ~1 GB disk (VirtualBox 6.1/7.x)</td></tr>
+                  <tr><th data-i18n="ov_k1">Networking</th><td data-i18n="ov_v1">Bridged (DHCP)</td></tr>
+                  <tr><th data-i18n="ov_k2">Exposed Ports</th><td class="mono">80, 443, 102, 502</td></tr>
+                  <tr><th data-i18n="ov_k3">PROFINET L2</th><td data-i18n="ov_v3">Supported (0x8892)</td></tr>
+                  <tr><th data-i18n="ov_k4">PowerShell Check</th><td class="mono">Get-FileHash *.ova</td></tr>
+                </tbody>
+              </table>
+              <div class="hash-block">eade8282736000b52689fc689850078b7de3c6ca00c23b0f7d7166cfa9ab145f</div>
+              <div class="qs-note" data-i18n="ova_note">
+                Use the .ova image whenever you need raw Layer-2 PROFINET DCP/RT scanning or direct bridged connectivity from STEP 7 v5.x.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-docker">
+          <div class="qs-grid">
+            <div class="qs-box">
+              <ol class="steps-ol">
+                <li data-i18n-html="doc_1">Download <code>plclogic-lcrtx-community-docker-2.2.0.tar.gz</code> from Releases and <code>docker-compose.yml</code> from the repository root.</li>
+                <li data-i18n="doc_2">Load the OCI image and start the container in detached mode using the commands below.</li>
+                <li data-i18n-html="doc_3">Open <code>http://localhost</code> (redirects to <code>https://localhost</code>) and complete the initial password setup.</li>
+              </ol>
+              <div class="cmd-box">
+                <div class="cmd-head">
+                  <span data-i18n="cmd_doc">Load image &amp; start service</span>
+                  <button type="button" class="copy-btn" data-copy="docker load -i plclogic-lcrtx-community-docker-2.2.0.tar.gz&#10;docker compose up -d" data-i18n="btn_copy">Copy</button>
+                </div>
+                <pre>docker load -i plclogic-lcrtx-community-docker-2.2.0.tar.gz
+docker compose up -d</pre>
+              </div>
+            </div>
+            <div class="qs-box">
+              <table class="kv-table" style="border:1px solid var(--border);background:#FFFFFF;">
+                <tbody>
+                  <tr><th data-i18n="dk_k1">Platform</th><td class="mono">linux/amd64 (OCI)</td></tr>
+                  <tr><th data-i18n="dk_k2">Published Ports</th><td class="mono">80, 443, 102, 502</td></tr>
+                  <tr><th data-i18n="dk_k3">Profile</th><td class="mono">posix_only (L3)</td></tr>
+                  <tr><th data-i18n="dk_k4">PROFINET L2</th><td data-i18n="dk_v4">Not available in L3 container</td></tr>
+                </tbody>
+              </table>
+              <div class="hash-block">a40b8f1ed968431fee5c062e76570eb96b9357904b034a25ca0e1f82f0e74136</div>
+              <div class="qs-note" data-i18n="doc_note">
+                The Docker build runs unprivileged with L3 TCP/UDP protocols (S7comm :102, Modbus TCP :502, HTTPS :443). Switch to the VirtualBox .ova if you need raw L2 PROFINET RT.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editions Comparison -->
+    <section id="editions" class="bg-alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="ed_title">Editions Overview</h2>
+          <span class="sec-ref">PRODUCT FAMILY MATRIX</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="ed_th_feat">Feature</th>
+                <th class="col-hi">Community Edition v2.2.0</th>
+                <th>Server / IPC Edition</th>
+                <th>LC-RTX-H Hardware PLC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="ed_r1">External I/O (PAE + PAA)</td>
+                <td class="col-hi" data-i18n="ed_r1_c">Up to 64 Bytes</td>
+                <td data-i18n="ed_r1_s">Scalable tiers (128 B+)</td>
+                <td data-i18n="ed_r1_h">Full hardware I/O</td>
+              </tr>
+              <tr>
+                <td data-i18n="ed_r2">Internal SoftBus (127.0.0.1:102)</td>
+                <td class="col-hi" data-i18n="ed_unlim">Unlimited</td>
+                <td data-i18n="ed_unlim">Unlimited</td>
+                <td data-i18n="ed_unlim">Unlimited</td>
+              </tr>
+              <tr>
+                <td data-i18n="ed_r3">STEP 7 v5.x (.MC7) &amp; SFB 58 / SFB 206</td>
+                <td class="col-hi" data-i18n="ed_inc">Included</td>
+                <td data-i18n="ed_inc">Included</td>
+                <td data-i18n="ed_inc">Included</td>
+              </tr>
+              <tr>
+                <td data-i18n="ed_r4">VectorWorX32 Web SCADA (HTTPS :443)</td>
+                <td class="col-hi" data-i18n="ed_inc">Included</td>
+                <td data-i18n="ed_inc">Included</td>
+                <td data-i18n="ed_inc">Included</td>
+              </tr>
+              <tr>
+                <td data-i18n="ed_r5">Runtime / Networking Profile</td>
+                <td class="col-hi" data-i18n="ed_r5_c">posix_only (.ova: L2 PNIO RT)</td>
+                <td data-i18n="ed_r5_s">Industrial Ethernet</td>
+                <td data-i18n="ed_r5_h">Deterministic Hard-RT</td>
+              </tr>
+              <tr>
+                <td data-i18n="ed_r6">Licensing</td>
+                <td class="col-hi" data-i18n="ed_r6_c">Free · education &amp; evaluation only (non-industrial)</td>
+                <td data-i18n="ed_r6_s">Commercial license</td>
+                <td data-i18n="ed_r6_h">Hardware appliance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation, Videos & Support -->
+    <section id="docs" class="bg-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="docs_title">Documentation &amp; Support</h2>
+          <span class="sec-ref">GITHUB · QUICKSTART · SUPPORT</span>
+        </div>
+
+        <div class="docs-grid">
+          <div>
+            <h3 class="sub-label" data-i18n="vid_head">Video Walkthroughs</h3>
+            <div class="vid-announce">
+              <p data-i18n="vid_body">Short technical walkthrough videos covering VirtualBox .ova / Docker setup, first-boot login, .migpkg import, live STEP 7 v5.x online connection, and SFB 58 PID/PWM auto-tuning are in preparation for YouTube and RuTube.</p>
+              <div class="vid-announce-foot" data-i18n-html="vid_foot_html">Release announcements and video links will be posted in <a href="https://github.com/Greeds74/plclogic-community/discussions">GitHub Discussions</a>.</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-label" data-i18n="res_head">Project Documents &amp; Channels</h3>
+            <div class="link-list">
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/blob/main/QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md">
+                <span>
+                  <strong data-i18n="lk_qs_t">QuickStart Guide (EN / RU)</strong>
+                  <span class="desc" data-i18n="lk_qs_d">Step-by-step setup for VirtualBox, Docker, and STEP 7 connection</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">
+                <span>
+                  <strong data-i18n="lk_rel_t">GitHub Releases — v2.2.0</strong>
+                  <span class="desc" data-i18n="lk_rel_d">Download .ova, Docker tarball, and SHA256SUMS.txt</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/issues">
+                <span>
+                  <strong data-i18n="lk_iss_t">Issue Tracker</strong>
+                  <span class="desc" data-i18n="lk_iss_d">Bug reports, compatibility notes, and feature proposals</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/discussions">
+                <span>
+                  <strong data-i18n="lk_dis_t">Discussions</strong>
+                  <span class="desc" data-i18n="lk_dis_d">Q&amp;A, bench configurations, and release announcements</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/blob/main/EULA.md">
+                <span>
+                  <strong data-i18n="lk_eula_t">End-User License Agreement (EULA)</strong>
+                  <span class="desc" data-i18n="lk_eula_d">Usage terms for Community Edition v2.2.0</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+              <a class="link-item" href="https://github.com/Greeds74/plclogic-community/blob/main/THIRD_PARTY_NOTICES.md">
+                <span>
+                  <strong data-i18n="lk_tp_t">Third-Party Notices</strong>
+                  <span class="desc" data-i18n="lk_tp_d">Open-source component licenses bundled in the image</span>
+                </span>
+                <span class="link-arrow">-&gt;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-top">
+        <div>
+          <div class="foot-title">PLCLogic LC-RTX &amp; VectorWorX32 SCADA</div>
+          <div>Community Edition v2.2.0 · Copyright © 2018-2026 PLCLogic Project</div>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.0">Releases v2.2.0</a>
+          <a href="https://github.com/Greeds74/plclogic-community/blob/main/QUICKSTART_COMMUNITY_v2.2.0_EN_RU.md">QuickStart</a>
+          <a href="https://github.com/Greeds74/plclogic-community/blob/main/EULA.md">EULA</a>
+          <a href="https://github.com/Greeds74/plclogic-community/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+          <a href="https://github.com/Greeds74/plclogic-community/issues">Issues</a>
+          <a href="https://github.com/Greeds74/plclogic-community/discussions">Discussions</a>
+        </div>
+      </div>
+      <p class="trademark" data-i18n="trademark">
+        SIMATIC®, STEP 7®, WinLC RTX®, S7-300®, S7-400®, and PROFINET® are registered trademarks of Siemens AG and/or PROFIBUS &amp; PROFINET International (PI). This project is an independent clean-room implementation and is not affiliated with, endorsed by, or sponsored by Siemens AG.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <div class="lb-head">
+      <span id="lb-counter">1 / 6</span>
+      <button type="button" class="lb-btn" id="lb-close" data-i18n="lb_close">Close (Esc)</button>
+    </div>
+    <div class="lb-body">
+      <img id="lb-img" src="assets/01-pid-runtime-live.png" alt="Dual-loop SFB 58 PID runtime screen">
+    </div>
+    <div class="lb-foot">
+      <span id="lb-caption"></span>
+      <div class="lb-btns">
+        <button type="button" class="lb-btn" id="lb-prev" data-i18n="lb_prev">Prev</button>
+        <button type="button" class="lb-btn" id="lb-next" data-i18n="lb_next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var SHOTS = [
+        {
+          src: "assets/01-pid-runtime-live.png",
+          title_en: "Operator Runtime — Dual-Loop SFB 58 PID + SFB 206",
+          cap_en: "Live step responses on the 100 ms trend (ARC_SFB58_PID), valve actuators, level indicators, PLC write readback confirmation, and OB1 scan time over SoftBus.",
+          title_ru: "Режим оператора — двухконтурный ПИД SFB 58 + SFB 206",
+          cap_ru: "Переходные процессы на тренде 100 мс (ARC_SFB58_PID), клапаны, баки, подтверждение записи от ПЛК и время цикла OB1 по внутренней шине SoftBus."
+        },
+        {
+          src: "assets/02-vectorworx-studio.png",
+          title_en: "VectorWorX32 HMI Studio (HTML5)",
+          cap_en: "Browser-based editor with object toolbox, symbol library, screen tree, property table, and 1280x720 design canvas.",
+          title_ru: "Редактор VectorWorX32 Studio (HTML5)",
+          cap_ru: "Браузерный редактор мнемосхем: палитра объектов, библиотека символов, дерево экранов, инспектор свойств и холст 1280x720."
+        },
+        {
+          src: "assets/03-vectordriver-protocols.png",
+          title_en: "VectorDriver Studio — Protocol Cores",
+          cap_en: "Driver configuration for S7comm (:102), PROFINET DCP/RT (L2 0x8892), Modbus TCP/RTU (:502), alarms, and 100 ms archives.",
+          title_ru: "VectorDriver Studio — ядра протоколов",
+          cap_ru: "Конфигурация S7comm (:102), PROFINET DCP/RT (L2 0x8892), Modbus TCP/RTU (:502), тревог и архивов 100 мс."
+        },
+        {
+          src: "assets/04-db21-mc7-inspector.png",
+          title_en: "Live DB21 Inspector (MC7 Type Descriptors)",
+          cap_en: "Online readout of DB21 (60 B) showing REAL/BOOL fields decoded from MC7 descriptors, raw big-endian hex dump, and 1-click tag binding.",
+          title_ru: "Онлайн-инспектор DB21 (дескрипторы типов MC7)",
+          cap_ru: "Чтение DB21 (60 байт): значения REAL/BOOL по дескрипторам MC7, сырой hex-дамп (big-endian) и привязка тега в один клик."
+        },
+        {
+          src: "assets/05-community-quota.png",
+          title_en: "Community Quota & Built-In Sample Archives",
+          cap_en: "External 64 B I/O meter, unlimited SoftBus indicator, Device Root CA download, and IP-patched STEP 7 LAD/CFC demo projects.",
+          title_ru: "Квота Community и встроенные демопроекты",
+          cap_ru: "Счётчик внешнего I/O (64 байта), безлимитный SoftBus, загрузка Device Root CA (.crt) и готовые архивы STEP 7 LAD/CFC с автопатчем IP."
+        },
+        {
+          src: "assets/06-step7-online-live.png",
+          title_en: "SIMATIC STEP 7 v5.x — Live Online Monitoring (OB35 / SFB 58)",
+          cap_en: "Direct S7comm (ISO-on-TCP :102) online session from SIMATIC Manager: WinLC RTX block directory on the left and OB35 LAD live status monitoring (DB58 / SFB 58 TCONT_CP, RUN) on the right.",
+          title_ru: "SIMATIC STEP 7 v5.x — живой онлайн-мониторинг (OB35 / SFB 58)",
+          cap_ru: "Прямая онлайн-сессия S7comm (ISO-on-TCP :102) из SIMATIC Manager: дерево блоков WinLC RTX слева и онлайн-отладка OB35 на LAD («в очках», DB58 / SFB 58 TCONT_CP, RUN) справа."
+        }
+      ];
+
+      var I18N = {
+        en: {
+          page_title: "PLCLogic LC-RTX & VectorWorX32 SCADA — Community Edition v2.2.0",
+          nav_overview: "Overview",
+          nav_shots: "Screenshots",
+          nav_specs: "Technical Data",
+          nav_arch: "Architecture",
+          nav_dl: "Downloads",
+          nav_editions: "Editions",
+          nav_docs: "Docs & Support",
+          nav_btn_dl: "Download",
+          crumb_path: "Automation Systems / SoftPLC & Web SCADA / PLCLogic LC-RTX Community",
+          crumb_meta: "Release v2.2.0 · x86_64 · 2026-12",
+          hero_cat: "Community Edition · Technical Datasheet",
+          intended_use_notice: "<strong>Intended Use:</strong> Community Edition v2.2.0 is provided strictly for education, training, and product evaluation. It is <strong>not intended for field deployment or industrial production use</strong>. The authors assume no liability for any damage or consequences resulting from improper or unintended use.",
+          hero_sub: "Community Edition v2.2.0 — STEP 7 v5.x (MC7) SoftPLC and HTML5 Web SCADA",
+          hero_p1: "An independent runtime that executes standard STEP 7 v5.x (.MC7) user blocks directly on x86_64 Linux, paired with a browser-based HMI editor and operator server. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.",
+          hero_p2: "Delivered as a ready-to-boot VirtualBox appliance (.ova) and a Docker OCI image. No hardware dongle, no activation key, no expiration timer. External field I/O is limited to 64 bytes; internal logic and local SoftBus visualization have no quota.",
+          cta_ova: "Download .ova — 251 MiB",
+          cta_docker: "Docker Image — 49 MiB",
+          cta_gh: "GitHub Repository",
+          hero_note: "<strong>Included in the image:</strong> Dual-loop PID bench package <code>Demo_TCONT_CP_PID.migpkg</code> (<code>SFB 58</code> + <code>SFB 206</code>, 100 ms trend archive) and pre-patched STEP 7 v5.x <code>LAD</code> / <code>CFC</code> sample projects downloadable directly from the web interface.",
+          ktd_head: "Key Technical Data",
+          ktd_rel_k: "Release",
+          ktd_core_k: "PLC Core",
+          ktd_core_v: "LC-RTX MC7 VM (OB1, OB35, OB100, FC, FB, DB, SFB, SFC)",
+          ktd_pid_k: "PID / PWM",
+          ktd_scada_k: "Web SCADA",
+          ktd_scada_v: "VectorWorX32 HTML5 Studio & Runtime (HTTPS :443)",
+          ktd_io_k: "External I/O Quota",
+          ktd_io_v: "64 Bytes (PAE + PAA, ≈ 16 REAL) · SoftBus: unlimited",
+          ktd_proto_k: "Protocols",
+          ktd_dist_k: "Distribution",
+          ktd_lic_k: "License",
+          ktd_lic_v: "Free · education & evaluation only (non-industrial)",
+          gal_title: "Screenshots",
+          gal_ref: "CAPTURED FROM LIVE VM · v2.2.0",
+          gal_lead: "All captures come directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg. Select a thumbnail below to switch the preview, or click the image to open it full screen.",
+          btn_full: "Full Size",
+          th_1: "PID Runtime (100 ms)",
+          th_2: "VectorWorX32 Studio",
+          th_3: "VectorDriver Cores",
+          th_4: "DB21 MC7 Inspector",
+          th_5: "Quota & Demo Packs",
+          th_6: "STEP 7 Online (LAD)",
+          spec_title: "Technical Data",
+          sp_col_param: "Parameter",
+          sp_col_val: "Value",
+          sp_col_note: "Notes",
+          grp_plc: "1. PLC Runtime (LC-RTX)",
+          sp_1_p: "Executable block types",
+          sp_1_n: "Native STEP 7 v5.x (.MC7) bytecode including OB1, OB35 (cyclic interrupt), and OB100 (startup).",
+          sp_2_p: "Engineering access",
+          sp_2_n: "Block download/upload, RUN/STOP control, and live LAD/CFC online status directly from SIMATIC Manager (WinLC RTX target; no custom GSD/HSP required; demo projects include auto-patched VM IP).",
+          sp_3_p: "PID & process simulation",
+          sp_3_n: "TCONT_CP continuous and pulse PID with real PWM output (QPULSE), auto-tuning (TUN_ON), and PROC_C plant model.",
+          sp_4_p: "Internal SoftBus",
+          sp_4_n: "Local link between LC-RTX and VectorWorX32 SCADA. Excluded from the 64-byte external I/O limit.",
+          sp_5_p: "Project archive format",
+          sp_5_n: "Single file holding PLC blocks, HMI screens, tags, and archive definitions for backup or transfer.",
+          grp_comm: "2. Communication & Protocols",
+          sp_6_p: "S7comm (RFC 1006)",
+          sp_6_n: "Server for engineering tools and client driver for external S7-compatible controllers.",
+          sp_7_p: "Modbus TCP / RTU",
+          sp_7_n: "Polling driver with selectable 32-bit word order (ABCD / CDAB / BADC / DCBA) and register inspector.",
+          sp_8_p: "PROFINET DCP & RT",
+          sp_8_n: "Supported in VirtualBox (.ova) with Bridged Adapter. Disabled in unprivileged Docker (posix_only).",
+          sp_9_p: "Startup network perimeter",
+          sp_9_v: "Active .scp only",
+          sp_9_n: "Clean initial state with no default tags or background TCP :102 traffic outside the configured project.",
+          sp_10_p: "Community external I/O",
+          sp_10_v: "64 Bytes (PAE + PAA, ≈ 16 REAL / 32 INT)",
+          sp_10_n: "Combined budget for external PROFINET, Modbus, S7 Partner, and remote SCADA connections.",
+          grp_scada: "3. Web SCADA & Historian (VectorWorX32)",
+          sp_11_p: "Editor & operator client",
+          sp_11_n: "Runs in modern desktop browsers without plugins. HTTP :80 automatically redirects (301) to HTTPS :443.",
+          sp_12_p: "Historical trends",
+          sp_12_v: "Down to 100 ms",
+          sp_12_n: "Time-series logging and live chart zooming (1m / 5m / 15m / 1h / 6h / 24h / 7d) plus alarm journal.",
+          sp_13_p: "Live DB Inspector",
+          sp_13_n: "Decodes online DB structs straight from MC7 type descriptors alongside raw big-endian hex dump and 1-click tag binding.",
+          sp_14_p: "UI languages",
+          sp_14_v: "7 languages",
+          sp_14_n: "English (default), Russian, German, Italian, Chinese, Hindi, Arabic.",
+          grp_sec: "4. Security & Packaging",
+          sp_15_p: "Transport security",
+          sp_15_n: "Per-instance self-signed certificate; downloadable Device Root CA (.crt) for browser trust.",
+          sp_16_p: "Access control",
+          sp_16_n: "Role-based operator/engineer/admin accounts. Permanent password required on first sign-in.",
+          sp_17_p: "Target platforms",
+          sp_17_n: "VirtualBox .ova (2 vCPU, 2 GB RAM, ~1 GB host disk / 16 GB thin, VirtualBox 6.1/7.x) and unprivileged Docker OCI image (posix_only).",
+          arch_title: "System Architecture",
+          arch_lead: "Field communication passes through the 64-byte Community quota boundary. Internal coupling between the MC7 engine and VectorWorX32 SCADA uses local SoftBus (127.0.0.1:102) with no byte limit.",
+          dl_title: "Downloads & Commissioning",
+          dl_lead: "Binary artifacts are published on GitHub Releases. Verify the SHA-256 checksum against SHA256SUMS.txt before importing into VirtualBox or loading into Docker.",
+          dl_th_file: "Release File",
+          dl_th_plat: "Target",
+          dl_th_size: "Size",
+          dl_sz_ova: "251.14 MiB<br><span style=\"color:var(--muted);font-size:11.5px;\">263 342 080 B</span>",
+          dl_sz_doc: "49.18 MiB<br><span style=\"color:var(--muted);font-size:11.5px;\">51 573 338 B</span>",
+          qs_subhead: "Quick Setup Instructions",
+          tab_ova: "VirtualBox Appliance (.ova)",
+          tab_docker: "Docker Container (linux/amd64)",
+          ova_1: "Download <code>PLCLogic_Community_v2.2.0_x86_64.ova</code> and <code>SHA256SUMS.txt</code> from GitHub Releases and verify the hash.",
+          ova_2: "In VirtualBox run <code>File → Import Appliance</code>, then set Network Adapter 1 to <strong>Bridged Adapter</strong> on your active NIC.",
+          ova_3: "Start the VM and read the DHCP IP address printed on the console login prompt.",
+          ova_4: "Open <code>http://&lt;VM-IP&gt;</code> in a browser (redirects to <code>https://&lt;VM-IP&gt;</code>) and accept the certificate (or install Device Root CA <code>.crt</code>). On first boot, <code>admin</code> and the generated password are <strong>auto-filled in the login form</strong> (no Linux console lookup needed); sign in and set your permanent password.",
+          ova_5: "Click the <strong>Community / License</strong> badge in the top Web UI bar to download <code>Demo_TCONT_CP_PID.migpkg</code> (STEP 7 LAD/CFC demos are there as well). Then import it via <code>File → Package Manager</code>, switch CPU to <strong>RUN-P</strong>, and open Runtime mode.",
+          cmd_sha: "Verify checksum (Linux / Git Bash)",
+          btn_copy: "Copy",
+          ov_k0: "Host Requirements",
+          ov_v0: "2 vCPU · 2 GB RAM · ~1 GB disk (VirtualBox 6.1/7.x)",
+          ov_k1: "Networking",
+          ov_v1: "Bridged (DHCP)",
+          ov_k2: "Exposed Ports",
+          ov_k3: "PROFINET L2",
+          ov_v3: "Supported (0x8892)",
+          ov_k4: "PowerShell Check",
+          ova_note: "Use the .ova image whenever you need raw Layer-2 PROFINET DCP/RT scanning or direct bridged connectivity from STEP 7 v5.x.",
+          doc_1: "Download <code>plclogic-lcrtx-community-docker-2.2.0.tar.gz</code> from Releases and <code>docker-compose.yml</code> from the repository root.",
+          doc_2: "Load the OCI image and start the container in detached mode using the commands below.",
+          doc_3: "Open <code>http://localhost</code> (redirects to <code>https://localhost</code>) and complete the initial password setup.",
+          cmd_doc: "Load image & start service",
+          dk_k1: "Platform",
+          dk_k2: "Published Ports",
+          dk_k3: "Profile",
+          dk_k4: "PROFINET L2",
+          dk_v4: "Not available in L3 container",
+          doc_note: "The Docker build runs unprivileged with L3 TCP/UDP protocols (S7comm :102, Modbus TCP :502, HTTPS :443). Switch to the VirtualBox .ova if you need raw L2 PROFINET RT.",
+          ed_title: "Editions Overview",
+          ed_th_feat: "Feature",
+          ed_r1: "External I/O (PAE + PAA)",
+          ed_r1_c: "Up to 64 Bytes",
+          ed_r1_s: "Scalable tiers (128 B+)",
+          ed_r1_h: "Full hardware I/O",
+          ed_r2: "Internal SoftBus (127.0.0.1:102)",
+          ed_unlim: "Unlimited",
+          ed_r3: "STEP 7 v5.x (.MC7) & SFB 58 / SFB 206",
+          ed_r4: "VectorWorX32 Web SCADA (HTTPS :443)",
+          ed_inc: "Included",
+          ed_r5: "Runtime / Networking Profile",
+          ed_r5_c: "posix_only (.ova: L2 PNIO RT)",
+          ed_r5_s: "Industrial Ethernet",
+          ed_r5_h: "Deterministic Hard-RT",
+          ed_r6: "Licensing",
+          ed_r6_c: "Free · education & evaluation only (non-industrial)",
+          ed_r6_s: "Commercial license",
+          ed_r6_h: "Hardware appliance",
+          docs_title: "Documentation & Support",
+          vid_head: "Video Walkthroughs",
+          vid_body: "Short technical walkthrough videos covering VirtualBox .ova / Docker setup, first-boot login, .migpkg import, live STEP 7 v5.x online connection, and SFB 58 PID/PWM auto-tuning are in preparation for YouTube and RuTube.",
+          vid_foot_html: "Release announcements and video links will be posted in <a href=\"https://github.com/Greeds74/plclogic-community/discussions\">GitHub Discussions</a>.",
+          res_head: "Project Documents & Channels",
+          lk_qs_t: "QuickStart Guide (EN / RU)",
+          lk_qs_d: "Step-by-step setup for VirtualBox, Docker, and STEP 7 connection",
+          lk_rel_t: "GitHub Releases — v2.2.0",
+          lk_rel_d: "Download .ova, Docker tarball, and SHA256SUMS.txt",
+          lk_iss_t: "Issue Tracker",
+          lk_iss_d: "Bug reports, compatibility notes, and feature proposals",
+          lk_dis_t: "Discussions",
+          lk_dis_d: "Q&A, bench configurations, and release announcements",
+          lk_eula_t: "End-User License Agreement (EULA)",
+          lk_eula_d: "Usage terms for Community Edition v2.2.0",
+          lk_tp_t: "Third-Party Notices",
+          lk_tp_d: "Open-source component licenses bundled in the image",
+          trademark: "SIMATIC®, STEP 7®, WinLC RTX®, S7-300®, S7-400®, and PROFINET® are registered trademarks of Siemens AG and/or PROFIBUS & PROFINET International (PI). This project is an independent clean-room implementation and is not affiliated with, endorsed by, or sponsored by Siemens AG.",
+          lb_close: "Close (Esc)",
+          lb_prev: "Prev",
+          lb_next: "Next",
+          fig_prefix: "Fig."
+        },
+        ru: {
+          page_title: "PLCLogic LC-RTX и VectorWorX32 SCADA — Community Edition v2.2.0",
+          nav_overview: "Обзор",
+          nav_shots: "Скриншоты",
+          nav_specs: "Характеристики",
+          nav_arch: "Архитектура",
+          nav_dl: "Загрузка",
+          nav_editions: "Редакции",
+          nav_docs: "Документация",
+          nav_btn_dl: "Скачать",
+          crumb_path: "Системы автоматизации / SoftPLC и Web SCADA / PLCLogic LC-RTX Community",
+          crumb_meta: "Релиз v2.2.0 · x86_64 · 2026-12",
+          hero_cat: "Редакция Community · Техническое описание",
+          intended_use_notice: "<strong>Назначение релиза:</strong> Редакция Community Edition v2.2.0 предназначена исключительно для обучения и ознакомления с продуктом и <strong>не предназначена для полевого и промышленного использования</strong>. Авторы не несут ответственности за любой ущерб и последствия неправильного или нецелевого применения.",
+          hero_sub: "Community Edition v2.2.0 — SoftPLC STEP 7 v5.x (MC7) и HTML5 Web SCADA",
+          hero_p1: "Независимая среда выполнения стандартных блоков STEP 7 v5.x (.MC7) под x86_64 Linux со встроенным браузерным редактором и сервером визуализации. Предназначена сугубо для обучения, учебных стендов, изучения ПИД-регулирования и ознакомления с продуктом — не для полевого и промышленного использования.",
+          hero_p2: "Поставляется в виде готового образа VirtualBox (.ova) и Docker OCI. Без аппаратного ключа, активации и ограничения по сроку. Внешний обмен ввода-вывода ограничен 64 байтами; внутренняя логика и локальная шина SoftBus не ограничиваются.",
+          cta_ova: "Скачать .ova — 251 МиБ",
+          cta_docker: "Образ Docker — 49 МиБ",
+          cta_gh: "Репозиторий GitHub",
+          hero_note: "<strong>В комплекте с образом:</strong> демопакет двухконтурного ПИД <code>Demo_TCONT_CP_PID.migpkg</code> (<code>SFB 58</code> + <code>SFB 206</code>, архив трендов 100 мс) и проекты STEP 7 v5.x <code>LAD</code> / <code>CFC</code>, доступные для скачивания прямо из веб-интерфейса.",
+          ktd_head: "Основные данные",
+          ktd_rel_k: "Версия",
+          ktd_core_k: "Ядро ПЛК",
+          ktd_core_v: "LC-RTX MC7 VM (OB1, OB35, OB100, FC, FB, DB, SFB, SFC)",
+          ktd_pid_k: "ПИД / ШИМ",
+          ktd_scada_k: "Web SCADA",
+          ktd_scada_v: "VectorWorX32 HTML5 Studio и Runtime (HTTPS :443)",
+          ktd_io_k: "Квота внешнего I/O",
+          ktd_io_v: "64 байта (PAE + PAA, ≈ 16 REAL) · SoftBus: без лимита",
+          ktd_proto_k: "Протоколы",
+          ktd_dist_k: "Поставка",
+          ktd_lic_k: "Лицензия",
+          ktd_lic_v: "Бесплатно · только обучение и ознакомление (не для пром. эксплуатации)",
+          gal_title: "Скриншоты",
+          gal_ref: "СНЯТО С РАБОЧЕЙ ВМ · v2.2.0",
+          gal_lead: "Все снимки сделаны с работающей виртуальной машины VirtualBox с загруженным пакетом Demo_TCONT_CP_PID.migpkg. Выберите миниатюру для просмотра или нажмите на кадр, чтобы открыть его во весь экран.",
+          btn_full: "На весь экран",
+          th_1: "Рантайм ПИД (100 мс)",
+          th_2: "VectorWorX32 Studio",
+          th_3: "Ядра VectorDriver",
+          th_4: "Инспектор DB21 MC7",
+          th_5: "Квота и демопакеты",
+          th_6: "STEP 7 онлайн (LAD)",
+          spec_title: "Технические характеристики",
+          sp_col_param: "Параметр",
+          sp_col_val: "Значение",
+          sp_col_note: "Примечание",
+          grp_plc: "1. Среда выполнения ПЛК (LC-RTX)",
+          sp_1_p: "Поддерживаемые блоки",
+          sp_1_n: "Нативный байткод STEP 7 v5.x (.MC7), включая OB1, OB35 (циклическое прерывание) и OB100 (пуск).",
+          sp_2_p: "Подключение среды разработки",
+          sp_2_n: "Загрузка/выгрузка блоков, управление RUN/STOP и онлайн-мониторинг LAD/CFC напрямую из SIMATIC Manager (станция WinLC RTX; свои GSD/HSP не требуются; в демопроектах IP ВМ подставляется автоматически).",
+          sp_3_p: "ПИД и модель объекта",
+          sp_3_n: "TCONT_CP с непрерывным и импульсным выходом ШИМ (QPULSE), автонастройкой (TUN_ON) и моделью объекта PROC_C.",
+          sp_4_p: "Внутренняя шина SoftBus",
+          sp_4_n: "Локальная связь LC-RTX и VectorWorX32 SCADA. Не расходует лимит 64 байта внешнего I/O.",
+          sp_5_p: "Формат архива проекта",
+          sp_5_n: "Один файл с блоками ПЛК, экранами HMI, тегами и настройками архивов для резервного копирования и переноса.",
+          grp_comm: "2. Связь и протоколы",
+          sp_6_p: "S7comm (RFC 1006)",
+          sp_6_n: "Сервер для инженерной станции и клиентский драйвер для внешних S7-совместимых контроллеров.",
+          sp_7_p: "Modbus TCP / RTU",
+          sp_7_n: "Драйвер опроса с выбором порядка слов 32-бит (ABCD / CDAB / BADC / DCBA) и инспектором регистров.",
+          sp_8_p: "PROFINET DCP и RT",
+          sp_8_n: "Работает в образе VirtualBox (.ova) при сетевом мосте (Bridged). В непривилегированном Docker (posix_only) отключён.",
+          sp_9_p: "Сетевой периметр при старте",
+          sp_9_v: "Только активный .scp",
+          sp_9_n: "Чистая загрузка без предсозданных тегов и фонового опроса TCP :102 вне конфигурации проекта.",
+          sp_10_p: "Лимит внешнего I/O",
+          sp_10_v: "64 байта (PAE + PAA, ≈ 16 REAL / 32 INT)",
+          sp_10_n: "Суммарный бюджет для внешних подключений PROFINET, Modbus, S7 Partner и удалённых клиентов SCADA.",
+          grp_scada: "3. Web SCADA и архив (VectorWorX32)",
+          sp_11_p: "Редактор и клиент оператора",
+          sp_11_n: "Работает в обычном браузере без плагинов. HTTP :80 автоматически перенаправляет (301) на HTTPS :443.",
+          sp_12_p: "Архивы трендов",
+          sp_12_v: "От 100 мс",
+          sp_12_n: "Запись временных рядов, масштабирование (1m / 5m / 15m / 1h / 6h / 24h / 7d) и журнал тревог.",
+          sp_13_p: "Онлайн-инспектор DB",
+          sp_13_n: "Разбор структур DB по дескрипторам типов MC7, сырой big-endian hex-дамп и привязка тега в один клик.",
+          sp_14_p: "Языки интерфейса",
+          sp_14_v: "7 языков",
+          sp_14_n: "Английский (по умолчанию), русский, немецкий, итальянский, китайский, хинди, арабский.",
+          grp_sec: "4. Безопасность и поставка",
+          sp_15_p: "Шифрование",
+          sp_15_n: "Индивидуальный TLS-сертификат на узел; корневой сертификат Device Root CA (.crt) доступен для скачивания.",
+          sp_16_p: "Управление доступом",
+          sp_16_n: "Ролевые учётные записи (RBAC). При первом входе требуется смена временного пароля.",
+          sp_17_p: "Платформы",
+          sp_17_n: "Образ VirtualBox .ova (2 vCPU, 2 ГБ ОЗУ, ~1 ГБ на диске / 16 ГБ thin, VirtualBox 6.1/7.x) и непривилегированный контейнер Docker OCI (posix_only).",
+          arch_title: "Архитектура системы",
+          arch_lead: "Внешний обмен с полем проходит через границу квоты 64 байта. Внутренняя связь между ядром MC7 и VectorWorX32 SCADA идёт по локальной шине SoftBus (127.0.0.1:102) без ограничения объёма.",
+          dl_title: "Загрузка и ввод в работу",
+          dl_lead: "Бинарные файлы опубликованы в разделе GitHub Releases. Перед импортом в VirtualBox или загрузкой в Docker проверьте контрольную сумму SHA-256 по файлу SHA256SUMS.txt.",
+          dl_th_file: "Файл релиза",
+          dl_th_plat: "Платформа",
+          dl_th_size: "Размер",
+          dl_sz_ova: "251.14 МиБ<br><span style=\"color:var(--muted);font-size:11.5px;\">263 342 080 Б</span>",
+          dl_sz_doc: "49.18 МиБ<br><span style=\"color:var(--muted);font-size:11.5px;\">51 573 338 Б</span>",
+          qs_subhead: "Краткий порядок запуска",
+          tab_ova: "Образ VirtualBox (.ova)",
+          tab_docker: "Контейнер Docker (linux/amd64)",
+          ova_1: "Скачайте <code>PLCLogic_Community_v2.2.0_x86_64.ova</code> и <code>SHA256SUMS.txt</code> из GitHub Releases и проверьте сумму.",
+          ova_2: "В VirtualBox выполните <code>File → Import Appliance</code>, затем переключите Network Adapter 1 в режим <strong>Bridged Adapter</strong>.",
+          ova_3: "Запустите ВМ и запишите IP-адрес, полученный по DHCP и показанный в консоли.",
+          ova_4: "Откройте <code>http://&lt;IP-ВМ&gt;</code> (выполнится редирект на <code>https://&lt;IP-ВМ&gt;</code>) и примите сертификат (или установите Device Root CA <code>.crt</code>). При первом запуске логин <code>admin</code> и сгенерированный пароль <strong>автоподставляются прямо в форму входа</strong> (в консоль Linux заходить не нужно); войдите и задайте постоянный пароль.",
+          ova_5: "Нажмите бейдж <strong>Community / License</strong> в верхней панели Web UI, чтобы скачать <code>Demo_TCONT_CP_PID.migpkg</code> (там же находятся проекты STEP 7 LAD/CFC). Затем импортируйте пакет через <code>File → Package Manager</code>, переведите ЦПУ в <strong>RUN-P</strong> и откройте режим Runtime.",
+          cmd_sha: "Проверка суммы (Linux / Git Bash)",
+          btn_copy: "Копировать",
+          ov_k0: "Требования ВМ",
+          ov_v0: "2 vCPU · 2 ГБ ОЗУ · ~1 ГБ на диске (VirtualBox 6.1/7.x)",
+          ov_k1: "Сеть",
+          ov_v1: "Сетевой мост (DHCP)",
+          ov_k2: "Порты",
+          ov_k3: "PROFINET L2",
+          ov_v3: "Поддерживается (0x8892)",
+          ov_k4: "Проверка PowerShell",
+          ova_note: "Выбирайте образ .ova, если требуется сканирование и обмен L2 PROFINET DCP/RT или прямое подключение из STEP 7 v5.x по мосту.",
+          doc_1: "Скачайте <code>plclogic-lcrtx-community-docker-2.2.0.tar.gz</code> из Releases и <code>docker-compose.yml</code> из корня репозитория.",
+          doc_2: "Загрузите образ OCI и запустите контейнер командами ниже.",
+          doc_3: "Откройте <code>http://localhost</code> (редирект на <code>https://localhost</code>) и завершите первичную настройку пароля.",
+          cmd_doc: "Загрузка образа и запуск",
+          dk_k1: "Платформа",
+          dk_k2: "Публикуемые порты",
+          dk_k3: "Профиль",
+          dk_k4: "PROFINET L2",
+          dk_v4: "Недоступен в L3-контейнере",
+          doc_note: "Контейнер Docker работает без привилегий с L3-протоколами (S7comm :102, Modbus TCP :502, HTTPS :443). Для L2 PROFINET RT используйте образ VirtualBox .ova.",
+          ed_title: "Сравнение редакций",
+          ed_th_feat: "Параметр",
+          ed_r1: "Внешний I/O (PAE + PAA)",
+          ed_r1_c: "До 64 байт",
+          ed_r1_s: "Расширяемые пакеты (от 128 Б)",
+          ed_r1_h: "Полный аппаратный I/O",
+          ed_r2: "Внутренняя шина SoftBus (127.0.0.1:102)",
+          ed_unlim: "Без лимита",
+          ed_r3: "STEP 7 v5.x (.MC7) и SFB 58 / SFB 206",
+          ed_r4: "VectorWorX32 Web SCADA (HTTPS :443)",
+          ed_inc: "Включено",
+          ed_r5: "Профиль исполнения / сети",
+          ed_r5_c: "posix_only (.ova: L2 PNIO RT)",
+          ed_r5_s: "Industrial Ethernet",
+          ed_r5_h: "Детерминированный Hard-RT",
+          ed_r6: "Лицензирование",
+          ed_r6_c: "Бесплатно · только обучение и ознакомление (не для пром. эксплуатации)",
+          ed_r6_s: "Коммерческая лицензия",
+          ed_r6_h: "Аппаратный контроллер",
+          docs_title: "Документация и поддержка",
+          vid_head: "Видеообзоры",
+          vid_body: "Короткие технические видеообзоры по запуску .ova / Docker, первому входу, импорту .migpkg, живому подключению STEP 7 v5.x и автонастройке ПИД/ШИМ SFB 58 готовятся к публикации на YouTube и RuTube.",
+          vid_foot_html: "Анонсы выпусков и ссылки на видео будут публиковаться в <a href=\"https://github.com/Greeds74/plclogic-community/discussions\">GitHub Discussions</a>.",
+          res_head: "Документы и каналы проекта",
+          lk_qs_t: "Руководство быстрого старта (EN / RU)",
+          lk_qs_d: "Пошаговый запуск в VirtualBox, Docker и подключение STEP 7",
+          lk_rel_t: "GitHub Releases — v2.2.0",
+          lk_rel_d: "Скачивание .ova, архива Docker и SHA256SUMS.txt",
+          lk_iss_t: "Трекер задач (Issues)",
+          lk_iss_d: "Ошибки, вопросы совместимости и предложения по функциям",
+          lk_dis_t: "Обсуждения (Discussions)",
+          lk_dis_d: "Вопросы по настройке, примеры стендов и анонсы релизов",
+          lk_eula_t: "Лицензионное соглашение (EULA)",
+          lk_eula_d: "Условия использования Community Edition v2.2.0",
+          lk_tp_t: "Сторонние компоненты",
+          lk_tp_d: "Уведомления о лицензиях открытых библиотек в составе образа",
+          trademark: "SIMATIC®, STEP 7®, WinLC RTX®, S7-300®, S7-400® и PROFINET® являются зарегистрированными товарными знаками Siemens AG и/или PROFIBUS & PROFINET International (PI). Проект является независимой clean-room реализацией и не связан с компанией Siemens AG.",
+          lb_close: "Закрыть (Esc)",
+          lb_prev: "Назад",
+          lb_next: "Далее",
+          fig_prefix: "Рис."
+        }
+      };
+
+      var lang = "en";
+      var currentShot = 0;
+
+      try {
+        var qsLang = new URLSearchParams(window.location.search).get("lang");
+        var saved = window.localStorage.getItem("plclogic_docs_lang");
+        if (qsLang === "ru" || qsLang === "en") lang = qsLang;
+        else if (saved === "ru" || saved === "en") lang = saved;
+      } catch (e) {}
+
+      function applyShot(idx) {
+        currentShot = (idx + SHOTS.length) % SHOTS.length;
+        var s = SHOTS[currentShot];
+        var title = lang === "ru" ? s.title_ru : s.title_en;
+        var cap = lang === "ru" ? s.cap_ru : s.cap_en;
+        var fig = (I18N[lang].fig_prefix || "Fig.") + " " + (currentShot + 1) + " / " + SHOTS.length;
+
+        var img = document.getElementById("stage-img");
+        img.src = s.src;
+        img.alt = title;
+        document.getElementById("stage-fig").textContent = fig;
+        document.getElementById("stage-title").textContent = title;
+        document.getElementById("stage-cap").textContent = cap;
+
+        var thumbs = document.querySelectorAll(".thumb-btn");
+        for (var i = 0; i < thumbs.length; i++) {
+          var active = Number(thumbs[i].getAttribute("data-shot-index")) === currentShot;
+          thumbs[i].classList.toggle("active", active);
+          thumbs[i].setAttribute("aria-selected", active ? "true" : "false");
+        }
+
+        if (document.getElementById("lightbox").classList.contains("open")) {
+          updateLightbox();
+        }
+      }
+
+      function updateLightbox() {
+        var s = SHOTS[currentShot];
+        document.getElementById("lb-img").src = s.src;
+        document.getElementById("lb-img").alt = lang === "ru" ? s.title_ru : s.title_en;
+        document.getElementById("lb-counter").textContent = (currentShot + 1) + " / " + SHOTS.length;
+        document.getElementById("lb-caption").textContent =
+          (lang === "ru" ? s.title_ru : s.title_en) + " — " + (lang === "ru" ? s.cap_ru : s.cap_en);
+      }
+
+      function openLightbox(idx) {
+        if (typeof idx === "number") applyShot(idx);
+        document.getElementById("lightbox").classList.add("open");
+        updateLightbox();
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "ru" ? "ru" : "en";
+        document.documentElement.lang = lang;
+        try { window.localStorage.setItem("plclogic_docs_lang", lang); } catch (e) {}
+
+        document.getElementById("lang-en").classList.toggle("active", lang === "en");
+        document.getElementById("lang-ru").classList.toggle("active", lang === "ru");
+
+        var dict = I18N[lang];
+        if (dict.page_title) document.title = dict.page_title;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+        var hnodes = document.querySelectorAll("[data-i18n-html]");
+        for (var j = 0; j < hnodes.length; j++) {
+          var hk = hnodes[j].getAttribute("data-i18n-html");
+          if (dict[hk]) hnodes[j].innerHTML = dict[hk];
+        }
+
+        applyShot(currentShot);
+      }
+
+      function switchTab(name) {
+        var btns = document.querySelectorAll(".tab-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute("data-tab") === name;
+          btns[i].classList.toggle("active", on);
+          btns[i].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        document.getElementById("panel-ova").classList.toggle("active", name === "ova");
+        document.getElementById("panel-docker").classList.toggle("active", name === "docker");
+      }
+
+      document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+      document.getElementById("lang-ru").addEventListener("click", function () { applyLang("ru"); });
+
+      var thumbs = document.querySelectorAll(".thumb-btn");
+      for (var t = 0; t < thumbs.length; t++) {
+        thumbs[t].addEventListener("click", function () {
+          applyShot(Number(this.getAttribute("data-shot-index")));
+        });
+      }
+
+      document.getElementById("stage-zoom-btn").addEventListener("click", function () { openLightbox(currentShot); });
+      document.getElementById("stage-full-btn").addEventListener("click", function () { openLightbox(currentShot); });
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", function () { applyShot(currentShot - 1); });
+      document.getElementById("lb-next").addEventListener("click", function () { applyShot(currentShot + 1); });
+      document.getElementById("lightbox").addEventListener("click", function (e) {
+        if (e.target === this) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var lb = document.getElementById("lightbox");
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") applyShot(currentShot - 1);
+        else if (e.key === "ArrowRight") applyShot(currentShot + 1);
+      });
+
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      for (var b = 0; b < tabBtns.length; b++) {
+        tabBtns[b].addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
+      }
+      var jumpBtns = document.querySelectorAll("[data-tab-jump]");
+      for (var jp = 0; jp < jumpBtns.length; jp++) {
+        jumpBtns[jp].addEventListener("click", function () { switchTab(this.getAttribute("data-tab-jump")); });
+      }
+
+      var copyBtns = document.querySelectorAll(".copy-btn");
+      for (var c = 0; c < copyBtns.length; c++) {
+        copyBtns[c].addEventListener("click", function () {
+          var btn = this;
+          var txt = btn.getAttribute("data-copy");
+          var doneLabel = lang === "ru" ? "Скопировано" : "Copied";
+          var origLabel = I18N[lang].btn_copy;
+          function flash() {
+            btn.textContent = doneLabel;
+            setTimeout(function () { btn.textContent = origLabel; }, 1400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(flash, flash);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (err) {}
+            document.body.removeChild(ta);
+            flash();
+          }
+        });
+      }
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

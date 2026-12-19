@@ -1,0 +1,2 @@
+eade8282736000b52689fc689850078b7de3c6ca00c23b0f7d7166cfa9ab145f  PLCLogic_Community_v2.2.0_x86_64.ova
+a40b8f1ed968431fee5c062e76570eb96b9357904b034a25ca0e1f82f0e74136  plclogic-lcrtx-community-docker-2.2.0.tar.gz
