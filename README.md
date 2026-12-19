@@ -30,12 +30,12 @@
 
 ## Live Screenshots
 
-All screenshots below were captured directly from a live `v2.2.0` Community instance running the included **`Demo_TCONT_CP_PID.migpkg`** dual-loop bench (`SFB 58 + SFB 206` over local `SoftBus 127.0.0.1:102`, `0 B` external I/O).
+All media below was captured directly from a live `v2.2.0` Community instance running the included **`Demo_TCONT_CP_PID.migpkg`** dual-loop bench (`SFB 58 + SFB 206` over local `SoftBus 127.0.0.1:102`, `0 B` external I/O) — a 15-second live recording followed by static HD screenshots.
 
 <p align="center">
-  <img src="docs/assets/01-pid-runtime-live.png" alt="VectorWorX32 Runtime — Dual-Loop SFB 58 PID + SFB 206 Plant Simulator with 100 ms Live Trend" width="100%">
+  <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime — Live Dual-Loop SFB 58 PID + SFB 206 Step Response (15 s)" width="100%">
   <br>
-  <em><b>Operator Runtime Mode:</b> Dual-loop <code>SFB 58 (TCONT_CP)</code> + <code>SFB 206 (PROC_C)</code> bench with live <code>100 ms</code> historical trend (<code>ARC_SFB58_PID</code>).</em>
+  <em><b>Live Operator Runtime (15 s):</b> Real-time setpoint steps (<code>SP1: 35% → 78%</code>, <code>SP2: 60% → 28%</code>) on the <code>100 ms</code> historical trend (<code>ARC_SFB58_PID</code>) with PLC write readback confirmation over <code>SoftBus</code>.<br>HD <code>1288×768</code> MP4 plays on the <a href="https://greeds74.github.io/plclogic-community/#screenshots">Live Showcase</a> · <a href="docs/assets/01-pid-runtime-live.png">Static HD PNG</a></em>
 </p>
 
 <table>

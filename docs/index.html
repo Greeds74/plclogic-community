@@ -418,7 +418,8 @@
       cursor: zoom-in;
       line-height: 0;
     }
-    .stage-img-btn img {
+    .stage-img-btn img,
+    .stage-img-btn video {
       display: block;
       width: 100%;
       max-height: 620px;
@@ -433,6 +434,12 @@
       padding: 12px 16px;
       background: #FFFFFF;
       border-top: 1px solid var(--border);
+    }
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .stage-fig {
       font-family: var(--mono);
@@ -483,6 +490,25 @@
       object-fit: cover;
       border-bottom: 1px solid var(--border-light);
       background: #141C24;
+    }
+    .thumb-media {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .thumb-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 1px 6px;
+      background: rgba(0, 0, 40, 0.88);
+      border: 1px solid var(--petrol);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
     }
     .thumb-meta {
       padding: 7px 9px;
@@ -927,7 +953,8 @@
       align-items: center;
       justify-content: center;
     }
-    .lb-body img {
+    .lb-body img,
+    .lb-body video {
       max-width: 100%;
       max-height: 100%;
       border: 1px solid #4E5676;
@@ -983,6 +1010,7 @@
       .hero-subtitle { font-size: 14px; }
       section { padding: 30px 0; }
       .stage-bar { flex-direction: column; }
+      .stage-actions { width: 100%; justify-content: flex-start; }
       .thumb-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1109,33 +1137,40 @@
     <section id="screenshots" class="bg-alt">
       <div class="container">
         <div class="sec-head">
-          <h2 data-i18n="gal_title">Screenshots</h2>
+          <h2 data-i18n="gal_title">Live Demo &amp; Screenshots</h2>
           <span class="sec-ref" data-i18n="gal_ref">CAPTURED FROM LIVE VM · v2.2.0</span>
         </div>
         <p class="sec-lead" data-i18n="gal_lead">
-          All captures come directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg. Select a thumbnail below to switch the preview, or click the image to open it full screen.
+          All media comes directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg — a 15-second live PID runtime recording plus 5 static HD captures. Select a thumbnail below to switch the preview, or click the frame to open it full screen.
         </p>
 
         <div class="gallery-stage">
           <button type="button" class="stage-img-btn" id="stage-zoom-btn" aria-label="Open screenshot full screen">
-            <img id="stage-img" src="assets/01-pid-runtime-live.png" alt="Dual-loop SFB 58 PID runtime screen">
+            <img id="stage-img" src="assets/01-pid-runtime-live.png" alt="Dual-loop SFB 58 PID runtime screen" style="display:none">
+            <video id="stage-video" src="assets/demo-pid-live.mp4" poster="assets/01-pid-runtime-live.png" autoplay loop muted playsinline preload="metadata" aria-label="Dual-loop SFB 58 PID live runtime demo"></video>
           </button>
           <div class="stage-bar">
             <div>
               <div class="stage-fig" id="stage-fig">Fig. 1 / 6</div>
-              <div class="stage-title" id="stage-title">Operator Runtime — Dual-Loop SFB 58 PID + SFB 206</div>
-              <div class="stage-cap" id="stage-cap">Live step responses on the 100 ms trend (ARC_SFB58_PID), valve actuators, level indicators, PLC write readback confirmation, and OB1 scan time over SoftBus.</div>
+              <div class="stage-title" id="stage-title">Live Runtime Demo (15 s) — Dual-Loop SFB 58 PID + SFB 206</div>
+              <div class="stage-cap" id="stage-cap">Real-time VirtualBox capture: SP1 stepped 35% → 78% and SP2 stepped 60% → 28% with live 100 ms trend (ARC_SFB58_PID), PLC write readback confirmation, and OB1 scan time over SoftBus.</div>
             </div>
-            <button type="button" class="btn btn-outline-navy btn-sm" id="stage-full-btn" data-i18n="btn_full">Full Size</button>
+            <div class="stage-actions">
+              <button type="button" class="btn btn-outline-navy btn-sm" id="stage-play-btn" data-i18n="btn_pause">Pause</button>
+              <button type="button" class="btn btn-outline-navy btn-sm" id="stage-full-btn" data-i18n="btn_full">Full Size</button>
+            </div>
           </div>
         </div>
 
         <div class="thumb-grid" role="tablist" aria-label="Screenshot selector">
           <button type="button" class="thumb-btn active" data-shot-index="0" role="tab" aria-selected="true">
-            <img src="assets/01-pid-runtime-live.png" alt="Thumbnail 1: PID Runtime">
+            <span class="thumb-media">
+              <img src="assets/01-pid-runtime-live.png" alt="Thumbnail 1: PID Runtime">
+              <span class="thumb-badge">LIVE 15s</span>
+            </span>
             <span class="thumb-meta">
               <span class="thumb-num">01</span>
-              <span class="thumb-lbl" data-i18n="th_1">PID Runtime (100 ms)</span>
+              <span class="thumb-lbl" data-i18n="th_1">PID Runtime (Live)</span>
             </span>
           </button>
           <button type="button" class="thumb-btn" data-shot-index="1" role="tab" aria-selected="false">
@@ -1727,6 +1762,7 @@ docker compose up -d</pre>
     </div>
     <div class="lb-body">
       <img id="lb-img" src="assets/01-pid-runtime-live.png" alt="Dual-loop SFB 58 PID runtime screen">
+      <video id="lb-video" controls loop muted playsinline preload="metadata" poster="assets/01-pid-runtime-live.png" style="display:none"></video>
     </div>
     <div class="lb-foot">
       <span id="lb-caption"></span>
@@ -1742,10 +1778,11 @@ docker compose up -d</pre>
       var SHOTS = [
         {
           src: "assets/01-pid-runtime-live.png",
-          title_en: "Operator Runtime — Dual-Loop SFB 58 PID + SFB 206",
-          cap_en: "Live step responses on the 100 ms trend (ARC_SFB58_PID), valve actuators, level indicators, PLC write readback confirmation, and OB1 scan time over SoftBus.",
-          title_ru: "Режим оператора — двухконтурный ПИД SFB 58 + SFB 206",
-          cap_ru: "Переходные процессы на тренде 100 мс (ARC_SFB58_PID), клапаны, баки, подтверждение записи от ПЛК и время цикла OB1 по внутренней шине SoftBus."
+          video: "assets/demo-pid-live.mp4",
+          title_en: "Live Runtime Demo (15 s) — Dual-Loop SFB 58 PID + SFB 206",
+          cap_en: "Real-time VirtualBox capture: SP1 stepped 35% → 78% and SP2 stepped 60% → 28% with live 100 ms trend (ARC_SFB58_PID), PLC write readback confirmation, and OB1 scan time over SoftBus.",
+          title_ru: "Живой режим оператора (15 с) — двухконтурный ПИД SFB 58 + SFB 206",
+          cap_ru: "Запись в реальном времени с ВМ VirtualBox: шаг уставки SP1 35% → 78% и SP2 60% → 28%, отклик на тренде 100 мс (ARC_SFB58_PID), подтверждение записи от ПЛК и время цикла OB1 по SoftBus."
         },
         {
           src: "assets/02-vectorworx-studio.png",
@@ -1819,11 +1856,13 @@ docker compose up -d</pre>
           ktd_dist_k: "Distribution",
           ktd_lic_k: "License",
           ktd_lic_v: "Free · education & evaluation only (non-industrial)",
-          gal_title: "Screenshots",
+          gal_title: "Live Demo & Screenshots",
           gal_ref: "CAPTURED FROM LIVE VM · v2.2.0",
-          gal_lead: "All captures come directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg. Select a thumbnail below to switch the preview, or click the image to open it full screen.",
+          gal_lead: "All media comes directly from a running VirtualBox instance executing Demo_TCONT_CP_PID.migpkg — a 15-second live PID runtime recording plus 5 static HD captures. Select a thumbnail below to switch the preview, or click the frame to open it full screen.",
           btn_full: "Full Size",
-          th_1: "PID Runtime (100 ms)",
+          btn_pause: "Pause",
+          btn_play: "Play",
+          th_1: "PID Runtime (Live)",
           th_2: "VectorWorX32 Studio",
           th_3: "VectorDriver Cores",
           th_4: "DB21 MC7 Inspector",
@@ -2005,11 +2044,13 @@ docker compose up -d</pre>
           ktd_dist_k: "Поставка",
           ktd_lic_k: "Лицензия",
           ktd_lic_v: "Бесплатно · только обучение и ознакомление (не для пром. эксплуатации)",
-          gal_title: "Скриншоты",
+          gal_title: "Живое демо и скриншоты",
           gal_ref: "СНЯТО С РАБОЧЕЙ ВМ · v2.2.0",
-          gal_lead: "Все снимки сделаны с работающей виртуальной машины VirtualBox с загруженным пакетом Demo_TCONT_CP_PID.migpkg. Выберите миниатюру для просмотра или нажмите на кадр, чтобы открыть его во весь экран.",
+          gal_lead: "Все материалы сняты напрямую с работающей виртуальной машины VirtualBox с пакетом Demo_TCONT_CP_PID.migpkg — 15-секундная живая запись ПИД-регулятора и 5 статических HD-снимков. Выберите миниатюру для переключения или нажмите на кадр, чтобы открыть его во весь экран.",
           btn_full: "На весь экран",
-          th_1: "Рантайм ПИД (100 мс)",
+          btn_pause: "Пауза",
+          btn_play: "Воспроизвести",
+          th_1: "Рантайм ПИД (Live)",
           th_2: "VectorWorX32 Studio",
           th_3: "Ядра VectorDriver",
           th_4: "Инспектор DB21 MC7",
@@ -2161,6 +2202,12 @@ docker compose up -d</pre>
 
       var lang = "en";
       var currentShot = 0;
+      var userPaused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var stageImg = document.getElementById("stage-img");
+      var stageVideo = document.getElementById("stage-video");
+      var stagePlayBtn = document.getElementById("stage-play-btn");
+      var lbImg = document.getElementById("lb-img");
+      var lbVideo = document.getElementById("lb-video");
 
       try {
         var qsLang = new URLSearchParams(window.location.search).get("lang");
@@ -2169,16 +2216,44 @@ docker compose up -d</pre>
         else if (saved === "ru" || saved === "en") lang = saved;
       } catch (e) {}
 
+      function syncPlayBtn() {
+        var paused = userPaused || stageVideo.paused;
+        stagePlayBtn.textContent = paused ? I18N[lang].btn_play : I18N[lang].btn_pause;
+        stagePlayBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      }
+
       function applyShot(idx) {
         currentShot = (idx + SHOTS.length) % SHOTS.length;
         var s = SHOTS[currentShot];
         var title = lang === "ru" ? s.title_ru : s.title_en;
         var cap = lang === "ru" ? s.cap_ru : s.cap_en;
         var fig = (I18N[lang].fig_prefix || "Fig.") + " " + (currentShot + 1) + " / " + SHOTS.length;
+        var lbOpen = document.getElementById("lightbox").classList.contains("open");
 
-        var img = document.getElementById("stage-img");
-        img.src = s.src;
-        img.alt = title;
+        if (s.video) {
+          stageImg.style.display = "none";
+          stageVideo.style.display = "block";
+          stageVideo.poster = s.src;
+          if (stageVideo.getAttribute("src") !== s.video) {
+            stageVideo.setAttribute("src", s.video);
+          }
+          stageVideo.setAttribute("aria-label", title);
+          stagePlayBtn.style.display = "";
+          if (!userPaused && !lbOpen) {
+            var p = stageVideo.play();
+            if (p && p.catch) p.catch(function () { syncPlayBtn(); });
+          } else {
+            stageVideo.pause();
+          }
+          syncPlayBtn();
+        } else {
+          stageVideo.pause();
+          stageVideo.style.display = "none";
+          stagePlayBtn.style.display = "none";
+          stageImg.style.display = "block";
+          stageImg.src = s.src;
+          stageImg.alt = title;
+        }
         document.getElementById("stage-fig").textContent = fig;
         document.getElementById("stage-title").textContent = title;
         document.getElementById("stage-cap").textContent = cap;
@@ -2190,28 +2265,51 @@ docker compose up -d</pre>
           thumbs[i].setAttribute("aria-selected", active ? "true" : "false");
         }
 
-        if (document.getElementById("lightbox").classList.contains("open")) {
+        if (lbOpen) {
           updateLightbox();
         }
       }
 
       function updateLightbox() {
         var s = SHOTS[currentShot];
-        document.getElementById("lb-img").src = s.src;
-        document.getElementById("lb-img").alt = lang === "ru" ? s.title_ru : s.title_en;
+        var title = lang === "ru" ? s.title_ru : s.title_en;
+        var cap = lang === "ru" ? s.cap_ru : s.cap_en;
+        if (s.video) {
+          stageVideo.pause();
+          lbImg.style.display = "none";
+          lbVideo.style.display = "block";
+          lbVideo.poster = s.src;
+          if (lbVideo.getAttribute("src") !== s.video) {
+            lbVideo.setAttribute("src", s.video);
+          }
+          lbVideo.setAttribute("aria-label", title);
+          var lp = lbVideo.play();
+          if (lp && lp.catch) lp.catch(function () {});
+        } else {
+          lbVideo.pause();
+          lbVideo.style.display = "none";
+          lbImg.style.display = "block";
+          lbImg.src = s.src;
+          lbImg.alt = title;
+        }
         document.getElementById("lb-counter").textContent = (currentShot + 1) + " / " + SHOTS.length;
-        document.getElementById("lb-caption").textContent =
-          (lang === "ru" ? s.title_ru : s.title_en) + " — " + (lang === "ru" ? s.cap_ru : s.cap_en);
+        document.getElementById("lb-caption").textContent = title + " — " + cap;
       }
 
       function openLightbox(idx) {
-        if (typeof idx === "number") applyShot(idx);
+        if (typeof idx === "number") currentShot = (idx + SHOTS.length) % SHOTS.length;
         document.getElementById("lightbox").classList.add("open");
-        updateLightbox();
+        applyShot(currentShot);
       }
 
       function closeLightbox() {
+        lbVideo.pause();
         document.getElementById("lightbox").classList.remove("open");
+        if (SHOTS[currentShot].video && !userPaused) {
+          var p = stageVideo.play();
+          if (p && p.catch) p.catch(function () { syncPlayBtn(); });
+        }
+        syncPlayBtn();
       }
 
       function applyLang(nextLang) {
@@ -2260,6 +2358,19 @@ docker compose up -d</pre>
       }
 
       document.getElementById("stage-zoom-btn").addEventListener("click", function () { openLightbox(currentShot); });
+      stagePlayBtn.addEventListener("click", function () {
+        if (stageVideo.paused) {
+          userPaused = false;
+          var p = stageVideo.play();
+          if (p && p.catch) p.catch(function () { syncPlayBtn(); });
+        } else {
+          userPaused = true;
+          stageVideo.pause();
+        }
+        syncPlayBtn();
+      });
+      stageVideo.addEventListener("play", syncPlayBtn);
+      stageVideo.addEventListener("pause", syncPlayBtn);
       document.getElementById("stage-full-btn").addEventListener("click", function () { openLightbox(currentShot); });
       document.getElementById("lb-close").addEventListener("click", closeLightbox);
       document.getElementById("lb-prev").addEventListener("click", function () { applyShot(currentShot - 1); });
