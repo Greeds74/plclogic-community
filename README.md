@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://greeds74.github.io/plclogic-community/">
+<a href="https://plclogic.ru/?lang=en">
   <img src="docs/assets/social-preview.png" alt="PLCLogic LC-RTX &amp; VectorWorX32 SCADA — Community Edition v2.2.1" width="100%">
 </a>
 
@@ -9,7 +9,8 @@
 **Clean-Room STEP 7 v5.x (MC7) SoftPLC + Integrated HTML5 Web SCADA / HMI Studio**
 
 [![Release v2.2.1](https://img.shields.io/badge/release-v2.2.1-00b4d8?style=flat-square&logo=github)](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1)
-[![Live Website](https://img.shields.io/badge/website-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages)](https://greeds74.github.io/plclogic-community/)
+[![Official Website](https://img.shields.io/badge/website-plclogic.ru-0f766e?style=flat-square)](https://plclogic.ru/?lang=en)
+[![Live Showcase](https://img.shields.io/badge/showcase-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages)](https://greeds74.github.io/plclogic-community/)
 [![Linux .deb](https://img.shields.io/badge/Linux%20.deb-2.5%20MiB%20amd64%2Farm64-007a7a?style=flat-square&logo=debian)](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1)
 [![VirtualBox OVA](https://img.shields.io/badge/VirtualBox-.ova%20251.62%20MiB-1e64c8?style=flat-square&logo=virtualbox)](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1)
 [![Docker](https://img.shields.io/badge/Docker-linux%2Famd64%2049.19%20MiB-2496ed?style=flat-square&logo=docker)](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1)
@@ -17,7 +18,7 @@
 [![Languages](https://img.shields.io/badge/UI%20Languages-7%20(EN%2FRU%2FDE%2FIT%2FZH%2FHI%2FAR)-64748b?style=flat-square)](#key-capabilities-v221)
 [![License](https://img.shields.io/badge/Community-Free%20Forever-16a34a?style=flat-square)](EULA.md)
 
-[Live Website](https://greeds74.github.io/plclogic-community/) · [Screenshots](#live-screenshots) · [What is LC-RTX?](LC_RTX_OVERVIEW.md) · [English](#overview) · [Русская версия](#обзор) · [Downloads (`v2.2.1`)](#downloads-v221) · [Quick Start](#quick-start)
+[Official Website (plclogic.ru)](https://plclogic.ru/?lang=en) · [Live Showcase](https://greeds74.github.io/plclogic-community/) · [Screenshots](#live-screenshots) · [What is LC-RTX?](LC_RTX_OVERVIEW.md) · [English](#overview) · [Русская версия](#обзор) · [Downloads (`v2.2.1`)](#downloads-v221) · [Quick Start](#quick-start)
 
 </div>
 
@@ -221,6 +222,7 @@ Short technical walkthrough videos (setup, first-boot login, `.migpkg` import, l
 
 ## Support, Bug Reports & Feature Requests
 
+- **Official Website (RU / EN):** **[https://plclogic.ru/?lang=en](https://plclogic.ru/?lang=en)** (editions, hardware line, commercial inquiries)
 - **Bug Reports:** [GitHub Issues](https://github.com/Greeds74/plclogic-community/issues)
 - **Questions, Demos & Feature Ideas:** [GitHub Discussions](https://github.com/Greeds74/plclogic-community/discussions)
 
@@ -266,7 +268,8 @@ Short technical walkthrough videos (setup, first-boot login, `.migpkg` import, l
   - Исходные проекты STEP 7 **`PLCLogic_Community_Demo_LAD.zip`** и **`PLCLogic_Community_Demo_CFC.zip`** (IP узла/ВМ автоматически подставляется при скачивании через веб-интерфейс).
 
 ### Ссылки и обратная связь
-- **Сайт проекта (EN / RU):** **[https://greeds74.github.io/plclogic-community/?lang=ru](https://greeds74.github.io/plclogic-community/?lang=ru)**
+- **Официальный сайт (RU / EN):** **[https://plclogic.ru](https://plclogic.ru)** (редакции, аппаратные контроллеры, поставки)
+- **Онлайн-витрина (GitHub Pages):** **[https://greeds74.github.io/plclogic-community/?lang=ru](https://greeds74.github.io/plclogic-community/?lang=ru)**
 - **Инструкция по установке и запуску демо:** [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md)
 - **Технический обзор LC-RTX (EN / RU):** [`LC_RTX_OVERVIEW.md`](LC_RTX_OVERVIEW.md#русская-версия)
 - **Загрузка пакетов и образов (`v2.2.1`):** **[GitHub Releases `v2.2.1`](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1)** + [`SHA256SUMS.txt`](SHA256SUMS.txt)
