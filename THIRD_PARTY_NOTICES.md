@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Attributions
 
-**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.2.0`)**
+**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.2.1`)**
 
 The binary distributions of PLCLogic Community Edition include or dynamically link against the following third-party open-source components, whose respective licenses and copyrights remain in full force:
 
@@ -21,7 +21,7 @@ The binary distributions of PLCLogic Community Edition include or dynamically li
 
 | Component | Purpose | License |
 |---|---|---|
-| **`nginx`** | HTTPS reverse proxy & static web UI delivery inside `.ova` and Docker container | **2-Clause BSD License**<br>Copyright (c) Igor Sysoev / Nginx, Inc. |
+| **`nginx`** | HTTPS reverse proxy & static web UI delivery (used by `.deb`, `.ova`, and Docker container) | **2-Clause BSD License**<br>Copyright (c) Igor Sysoev / Nginx, Inc. |
 | **Debian GNU/Linux (`Bookworm`) & Linux Kernel** | Base OS userland, `systemd`, `systemd-networkd`, `openssh-server`, and kernel in `.ova` / Docker image | **Upstream Open-Source Licenses (`GPL-2.0`, `LGPL`, `MIT`, `BSD`, `Apache-2.0`)**<br>Official Debian binary packages |
 
 Complete license texts and copyright notices for Debian packages included in the appliance/container are preserved inside `/usr/share/common-licenses/` in the installed environment (and available from upstream Debian Bookworm repositories).
