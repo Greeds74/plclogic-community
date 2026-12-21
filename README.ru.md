@@ -1,0 +1,73 @@
+# PLCLogic LC-RTX и VectorWorX32
+
+SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
+
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) · [Быстрый старт](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия)
+
+В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.2.1`. Исходный код рантайма здесь не публикуется.
+
+<p align="center">
+  <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID" width="100%">
+  <br>
+  <sub>Два контура ПИД-регулирования (<code>SFB 58</code>) с трендом 100 мс в VectorWorX32 через локальную шину <code>SoftBus</code>.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/02-vectorworx-studio.png" alt="VectorWorX32 Studio" width="100%">
+      <br>
+      <sub>Студия VectorWorX32 (<code>HTTPS :443</code>)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/06-step7-online-live.png" alt="Онлайн-мониторинг STEP 7 v5.x" width="100%">
+      <br>
+      <sub>Онлайн-мониторинг из SIMATIC STEP 7 v5.x (<code>TCP :102</code>)</sub>
+    </td>
+  </tr>
+</table>
+
+## Что внутри
+
+- Ядро `LC-RTX` выполняет скомпилированные блоки STEP 7 v5.x (`.MC7`): `OB`, `FB`, `FC`, `DB`, с онлайн-мониторингом, таблицами VAT и встроенными `SFB 58` (PID / PWM) и `SFB 206`.
+- Редактор мнемосхем и операторский режим `VectorWorX32` в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, роли доступа и 7 языков интерфейса.
+- Драйверы `S7comm (:102)`, `PROFINET RT` (L2 `0x8892` в `.deb` и в `.ova` с сетевым мостом) и `Modbus TCP (:502)`, а также инспектор DB, читающий дескрипторы типов из `.MC7`.
+- Встроенный демопакет ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`) и учебные проекты STEP 7 (`LAD` / `CFC`), которые скачиваются прямо из веб-интерфейса.
+- Служба работает на Linux (`amd64` и `arm64`), а студия и операторские экраны открываются в любом современном браузере на Windows, Linux или macOS.
+
+## Ограничения Community Edition
+
+- До `64 байт` внешнего ввода-вывода (`PAE + PAA`) по полевым протоколам.
+- Безлимитная внутренняя шина `SoftBus (127.0.0.1:102)` и блоки логики ПЛК.
+- Бесплатно, бессрочно и без аппаратного ключа. Редакция предназначена только для обучения и ознакомления — не для промышленной эксплуатации (см. [`EULA.md`](EULA.md)).
+
+## Установка (v2.2.1)
+
+Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
+
+**Linux `.deb` (`amd64` / `arm64`, ~2,5 МиБ)**
+
+```bash
+sudo apt update && sudo apt install ./plclogic-community_2.2.1_amd64.deb
+# или ./plclogic-community_2.2.1_arm64.deb для ARM64
+```
+
+Откройте `https://<host-ip>/`, войдите с паролем первого запуска (он подставляется прямо в форму входа) и задайте постоянный пароль администратора.
+
+**VirtualBox (`.ova`, 252 МиБ)**
+
+Импортируйте `PLCLogic_Community_v2.2.1_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
+
+**Docker**
+
+Загрузите `plclogic-lcrtx-community-docker-2.2.1.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
+
+Подробная инструкция и подключение STEP 7: [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md).
+
+## Ссылки и лицензия
+
+- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
+- [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
+
+SIMATIC, STEP 7, WinLC RTX, S7-300/400 и PROFINET — зарегистрированные товарные знаки их правообладателей. Проект является независимой реализацией и не связан с Siemens AG.
