@@ -2,9 +2,9 @@
 
 STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) · [Quick Start](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Overview](LC_RTX_OVERVIEW.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Quick Start](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
-This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.2.1`. Runtime source code is not published here.
+This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.2.2`. Runtime source code is not published here.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID trend" width="100%">
@@ -41,32 +41,33 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - Unlimited internal `SoftBus (127.0.0.1:102)` and PLC logic blocks.
 - Free, non-expiring, no hardware key required. Intended for education and evaluation only — not for industrial production use (see [`EULA.md`](EULA.md)).
 
-## Install (v2.2.1)
+## Install (v2.2.2)
 
-Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
+Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 **Linux `.deb` (`amd64` / `arm64`, ~2.5 MiB)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.2.1_amd64.deb
-# or ./plclogic-community_2.2.1_arm64.deb on ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.2.2_amd64.deb
+# or ./plclogic-community_2.2.2_arm64.deb on ARM64
 ```
 
 Open `https://<host-ip>/`, sign in with the first-boot password pre-filled on the login page, and set your admin password.
 
-**VirtualBox (`.ova`, 252 MiB)**
+**VirtualBox (`.ova`, 251 MiB)**
 
-Import `PLCLogic_Community_v2.2.1_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
+Import `PLCLogic_Community_v2.2.2_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
 
 **Docker**
 
-Load `plclogic-lcrtx-community-docker-2.2.1.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
+Load `plclogic-lcrtx-community-docker-2.2.2.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
 
 Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md).
 
 ## Links & license
 
 - [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- [`BENCHMARKS.md`](BENCHMARKS.md) · [`SECURITY.md`](SECURITY.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 

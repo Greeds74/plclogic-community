@@ -2,9 +2,9 @@
 
 SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
 
-[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) · [Быстрый старт](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия)
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Быстрый старт](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
-В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.2.1`. Исходный код рантайма здесь не публикуется.
+В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.2.2`. Исходный код рантайма здесь не публикуется.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID" width="100%">
@@ -41,32 +41,33 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
 - Безлимитная внутренняя шина `SoftBus (127.0.0.1:102)` и блоки логики ПЛК.
 - Бесплатно, бессрочно и без аппаратного ключа. Редакция предназначена только для обучения и ознакомления — не для промышленной эксплуатации (см. [`EULA.md`](EULA.md)).
 
-## Установка (v2.2.1)
+## Установка (v2.2.2)
 
-Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.1) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
+Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 **Linux `.deb` (`amd64` / `arm64`, ~2,5 МиБ)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.2.1_amd64.deb
-# или ./plclogic-community_2.2.1_arm64.deb для ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.2.2_amd64.deb
+# или ./plclogic-community_2.2.2_arm64.deb для ARM64
 ```
 
 Откройте `https://<host-ip>/`, войдите с паролем первого запуска (он подставляется прямо в форму входа) и задайте постоянный пароль администратора.
 
-**VirtualBox (`.ova`, 252 МиБ)**
+**VirtualBox (`.ova`, 251 МиБ)**
 
-Импортируйте `PLCLogic_Community_v2.2.1_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
+Импортируйте `PLCLogic_Community_v2.2.2_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
 
 **Docker**
 
-Загрузите `plclogic-lcrtx-community-docker-2.2.1.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
+Загрузите `plclogic-lcrtx-community-docker-2.2.2.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
 
 Подробная инструкция и подключение STEP 7: [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md).
 
 ## Ссылки и лицензия
 
 - [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- [`BENCHMARKS.ru.md`](BENCHMARKS.ru.md) · [`SECURITY.ru.md`](SECURITY.ru.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 
