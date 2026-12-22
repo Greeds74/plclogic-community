@@ -2,7 +2,7 @@
 
 SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
 
-[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Быстрый старт](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
 В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.2.2`. Исходный код рантайма здесь не публикуется.
 
@@ -62,7 +62,7 @@ sudo apt update && sudo apt install ./plclogic-community_2.2.2_amd64.deb
 
 Загрузите `plclogic-lcrtx-community-docker-2.2.2.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
 
-Подробная инструкция и подключение STEP 7: [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md).
+Подробная инструкция и подключение STEP 7: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Ссылки и лицензия
 

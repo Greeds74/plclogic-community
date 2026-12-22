@@ -2,7 +2,7 @@
 
 STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Quick Start](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
 This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.2.2`. Runtime source code is not published here.
 
@@ -62,7 +62,7 @@ Import `PLCLogic_Community_v2.2.2_x86_64.ova`, set adapter 1 to *Bridged*, start
 
 Load `plclogic-lcrtx-community-docker-2.2.2.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
 
-Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md`](QUICKSTART_COMMUNITY_v2.2.1_EN_RU.md).
+Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Links & license
 
