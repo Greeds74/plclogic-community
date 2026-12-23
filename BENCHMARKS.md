@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.2.2)
+# Performance Benchmarks (v2.3.0)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.2.2`) against real hardware PLCs over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.0`) against real hardware PLCs over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -18,23 +18,23 @@ All `8 000` tags are distinct 32-bit `REAL` values (`32 000 bytes` total, zero a
 
 | Metric | Result | Notes |
 | :--- | :--- | :--- |
-| Full PLC polling cycle (`worst_scan_ms`) | `72.33 ms` | Simultaneous polling of both PLCs |
-| `PLC #1` scan | `72.33 ms` | `~13.8` full cycles/s |
-| `PLC #2` scan | `10.48 ms` | `~95` full cycles/s |
-| Full `8 000`-tag REST snapshot (`40 × 200` tags) | `0.967 s` | `8 000 / 8 000 GOOD`, chunk `p50 = 20.21 ms` |
-| Head-of-Line (HoL) isolation | `0.0 ms` impact | Offline unreachable PLC added; healthy PLCs stayed at `10.48 ms` / `72.47 ms` |
-| Priority write under continuous polling | `5 / 5 OK` | Verified with readback; median latency `30.25 ms` |
+| Full PLC polling cycle (`worst_scan_ms`) | `72.13 ms` | Simultaneous polling of both PLCs (`79` batches, `PDU 480/480`) |
+| `PLC #1` scan | `72.13 ms` | `~13.9` full cycles/s |
+| `PLC #2` scan | `10.50 ms` | `~95` full cycles/s |
+| Full `8 000`-tag REST snapshot (`40 × 200` tags) | `0.977 s` | `8 000 / 8 000 GOOD`, chunk `p50 = 21.29 ms` |
+| Head-of-Line (HoL) isolation | `0.0 ms` impact | Offline unreachable PLC added; healthy PLCs stayed at `10.47–10.50 ms` / `72.03–72.55 ms` |
+| Priority write under continuous polling | `5 / 5 OK` | Verified with readback; median latency `27.72 ms` (`max = 28.93 ms`) |
 
 ## Test 2 — Concurrent Browser Operators (`8 000` Live Tags over HTTPS)
 
-Each stage ran for `15 s` with simultaneous simulated browser sessions mixing live tag reads, trend history queries, and alarm status checks over HTTPS.
+Each stage ran for `15 s` with simultaneous simulated browser sessions mixing live tag reads, trend history queries, and alarm status checks over HTTPS. OT drops were `0 / 0` across all stages.
 
 | Simultaneous Operators | Successful Requests | Errors / HTTP `503` | Throughput | Median Latency (`p50`) |
 | :---: | :---: | :---: | :---: | :---: |
-| `8` | `1 504` | `0 / 0` | `100.3 RPS` | `39.0 ms` |
-| `16` | `1 839` | `0 / 0` | `122.6 RPS` | `56.4 ms` |
-| `32` | `2 122` | `0 / 0` | `141.5 RPS` | `123.6 ms` |
-| `64` | `1 907` | `0 / 0` | `127.1 RPS` | `388.4 ms` |
+| `8` | `1 585` | `0 / 0` | `105.67 RPS` | `37.86 ms` |
+| `16` | `1 803` | `0 / 0` | `120.20 RPS` | `53.30 ms` |
+| `32` | `1 957` | `0 / 0` | `130.46 RPS` | `106.18 ms` |
+| `64` | `1 749` | `0 / 0` | `116.60 RPS` | `359.23 ms` |
 
 ## Test 3 — Tag Scaling Ceiling (`10 000 → 250 000` Unique Tags, No Historian)
 
@@ -42,30 +42,43 @@ Unique `REAL`, `INT`, and `BOOL` addresses mapped across the `36 384 bytes` of l
 
 | Tags | `.scp` Size | One-Time Upload | Scan Cycle | CPU Busy | RSS RAM | REST `1 000` (`p50`) | OT Drops |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `10 000` | `0.53 MB` | `1.35 s` | `84.18 ms` | `5.26%` | `669 MB` | `134.1 ms` (`24.5 ms`) | `0` |
-| `50 000` | `2.71 MB` | `3.84 s` | `84.09 ms` | `10.25%` | `771 MB` | `149.9 ms` (`21.0 ms`) | `0` |
-| `100 000` | `5.52 MB` | `6.69 s` | `84.19 ms` | `13.63%` | `926 MB` | `193.1 ms` (`34.1 ms`) | `0` |
-| `150 000` | `8.43 MB` | `9.96 s` | `83.80 ms` | `14.80%` | `1 069 MB` | `191.4 ms` (`33.9 ms`) | `0` |
-| `200 000` | `11.33 MB` | `13.01 s` | `83.99 ms` | `15.35%` | `1 271 MB` | `146.8 ms` (`28.9 ms`) | `0` |
-| `250 000` | `14.23 MB` | `15.83 s` | `84.15 ms` | `15.94%` | `1 324 MB` | `435.7 ms` (`31.3 ms`) | `0` |
+| `10 000` | `0.53 MB` | `1.38 s` | `84.17 ms` | `5.48%` | `1 100 MB` | `104.3 ms` (`19.9 ms`) | `0` |
+| `50 000` | `2.71 MB` | `3.98 s` | `85.32 ms` | `9.97%` | `1 185 MB` | `151.7 ms` (`30.3 ms`) | `0` |
+| `100 000` | `5.52 MB` | `6.82 s` | `85.10 ms` | `13.44%` | `1 352 MB` | `262.8 ms` (`31.1 ms`) | `0` |
+| `150 000` | `8.43 MB` | `10.23 s` | `84.12 ms` | `14.70%` | `1 485 MB` | `224.1 ms` (`22.5 ms`) | `0` |
+| `200 000` | `11.33 MB` | `13.06 s` | `83.85 ms` | `14.95%` | `1 551 MB` | `225.7 ms` (`29.6 ms`) | `0` |
+| `250 000` | `14.23 MB` | `15.77 s` | `83.92 ms` | `15.54%` | `1 838 MB` | `139.9 ms` (`27.7 ms`) | `0` |
 
 ### Engineering Caveats
 
-1. **`15.83 s` is NOT the scan cycle.** It is the one-time upload and loading time for a `14.23 MB` `.scp` project file. Once loaded, all `250 000` tags are refreshed every `84.15 ms` (~`11.9` cycles/s).
-2. **Flat `~84 ms` scan time from `10k` to `250k`.** All `250 000` tags were located within `36 384 bytes` of real DB memory across the two PLCs. Fieldbus polling time scales proportionally with **unique DB bytes**, not tag count: `250 000` non-overlapping `REAL` values (`1 MB` of DB memory) would take `~2.2–2.5 s` on a single PLC, or `~250 ms` distributed across 10 parallel PLCs.
+1. **`15.77 s` is NOT the scan cycle.** It is the one-time upload and loading time for a `14.23 MB` `.scp` project file. Once loaded, all `250 000` tags are refreshed every `83.92 ms` (~`11.9` cycles/s).
+2. **Flat `~84–85 ms` scan time from `10k` to `250k`.** All `250 000` tags were located within `36 384 bytes` of real DB memory across the two PLCs. Fieldbus polling time scales proportionally with **unique DB bytes**, not tag count: `250 000` non-overlapping `REAL` values (`1 MB` of DB memory) would take `~2.2–2.5 s` on a single PLC, or `~250 ms` distributed across 10 parallel PLCs.
+3. **RSS values in Tests 3 and 4:** both suites executed back-to-back in the same process immediately after Test 2 (`64` concurrent HTTPS sessions) without restarting the service, so the starting RSS reflects the retained allocator pool (`1 073 MB` post-64-operator peak; clean startup at `8 000` tags is `558 MB`).
 
 ## Test 4 — Embedded NVMe Historian (`1 s` Unconditional Logging)
 
 Measured with continuous `1 s` logging enabled for every active tag alongside live polling and REST reads (`1 000` sampled tags per step).
 
-| Archived Tags | Scan Cycle | CPU Busy | RSS RAM | REST `1 000` | OT Drops | Restarts |
+| Archived Tags | Scan Cycle | CPU Busy | RSS RAM | REST `1 000` (`p50`) | OT Drops | Restarts |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `10 000` | `84.30 ms` | `7.98%` | `1 232 MB` | `158.3 ms` | `0` | `0` |
-| `20 000` | `84.24 ms` | `8.71%` | `1 232 MB` | `141.9 ms` | `0` | `0` |
-| `32 000` | `84.11 ms` | `8.55%` | `1 232 MB` | `188.3 ms` | `0` | `0` |
-| `50 000` | `84.25 ms` | `9.61%` | `1 232 MB` | `143.8 ms` | `0` | `0` |
+| `10 000` | `84.17 ms` | `7.62%` | `1 625 MB` | `92.7 ms` (`18.3 ms`) | `0` | `0` |
+| `20 000` | `85.49 ms` | `8.67%` | `1 625 MB` | `128.6 ms` (`21.6 ms`) | `0` | `0` |
+| `32 000` | `85.27 ms` | `9.46%` | `1 625 MB` | `138.6 ms` (`29.1 ms`) | `0` | `0` |
+| `50 000` | `85.53 ms` | `9.76%` | `1 625 MB` | `190.3 ms` (`37.2 ms`) | `0` | `0` |
 
-**Caveat:** Initial background storage initialization runs asynchronously and does not affect polling cycle time, memory stability, or REST responsiveness.
+**Caveat:** Initial background storage initialization runs asynchronously and does not affect polling cycle time, memory stability (`1 625 MB` flat across all steps), or REST responsiveness.
+
+## Test 5 — Built-in OPC UA Server (`Basic256Sha256`, `SFB 302`)
+
+Verified on the same testbed during `v2.3.0` QA acceptance (`open62541 v1.5.11`, OpenSSL 3.x, access strictly restricted to `DB` blocks explicitly mounted via `SFB 302`).
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| Concurrent encrypted sessions | `32 / 32 OK` | `Basic256Sha256 SignAndEncrypt` with active subscriptions; 33rd rejected (`BadTooManySessions`) |
+| Sampling rate clamp | `≥ 50 ms` | Requesting `1.0 ms` is clamped to `RevisedSamplingInterval = 50.0 ms` |
+| Maximum DMZ block size | `16 384 B` | `4 096 × REAL` (`0x0000`); `16 388 B` cleanly rejected with `0x80A5` |
+| Schema hot reload | `OK`, zero resubscribe | Added `DB` fields appear live in active client subscriptions |
+| Core stability under storm | `0` restarts | Steady `OB1 = 0.29–0.88 µs`, `Jitter(1s) = 8.29–50 µs`; port `:4840` closed when disabled |
 
 ## Terminology Explained
 
