@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Attributions
 
-**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.2.1`)**
+**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.3.0`)**
 
 The binary distributions of PLCLogic Community Edition include or dynamically link against the following third-party open-source components, whose respective licenses and copyrights remain in full force:
 
@@ -14,6 +14,7 @@ The binary distributions of PLCLogic Community Edition include or dynamically li
 | **`miniz`** | Single-file deflate/ZIP compression library for `.plcpkg` / `.migpkg` / STEP 7 archive handling | **MIT License**<br>Copyright (c) 2013-2014 RAD Game Tools and Valve Software<br>Copyright (c) 2010-2014 Rich Geldreich and Tenacious Software LLC |
 | **OpenSSL (`libcrypto`)** | Cryptographic primitives, TLS & hashing (`PBKDF2`, `SHA-256`, `ECDSA` / `RSA`) | **Apache License 2.0**<br>Copyright (c) The OpenSSL Project Authors |
 | **`libusb-1.0`** | Userspace USB device access library (dynamically linked shared library) | **GNU Lesser General Public License v2.1 (`LGPL-2.1`)** |
+| **`open62541` (`v1.5.11`, `libopen62541.so.1.5`)** | Embedded OPC UA Server library (unmodified upstream dynamically linked shared library, OpenSSL 3.x crypto backend; PubSub/Events/mDNS disabled).<br>Upstream tag: `https://github.com/open62541/open62541/releases/tag/v1.5.11`<br>Commit: `0efcedd79fde32de822acac48d1fc38007cea9ea` | **Mozilla Public License 2.0 (`MPL-2.0`)**<br>Copyright (c) the open62541 authors<br>Full license text bundled as `MPL-2.0.txt` |
 
 ---
 

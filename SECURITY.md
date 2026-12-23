@@ -6,16 +6,17 @@
 
 | Version | Security Support |
 | :--- | :--- |
-| `v2.2.x` | Active |
+| `v2.3.x` | Active |
+| `v2.2.x` | Maintenance / Previous |
 | `< v2.2` | Unsupported |
 
 ## Reporting a Vulnerability
 
 Please report suspected vulnerabilities privately through GitHub Security Advisories in this repository (or open an issue without exploit details requesting a private contact channel). Do not disclose unpatched vulnerabilities publicly.
 
-## Release Security Audit Summary (`v2.2.2`, Linux `amd64` / `arm64`)
+## Release Security Audit Summary (`v2.3.0`, Linux `amd64` / `arm64`)
 
-Verified across the final `v2.2.2` `amd64` and `arm64` packages and live runtime before release publication.
+Verified across the final `v2.3.0` `amd64` and `arm64` packages and live runtime before release publication.
 
 ### Binary Hardening
 
@@ -27,12 +28,13 @@ Verified across the final `v2.2.2` `amd64` and `arm64` packages and live runtime
 | Stack Canary | Enabled | Detects stack buffer overflows before return |
 | `FORTIFY_SOURCE` | Enabled | Bounds-checked standard library wrappers enabled |
 | `RPATH` / `RUNPATH` | Absent | No custom library search paths |
-| Minimal system dependencies | OS libraries only | Zero Java, Node.js, Python, or external SQL engines |
+| Minimal system dependencies | OS libraries + `open62541` (`MPL-2.0`) | Zero Java, Node.js, Python, or external SQL engines; unmodified `libopen62541.so.1.5` (`v1.5.11`, OpenSSL 3.x backend) dynamically linked |
 
 ### OS Isolation and Network Perimeter
 
 - `systemd` isolation: `Seccomp` filtering, `NoNewPrivs`, read-only system filesystem protection, and minimal runtime privileges.
-- External service ports limited to `HTTPS :443` (`HTTP :80` redirects with `301` to HTTPS) and `S7comm :102`.
+- External service ports limited to `HTTPS :443` (`HTTP :80` redirects with `301` to HTTPS) and `S7comm :102`. Optional `OPC UA :4840` is **closed by default** until explicitly enabled by the administrator.
+- **OPC UA security (`v2.3.0`):** `Basic256Sha256` (`Sign` / `SignAndEncrypt`), X.509 PKI trust-list management, role-based access control (RBAC), per-IP brute-force rate limiting, and `SFB 302` DMZ isolation (`MODE=1` RO telemetry / `MODE=2` RW mailbox).
 
 ### TLS, HTTP Headers, and Access Control
 
@@ -46,7 +48,7 @@ Verified across the final `v2.2.2` `amd64` and `arm64` packages and live runtime
 
 | Scanner | Result | Notes |
 | :--- | :--- | :--- |
-| **OWASP ZAP Baseline** (`https://127.0.0.1/`) | `0 High`, `0` new critical/high, `62 PASS` | `4 Medium` findings relate to inline SVG HMI bindings required by the operator canvas. |
+| **OWASP ZAP Baseline** (`https://127.0.0.1/`) | `0 High`, `0` new critical/high, `62 PASS` | Verified on `v2.3.0`; `4 Medium` findings relate to inline SVG HMI bindings required by the operator canvas. |
 | **Trivy** (standalone packages & config) | `0 CVE`, `0 secrets`, `0` web server misconfigs | Shipped packages contain no bundled JS frameworks or third-party package manifests; system libraries follow standard Debian/Ubuntu OS updates. |
 | **Trivy** (Community Docker image) | `0 secrets`, `0 Critical/High` in runtime and web server | Residual warnings originate solely from upstream Debian 12 base-image packages, scheduled for base-image update in the next patch release. |
 

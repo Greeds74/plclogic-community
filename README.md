@@ -2,9 +2,9 @@
 
 STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
-This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.2.2`. Runtime source code is not published here.
+This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.0`. Runtime source code is not published here.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID trend" width="100%">
@@ -32,6 +32,7 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - `LC-RTX` SoftPLC running compiled STEP 7 v5.x (`.MC7`) blocks (`OB`, `FB`, `FC`, `DB`) with online monitoring, VAT tables, and built-in `SFB 58` (PID / PWM) and `SFB 206`.
 - `VectorWorX32` HTML5 HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, user roles, and 7 UI languages.
 - `S7comm (:102)`, `PROFINET RT` (L2 `0x8892` in `.deb` and bridged `.ova`), and `Modbus TCP (:502)` drivers, plus a live DB inspector reading `.MC7` type descriptors.
+- Built-in **OPC UA Server (`opc.tcp://:4840`)** powered by `open62541` (`MPL-2.0`): `Basic256Sha256` (`Sign` / `SignAndEncrypt`) with X.509 PKI trust list management in the Web UI, RBAC, `SFB 302` DMZ coupling (`MODE=1` RO telemetry / `MODE=2` RW mailbox), and hot-reload of the address space without PLC restart (disabled by default until enabled by the administrator).
 - Built-in PID demo package (`Demo_TCONT_CP_PID.migpkg`) and sample STEP 7 `LAD` / `CFC` projects downloadable directly from the web UI.
 - Runs on Linux (`amd64` and `arm64`); studio and operator screens work in any modern browser on Windows, Linux, or macOS.
 
@@ -41,26 +42,26 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - Unlimited internal `SoftBus (127.0.0.1:102)` and PLC logic blocks.
 - Free, non-expiring, no hardware key required. Intended for education and evaluation only — not for industrial production use (see [`EULA.md`](EULA.md)).
 
-## Install (v2.2.2)
+## Install (v2.3.0)
 
-Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.2.2) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
+Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-**Linux `.deb` (`amd64` / `arm64`, ~2.5 MiB)**
+**Linux `.deb` (`amd64` / `arm64`, ~3.0 MiB)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.2.2_amd64.deb
-# or ./plclogic-community_2.2.2_arm64.deb on ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.3.0_amd64.deb
+# or ./plclogic-community_2.3.0_arm64.deb on ARM64
 ```
 
 Open `https://<host-ip>/`, sign in with the first-boot password pre-filled on the login page, and set your admin password.
 
-**VirtualBox (`.ova`, 251 MiB)**
+**VirtualBox (`.ova`, 252 MiB)**
 
-Import `PLCLogic_Community_v2.2.2_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
+Import `PLCLogic_Community_v2.3.0_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
 
 **Docker**
 
-Load `plclogic-lcrtx-community-docker-2.2.2.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
+Load `plclogic-lcrtx-community-docker-2.3.0.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
 
 Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.md).
 
