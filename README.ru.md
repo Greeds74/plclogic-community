@@ -2,7 +2,7 @@
 
 SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
 
-[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
 В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.0`. Исходный код рантайма здесь не публикуется.
 
@@ -33,7 +33,7 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
 - Редактор мнемосхем и операторский режим `VectorWorX32` в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, роли доступа и 7 языков интерфейса.
 - Драйверы `S7comm (:102)`, `PROFINET RT` (L2 `0x8892` в `.deb` и в `.ova` с сетевым мостом) и `Modbus TCP (:502)`, а также инспектор DB, читающий дескрипторы типов из `.MC7`.
 - Встроенный **OPC UA Server (`opc.tcp://:4840`)** на базе `open62541` (`MPL-2.0`): `Basic256Sha256` (`Sign` / `SignAndEncrypt`), управление доверенными X.509-сертификатами (PKI) в веб-интерфейсе, RBAC, DMZ-буферы `SFB 302` (`MODE=1` RO-телеметрия / `MODE=2` RW-mailbox) и горячее обновление адресного пространства без остановки ПЛК (по умолчанию выключен до активации администратором).
-- Встроенный демопакет ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`) и учебные проекты STEP 7 (`LAD` / `CFC`), которые скачиваются прямо из веб-интерфейса.
+- Встроенный демопакет ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`) прямо из веб-интерфейса и готовая системная библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip) (`SFB 300/301/302` и `PID Control`, `File → Retrieve...`).
 - Служба работает на Linux (`amd64` и `arm64`), а студия и операторские экраны открываются в любом современном браузере на Windows, Linux или macOS.
 
 ## Ограничения Community Edition
@@ -67,7 +67,8 @@ sudo apt update && sudo apt install ./plclogic-community_2.3.0_amd64.deb
 
 ## Ссылки и лицензия
 
-- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip)
+- [Руководство инженера (11 разделов, RU/EN, печать A4)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.ru.md`](BENCHMARKS.ru.md) · [`SECURITY.ru.md`](SECURITY.ru.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)

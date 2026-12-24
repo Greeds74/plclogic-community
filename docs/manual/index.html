@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-alt: #f8f9fb;
+    --ink: #14171a;
+    --ink-muted: #4b5563;
+    --border: #c6cbd2;
+    --border-strong: #6b7280;
+    --accent: #0f3d7a;
+    --accent-hover: #0a2d5c;
+    --accent-soft: #eaf0f8;
+    --code-bg: #f2f4f7;
+    --code-ink: #111827;
+    --tbl-hdr: #eef1f5;
+    --topbar-bg: #152238;
+    --topbar-ink: #f9fafb;
+    --topbar-border: #243552;
+    --badge-bg: #e5e9f0;
+    --badge-ink: #1e293b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --sidebar-w: 276px;
+    --topbar-h: 54px;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Consolas", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0f141b;
+    --surface: #161d27;
+    --surface-alt: #1b2430;
+    --ink: #e5eaf0;
+    --ink-muted: #a0abb8;
+    --border: #2f3b4c;
+    --border-strong: #4d5d73;
+    --accent: #6ea8fe;
+    --accent-hover: #9ec5fe;
+    --accent-soft: #1d2d44;
+    --code-bg: #10161e;
+    --code-ink: #d7e0eb;
+    --tbl-hdr: #1e2836;
+    --topbar-bg: #0b1017;
+    --topbar-ink: #eef2f6;
+    --topbar-border: #253142;
+    --badge-bg: #243142;
+    --badge-ink: #dbe4ee;
+  }
+
+  /* Language visibility */
+  html[data-lang="ru"] .lang-en { display: none !important; }
+  html[data-lang="en"] .lang-ru { display: none !important; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--topbar-h) + 18px);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top toolbar */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--topbar-h);
+    background: var(--topbar-bg);
+    color: var(--topbar-ink);
+    border-bottom: 1px solid var(--topbar-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .ver-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #e5edf7;
+    white-space: nowrap;
+  }
+
+  .ver-select {
+    background: #0d1626;
+    color: #f3f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+
+  .search-wrap {
+    flex: 1 1 260px;
+    max-width: 380px;
+    position: relative;
+    margin-left: auto;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 58px 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input::placeholder { color: rgba(255, 255, 255, 0.62); }
+  .search-input:focus {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #93c5fd;
+  }
+
+  .search-kbd {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    background: transparent;
+    border: none;
+    color: #e5e7eb;
+    font-size: 15px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+  .search-wrap.has-query .search-kbd { display: none; }
+  .search-wrap.has-query .search-clear { display: block; }
+
+  .tb-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tb-btn {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .tb-btn.active {
+    background: #ffffff;
+    color: #111827;
+    border-color: #ffffff;
+    font-weight: 600;
+  }
+  .tb-btn-print {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .seg {
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .seg .tb-btn {
+    border: none;
+    border-radius: 0;
+    padding: 0 9px;
+  }
+  .seg .tb-btn + .tb-btn {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-menu-toggle { display: none; }
+
+  /* Layout */
+  .shell {
+    display: flex;
+    padding-top: var(--topbar-h);
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 14px 10px 28px 10px;
+    z-index: 90;
+  }
+
+  .sidebar-hdr {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 4px 10px 8px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.35;
+    border-left: 3px solid transparent;
+  }
+  .toc-link:hover {
+    background: var(--surface-alt);
+    color: var(--accent);
+  }
+  .toc-link.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 600;
+  }
+  .toc-link.is-hidden { display: none; }
+
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    min-width: 22px;
+  }
+  .toc-link.is-active .toc-num { color: var(--accent); }
+
+  .search-status {
+    margin: 0 0 12px 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    font-size: 13px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .search-status.visible { display: flex; }
+
+  .btn-reset-filter {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 3px 9px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-reset-filter:hover { background: var(--tbl-hdr); }
+
+  .sidebar-meta {
+    margin-top: 18px;
+    padding: 10px 10px 0 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Main content */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1 1 auto;
+    padding: 24px 32px 64px 32px;
+    min-width: 0;
+  }
+
+  .doc-sheet {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 30px 38px 42px 38px;
+  }
+
+  /* Print-only cover header & TOC */
+  .print-header, .print-toc { display: none; }
+
+  .doc-intro {
+    border-bottom: 1.5px solid var(--border-strong);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  .doc-intro h1 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .doc-subtitle {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .meta-row b { color: var(--ink); font-weight: 600; }
+
+  /* Sections */
+  section.doc-section {
+    padding: 8px 0 22px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  section.doc-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  section.doc-section.is-hidden { display: none; }
+
+  h2 {
+    margin: 10px 0 12px 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  h3 {
+    margin: 18px 0 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0 0 10px 0;
+  }
+
+  ol.eng-list, ul.eng-list {
+    margin: 6px 0 12px 0;
+    padding-left: 22px;
+  }
+  ol.eng-list li, ul.eng-list li {
+    margin-bottom: 5px;
+  }
+
+  .step-block {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    padding: 12px 15px;
+    margin: 10px 0 12px 0;
+    border-radius: 2px;
+  }
+  .step-block-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  /* Neutral engineering note (no colored left bar, print-safe) */
+  .note-box {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    padding: 9px 13px;
+    margin: 10px 0 12px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .tag-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    vertical-align: middle;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 1px 5px;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  .tbl-wrap {
+    overflow-x: auto;
+    margin: 10px 0 14px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.42;
+    table-layout: fixed;
+    border: 1px solid var(--border-strong);
+  }
+
+  thead { display: table-header-group; }
+
+  th {
+    background: var(--tbl-hdr);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-bottom: 1.5px solid var(--border-strong);
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  td {
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  td code, th code {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+
+  /* Code blocks with copy button */
+  .code-block {
+    position: relative;
+    margin: 10px 0 14px 0;
+    border: 1px solid var(--border-strong);
+    background: var(--code-bg);
+  }
+
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px;
+    background: var(--tbl-hdr);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .btn-copy {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .btn-copy:hover { background: var(--accent-soft); color: var(--accent); }
+  .btn-copy.copied {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  pre {
+    margin: 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    line-height: 1.45;
+    color: var(--code-ink);
+    tab-size: 2;
+  }
+
+  .doc-footer {
+    margin-top: 26px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .empty-search {
+    display: none;
+    padding: 26px 18px;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .empty-search.visible { display: block; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .btn-menu-toggle { display: inline-flex; align-items: center; }
+    .brand-title { display: none; }
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.18s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px 14px 48px 14px; }
+    .doc-sheet { padding: 20px 18px 30px 18px; }
+    .search-wrap { max-width: none; }
+  }
+
+  @media (max-width: 640px) {
+    .ver-select { display: none; }
+    .tb-btn-theme .lbl-theme { display: none; }
+    .tb-btn-print .lbl-print { display: none; }
+  }
+
+  /* ============================================================
+     PRINT LAYOUT — Strict 100% B&W Engineering Manual (A4)
+     ============================================================ */
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm 18mm;
+  }
+
+  @media print {
+    html, html[data-theme="dark"], body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 9.8pt !important;
+      line-height: 1.38 !important;
+    }
+
+    * {
+      color: #000000 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .topbar,
+    .sidebar,
+    .search-status,
+    .empty-search,
+    .btn-copy,
+    .doc-intro {
+      display: none !important;
+    }
+
+    .shell { display: block !important; padding-top: 0 !important; }
+    .main { margin: 0 !important; padding: 0 !important; }
+    .doc-sheet {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: #ffffff !important;
+    }
+
+    .print-header {
+      display: block !important;
+      border: 1px solid #404040;
+      padding: 12pt 14pt;
+      margin-bottom: 14pt;
+      background: #ffffff !important;
+    }
+    .print-header .ph-kicker {
+      font-size: 8.5pt;
+      color: #4d4d4d !important;
+      letter-spacing: 0.03em;
+      margin-bottom: 4pt;
+    }
+    .print-header h1 {
+      margin: 0 0 6pt 0;
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #000000 !important;
+    }
+    .print-header .ph-meta {
+      font-size: 8.8pt;
+      color: #4d4d4d !important;
+      border-top: 1px solid #8c8c8c;
+      padding-top: 6pt;
+      margin-top: 6pt;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4pt 14pt;
+    }
+
+    .print-toc {
+      display: block !important;
+      border-top: 1px solid #404040;
+      border-bottom: 1px solid #404040;
+      padding: 8pt 0 10pt 0;
+      margin-bottom: 14pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .print-toc-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 0 0 6pt 0;
+    }
+    .print-toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2pt 16pt;
+      font-size: 8.8pt;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .print-toc-grid li { padding: 1pt 0; }
+    .print-toc-grid a {
+      color: #000000 !important;
+      text-decoration: none !important;
+    }
+
+    section.doc-section {
+      display: block !important;
+      border-bottom: 0.75pt solid #8c8c8c;
+      padding: 4pt 0 10pt 0;
+      margin-bottom: 10pt;
+    }
+    section.doc-section.is-hidden { display: block !important; }
+    section.doc-section:last-of-type { border-bottom: none; }
+
+    h1, h2, h3 {
+      color: #000000 !important;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+    h2 {
+      font-size: 12.5pt !important;
+      font-weight: 700;
+      margin: 8pt 0 6pt 0;
+      padding-bottom: 2pt;
+      border-bottom: 1pt solid #404040;
+    }
+    h3 {
+      font-size: 10.2pt !important;
+      font-weight: 700;
+      margin: 9pt 0 4pt 0;
+    }
+
+    p { margin: 0 0 5pt 0; }
+    ol.eng-list, ul.eng-list { margin: 3pt 0 6pt 0; padding-left: 16pt; }
+    ol.eng-list li, ul.eng-list li { margin-bottom: 2.5pt; }
+
+    .step-block {
+      background: #ffffff !important;
+      border: 0.75pt solid #404040 !important;
+      padding: 6pt 8pt;
+      margin: 5pt 0 7pt 0;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .note-box {
+      background: #ffffff !important;
+      border: 0.75pt solid #404040 !important;
+      padding: 5pt 8pt;
+      margin: 5pt 0 7pt 0;
+      font-size: 9pt !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .tag-chip {
+      background: #ffffff !important;
+      border: 0.6pt solid #404040 !important;
+      color: #000000 !important;
+      font-size: 7.5pt !important;
+      padding: 0 3pt;
+    }
+
+    .tbl-wrap { overflow: visible !important; margin: 5pt 0 7pt 0; }
+    table {
+      font-size: 8.3pt !important;
+      line-height: 1.28 !important;
+      border: 1pt solid #404040 !important;
+      break-inside: auto;
+    }
+    thead { display: table-header-group !important; }
+    tr {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    th {
+      background: #f2f2f2 !important;
+      color: #000000 !important;
+      border: 0.6pt solid #8c8c8c !important;
+      border-bottom: 1pt solid #404040 !important;
+      padding: 4pt 5pt !important;
+    }
+    td {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 0.6pt solid #8c8c8c !important;
+      padding: 3.5pt 5pt !important;
+    }
+
+    code, kbd {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 8.2pt !important;
+      padding: 0 2pt;
+    }
+    kbd { border: 0.6pt solid #404040 !important; }
+
+    .code-block {
+      background: #ffffff !important;
+      border: 0.75pt solid #404040 !important;
+      margin: 5pt 0 7pt 0;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .code-bar {
+      background: #f2f2f2 !important;
+      color: #000000 !important;
+      border-bottom: 0.6pt solid #8c8c8c !important;
+      padding: 2.5pt 6pt;
+      font-size: 7.8pt !important;
+    }
+    pre {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 7.2pt !important;
+      line-height: 1.3 !important;
+      padding: 5pt 6pt !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+    }
+
+    .doc-footer {
+      color: #4d4d4d !important;
+      border-top: 0.75pt solid #404040 !important;
+      font-size: 8pt !important;
+      margin-top: 12pt;
+      padding-top: 6pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" role="banner">
+  <button type="button" class="tb-btn btn-menu-toggle" id="btn-menu-toggle" aria-label="Toggle TOC">☰</button>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">PL</div>
+    <span class="brand-title">PLCLogic LC‑RTX‑H &amp; VectorWorX32</span>
+    <span class="ver-badge" id="ver-badge">v2.3</span>
+    <select class="ver-select" id="ver-select" aria-label="Manual version">
+      <option value="2.3" selected>v2.3 (Current)</option>
+    </select>
+  </div>
+
+  <div class="search-wrap" id="search-wrap">
+    <input type="search" id="search-input" class="search-input" autocomplete="off"
+           placeholder="Поиск по руководству… / Search…" aria-label="Search manual">
+    <span class="search-kbd">Ctrl+K</span>
+    <button type="button" class="search-clear" id="search-clear" title="Clear">×</button>
+  </div>
+
+  <div class="tb-group">
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" class="tb-btn" id="btn-lang-ru" data-set-lang="ru">RU</button>
+      <button type="button" class="tb-btn" id="btn-lang-en" data-set-lang="en">EN</button>
+    </div>
+    <button type="button" class="tb-btn tb-btn-theme" id="btn-theme" title="Light / Dark">
+      <span id="theme-icon">◐</span> <span class="lbl-theme lang-ru">Тема</span><span class="lbl-theme lang-en">Theme</span>
+    </button>
+    <button type="button" class="tb-btn tb-btn-print" id="btn-print">
+      <span>⎙</span> <span class="lbl-print lang-ru">Печать / PDF</span><span class="lbl-print lang-en">Print / PDF</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Table of Contents">
+    <div class="sidebar-hdr">
+      <span class="lang-ru">Содержание (ветка v2.3)</span>
+      <span class="lang-en">Contents (branch v2.3)</span>
+    </div>
+    <ul class="toc-list" id="toc-list">
+      <li><a class="toc-link" href="#s1" data-target="s1"><span class="toc-num">01</span><span class="lang-ru">Обзор и сетевые порты</span><span class="lang-en">Overview &amp; Network Ports</span></a></li>
+      <li><a class="toc-link" href="#s2" data-target="s2"><span class="toc-num">02</span><span class="lang-ru">Первичная настройка (OOBE)</span><span class="lang-en">First‑Boot Setup (OOBE)</span></a></li>
+      <li><a class="toc-link" href="#s3" data-target="s3"><span class="toc-num">03</span><span class="lang-ru">Быстрый старт за 15 минут</span><span class="lang-en">15‑Minute Quick Start</span></a></li>
+      <li><a class="toc-link" href="#s4" data-target="s4"><span class="toc-num">04</span><span class="lang-ru">Среда VectorWorX32 Studio</span><span class="lang-en">VectorWorX32 Studio</span></a></li>
+      <li><a class="toc-link" href="#s5" data-target="s5"><span class="toc-num">05</span><span class="lang-ru">Связь (VectorDriver, F7)</span><span class="lang-en">VectorDriver (F7)</span></a></li>
+      <li><a class="toc-link" href="#s6" data-target="s6"><span class="toc-num">06</span><span class="lang-ru">LC‑RTX‑H и блоки SFB/SFC</span><span class="lang-en">LC‑RTX‑H &amp; SFB/SFC Blocks</span></a></li>
+      <li><a class="toc-link" href="#s7" data-target="s7"><span class="toc-num">07</span><span class="lang-ru">OPC UA Server (DA и HDA)</span><span class="lang-en">OPC UA Server (DA &amp; HDA)</span></a></li>
+      <li><a class="toc-link" href="#s8" data-target="s8"><span class="toc-num">08</span><span class="lang-ru">Тревоги, тренды TRB2 и FFT</span><span class="lang-en">Alarms, TRB2 Trends &amp; FFT</span></a></li>
+      <li><a class="toc-link" href="#s9" data-target="s9"><span class="toc-num">09</span><span class="lang-ru">Роли (RBAC) и бэкап</span><span class="lang-en">Users (RBAC) &amp; Backup</span></a></li>
+      <li><a class="toc-link" href="#s10" data-target="s10"><span class="toc-num">10</span><span class="lang-ru">Лицензии EXO и обновления</span><span class="lang-en">EXO Licensing &amp; Updates</span></a></li>
+      <li><a class="toc-link" href="#s11" data-target="s11"><span class="toc-num">11</span><span class="lang-ru">Диагностика неполадок</span><span class="lang-en">Troubleshooting</span></a></li>
+    </ul>
+    <div class="sidebar-meta">
+      <div class="lang-ru">
+        <b>Версия сборки:</b> <span class="js-ver">2.3</span><br>
+        <b>Формат печати:</b> A4, ч/б (Ctrl+P)<br>
+        <b>Режим работы:</b> 100% офлайн<br>
+        © 2018–2026 PLCLogic project
+      </div>
+      <div class="lang-en">
+        <b>Build version:</b> <span class="js-ver">2.3</span><br>
+        <b>Print layout:</b> A4, B&amp;W (Ctrl+P)<br>
+        <b>Operation:</b> 100% offline<br>
+        © 2018–2026 PLCLogic project
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="doc-sheet" id="doc-sheet">
+
+      <!-- Print-only title header -->
+      <div class="print-header">
+        <div class="ph-kicker">
+          <span class="lang-ru">РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ И ИНЖЕНЕРА · ПЕЧАТНОЕ ИЗДАНИЕ A4</span>
+          <span class="lang-en">USER &amp; ENGINEERING MANUAL · A4 PRINT EDITION</span>
+        </div>
+        <h1>
+          <span class="lang-ru">Программный комплекс PLCLogic LC‑RTX‑H и VectorWorX32</span>
+          <span class="lang-en">PLCLogic LC‑RTX‑H &amp; VectorWorX32 Software Suite</span>
+        </h1>
+        <div class="ph-meta">
+          <span><span class="lang-ru">Ветка документации:</span><span class="lang-en">Documentation branch:</span> <b>v2.3</b></span>
+          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3</b></span>
+          <span><span class="lang-ru">Правообладатель:</span><span class="lang-en">Copyright:</span> <b>PLCLogic project</b></span>
+        </div>
+      </div>
+
+      <!-- Print-only compact TOC -->
+      <div class="print-toc">
+        <div class="print-toc-title">
+          <span class="lang-ru">Содержание</span>
+          <span class="lang-en">Table of Contents</span>
+        </div>
+        <ul class="print-toc-grid">
+          <li><a href="#s1">01. <span class="lang-ru">Обзор системы и сетевые порты</span><span class="lang-en">System Overview &amp; Network Ports</span></a></li>
+          <li><a href="#s7">07. <span class="lang-ru">Встроенный OPC UA Server (DA и HDA)</span><span class="lang-en">Built‑in OPC UA Server (DA &amp; HDA)</span></a></li>
+          <li><a href="#s2">02. <span class="lang-ru">Первичная настройка (OOBE) и вход</span><span class="lang-en">First‑Boot Setup (OOBE) &amp; Login</span></a></li>
+          <li><a href="#s8">08. <span class="lang-ru">Тревоги, архивы TRB2, тренды и FFT</span><span class="lang-en">Alarms, TRB2 Historian, Trends &amp; FFT</span></a></li>
+          <li><a href="#s3">03. <span class="lang-ru">Быстрый старт за 15 минут</span><span class="lang-en">15‑Minute Quick Start</span></a></li>
+          <li><a href="#s9">09. <span class="lang-ru">Пользователи, роли (RBAC) и бэкап</span><span class="lang-en">Users, Roles (RBAC) &amp; Backup</span></a></li>
+          <li><a href="#s4">04. <span class="lang-ru">Среда разработки VectorWorX32 Studio</span><span class="lang-en">VectorWorX32 Studio</span></a></li>
+          <li><a href="#s10">10. <span class="lang-ru">Лицензирование EXO и обновления</span><span class="lang-en">EXO Licensing, HWID &amp; Updates</span></a></li>
+          <li><a href="#s5">05. <span class="lang-ru">Связь с оборудованием (VectorDriver, F7)</span><span class="lang-en">Fieldbus &amp; Drivers (VectorDriver, F7)</span></a></li>
+          <li><a href="#s11">11. <span class="lang-ru">Диагностика и типовые ситуации</span><span class="lang-en">Diagnostics &amp; Troubleshooting</span></a></li>
+          <li><a href="#s6">06. <span class="lang-ru">Панель LC‑RTX‑H и блоки SFB/SFC</span><span class="lang-en">LC‑RTX‑H Panel &amp; SFB/SFC Blocks</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Screen intro -->
+      <div class="doc-intro">
+        <h1>
+          <span class="lang-ru">Руководство инженера: PLCLogic LC‑RTX‑H и VectorWorX32</span>
+          <span class="lang-en">Engineering Manual: PLCLogic LC‑RTX‑H &amp; VectorWorX32</span>
+        </h1>
+        <p class="doc-subtitle">
+          <span class="lang-ru">Практическая справка по настройке, программированию, связи с ПЛК, встроенному OPC UA и эксплуатации системы.</span>
+          <span class="lang-en">Practical guide to commissioning, STEP 7 integration, fieldbus communications, built‑in OPC UA, and day‑to‑day operation.</span>
+        </p>
+        <div class="meta-row">
+          <span><span class="lang-ru">Ветка:</span><span class="lang-en">Branch:</span> <b>v2.3</b></span>
+          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3</b></span>
+          <span><span class="lang-ru">Языки:</span><span class="lang-en">Languages:</span> <b>RU / EN</b></span>
+          <span><span class="lang-ru">Охват:</span><span class="lang-en">Scope:</span> <span class="lang-ru">Community и коммерческие уровни EXO (единый функционал)</span><span class="lang-en">Community &amp; commercial EXO tiers (identical feature set)</span></span>
+        </div>
+      </div>
+
+      <div class="search-status" id="search-status">
+        <span id="search-status-text"></span>
+        <button type="button" class="btn-reset-filter" id="btn-reset-filter">
+          <span class="lang-ru">Сбросить фильтр</span><span class="lang-en">Clear filter</span>
+        </button>
+      </div>
+
+      <div class="empty-search" id="empty-search">
+        <span class="lang-ru">По вашему запросу ничего не найдено. Попробуйте другое ключевое слово (например: <code>SFB 302</code>, <code>Rack 0</code>, <code>102</code>, <code>Basic256Sha256</code>).</span>
+        <span class="lang-en">No matching sections found. Try another keyword (for example: <code>SFB 302</code>, <code>Rack 0</code>, <code>102</code>, <code>Basic256Sha256</code>).</span>
+      </div>
+
+      <!-- ===================== SECTION 01 ===================== -->
+      <section class="doc-section" id="s1">
+        <h2>
+          <span class="lang-ru">1. Обзор системы, архитектура и сетевые порты</span>
+          <span class="lang-en">1. System Overview, Architecture &amp; Network Ports</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Программный комплекс <b>PLCLogic LC‑RTX‑H &amp; VectorWorX32</b> объединяет детерминированный программный ПЛК и веб‑среду SCADA в одном компактном Linux‑процессе без внешних брокеров, СУБД и браузерных плагинов.</p>
+          <ol class="eng-list">
+            <li><b>LC‑RTX‑H (SoftPLC).</b> Исполняемое ядро реального времени на выделенном ядре ЦПУ (<code>Core 6</code>, <code>SCHED_FIFO</code>) на базе <code>Eclipse ThreadX</code> и стека <code>NetX Duo</code>. Напрямую выполняет скомпилированный байткод <code>MC7</code> (SIMATIC S7‑300/400) из среды STEP 7 v5.x.</li>
+            <li><b>VectorWorX32 Studio.</b> Браузерный редактор мнемосхем и операторский клиент (Runtime) в одном окне. Работает с файлами экранов <code>.GDF</code> и проектами связи <code>.SCP</code> по принципу нулевого домысливания (<code>Zero‑Invention</code>).</li>
+            <li><b>VectorDriver (<code>F7</code>).</b> Студия настройки каналов связи: S7‑300/400/1200/1500, Modbus TCP/RTU, PROFINET IO‑Controller и инспектор блоков данных <code>MC7 DB Inspector</code>.</li>
+            <li><b>Встроенный OPC UA Server.</b> Сервер промышленной публикации данных (DA и, начиная с <code>v2.3.1</code>, HDA) на базе немодифицированного <code>open62541 v1.5.11</code>. Публикует только блоки данных, явно примонтированные программой ПЛК через <code>SFB 302 "OPC_MAP"</code>.</li>
+          </ol>
+          <div class="note-box">
+            <b>Важно о редакциях.</b> Функциональные возможности среды, редактора, SoftPLC, драйверов, архиватора <code>TRB2</code> и сервера OPC UA полностью одинаковы в <code>Community</code> и в коммерческих уровнях <code>EXO</code>. Отличие касается только объёма квоты обмена данными (вход/выход в байтах) и способа привязки лицензии.
+          </div>
+          <h3>Сетевые порты и протоколы</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:16%"><col style="width:24%"><col style="width:20%"><col style="width:40%"></colgroup>
+              <thead><tr><th>Порт / канал</th><th>Протокол</th><th>Состояние по умолчанию</th><th>Назначение</th></tr></thead>
+              <tbody>
+                <tr><td><code>TCP 8080</code></td><td>HTTP / WebSocket</td><td>Открыт</td><td>Веб‑интерфейс <code>VectorWorX32</code>, <code>/setup.html</code>, <code>/lcrtx</code>, поток телеметрии и REST API.</td></tr>
+                <tr><td><code>TCP 102</code></td><td>S7comm (ISO‑on‑TCP)</td><td>Открыт</td><td>Подключение STEP 7 v5.x (загрузка блоков, Online Monitor), WinCC и клиентских S7‑соединений к <code>LC‑RTX‑H</code>.</td></tr>
+                <tr><td><code>TCP 502</code></td><td>Modbus TCP</td><td>По запросу проекта</td><td>Внешние опросы Modbus TCP (<code>VectorDriver</code> и клиентские вызовы <code>SFB 300</code>).</td></tr>
+                <tr><td><code>TCP 4840</code></td><td>OPC UA (<code>opc.tcp</code>)</td><td><b>Выключен</b></td><td>Встроенный OPC UA Server (<code>SFB 302 DMZ</code>). Открывается только после явного включения инженером.</td></tr>
+                <tr><td><code>EtherType 0x8892</code></td><td>PROFINET RT (L2)</td><td>По <code>SDB</code></td><td>Циклический обмен PROFINET IO‑Controller на выбранном сетевом интерфейсе (рекомендуется режим <code>Exclusive L2</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lang-en">
+          <p>The <b>PLCLogic LC‑RTX‑H &amp; VectorWorX32</b> suite combines a deterministic SoftPLC and a browser‑based SCADA environment inside a single compact Linux process with zero external brokers, SQL engines, or browser plugins.</p>
+          <ol class="eng-list">
+            <li><b>LC‑RTX‑H (SoftPLC).</b> Real‑time execution engine pinned to a dedicated CPU core (<code>Core 6</code>, <code>SCHED_FIFO</code>), built on <code>Eclipse ThreadX</code> and <code>NetX Duo</code>. Executes compiled SIMATIC S7‑300/400 <code>MC7</code> bytecode directly from STEP 7 v5.x.</li>
+            <li><b>VectorWorX32 Studio.</b> Browser‑based HMI designer and operator Runtime in a single workspace. Uses <code>.GDF</code> display files and <code>.SCP</code> communication projects under a strict <code>Zero‑Invention</code> policy.</li>
+            <li><b>VectorDriver (<code>F7</code>).</b> Communication studio for S7‑300/400/1200/1500, Modbus TCP/RTU, PROFINET IO‑Controller, and the binary <code>MC7 DB Inspector</code>.</li>
+            <li><b>Built‑in OPC UA Server.</b> Industrial data server (DA and, from <code>v2.3.1</code>, HDA) powered by unmodified <code>open62541 v1.5.11</code>. Exposes strictly the Data Blocks mounted by the PLC program via <code>SFB 302 "OPC_MAP"</code>.</li>
+          </ol>
+          <div class="note-box">
+            <b>Edition parity.</b> The studio, SoftPLC kernel, fieldbus drivers, <code>TRB2</code> historian, and OPC UA server share an identical feature set across <code>Community</code> and commercial <code>EXO</code> tiers. Editions differ solely in I/O exchange byte quota and license binding method.
+          </div>
+          <h3>Network Ports and Protocols</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:16%"><col style="width:24%"><col style="width:20%"><col style="width:40%"></colgroup>
+              <thead><tr><th>Port / Link</th><th>Protocol</th><th>Default State</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>TCP 8080</code></td><td>HTTP / WebSocket</td><td>Listening</td><td><code>VectorWorX32</code> web UI, <code>/setup.html</code>, <code>/lcrtx</code>, live telemetry stream, and REST API.</td></tr>
+                <tr><td><code>TCP 102</code></td><td>S7comm (ISO‑on‑TCP)</td><td>Listening</td><td>STEP 7 v5.x engineering (download, Online Monitor), WinCC, and external S7 access to <code>LC‑RTX‑H</code>.</td></tr>
+                <tr><td><code>TCP 502</code></td><td>Modbus TCP</td><td>Project‑driven</td><td>Modbus TCP polling from <code>VectorDriver</code> and native PLC calls via <code>SFB 300</code>.</td></tr>
+                <tr><td><code>TCP 4840</code></td><td>OPC UA (<code>opc.tcp</code>)</td><td><b>Disabled</b></td><td>Built‑in OPC UA Server (<code>SFB 302 DMZ</code>). Opens only after explicit engineer enablement.</td></tr>
+                <tr><td><code>EtherType 0x8892</code></td><td>PROFINET RT (L2)</td><td>Driven by <code>SDB</code></td><td>Cyclic PROFINET IO‑Controller exchange on the bound NIC (<code>Exclusive L2</code> recommended).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 02 ===================== -->
+      <section class="doc-section" id="s2">
+        <h2>
+          <span class="lang-ru">2. Первичная настройка (OOBE <code>/setup.html</code>) и вход</span>
+          <span class="lang-en">2. First‑Boot Setup (OOBE <code>/setup.html</code>) &amp; Login</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>При первом запуске после установки пакета <code>.deb</code>, импорта <code>.ova</code> или старта контейнера шлюз автоматически перенаправляет браузер на мастер первичной настройки <code>http://&lt;IP&gt;:8080/setup.html</code>. Пока мастер не завершён, рабочая среда <code>/index.html</code> недоступна.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:10%"><col style="width:26%"><col style="width:64%"></colgroup>
+              <thead><tr><th>Шаг</th><th>Раздел мастера</th><th>Что настраивается</th></tr></thead>
+              <tbody>
+                <tr><td><b>1</b></td><td><code>Identity &amp; Time</code></td><td>Язык интерфейса, имя узла (hostname), часовой пояс и параметры синхронизации времени.</td></tr>
+                <tr><td><b>2</b></td><td><code>Security</code></td><td>Учётная запись администратора <code>RBAC L3</code> (по умолчанию <code>admin</code>, пароль не короче 8 символов), опциональный цифровой PIN оператора киоска (4–6 цифр) и политика входа по SSH (разрешён или отключён вход по паролю).</td></tr>
+                <tr><td><b>3</b></td><td><code>IT &amp; OT Network</code></td><td>Назначение сетевых интерфейсов и выбор сетевого режима: <b>Standard Linux</b> (общий сокет ОС, подходит для ВМ и Docker) или <b>Exclusive L2</b> (выделенный NIC для <code>NetX Duo</code> и PROFINET RT с минимальным джиттером).</td></tr>
+                <tr><td><b>4</b></td><td><code>License &amp; Brand</code></td><td>Просмотр активной квоты (<code>Community 64 B</code> либо загруженный файл <code>.plclic</code>) и параметров оформления экрана входа.</td></tr>
+                <tr><td><b>5</b></td><td><code>Profile &amp; Launch</code></td><td>Проверка итоговой конфигурации, загрузка локального TLS‑сертификата (при необходимости) и запуск основного экрана <code>VectorWorX32</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Вход и смена пароля после запуска.</b> После завершения мастера адрес <code>/setup.html</code> закрывается и выполняет редирект на <code>/index.html</code>. В редакции <code>Community</code> при самом первом входе временный пароль администратора подставляется в форму автоматически — нажмите <b>Sign In</b> и сразу задайте собственный пароль через <code>File → Change My Password / PIN...</code>. Переключение оператора выполняется через <code>File → Switch User / PIN...</code>.</p>
+        </div>
+
+        <div class="lang-en">
+          <p>On first boot after installing the <code>.deb</code> package, importing the <code>.ova</code> image, or starting the container, the gateway automatically redirects the browser to the Out‑of‑Box Setup Wizard at <code>http://&lt;IP&gt;:8080/setup.html</code>. The main studio (<code>/index.html</code>) remains redirected until setup completes.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:10%"><col style="width:26%"><col style="width:64%"></colgroup>
+              <thead><tr><th>Step</th><th>Wizard Tab</th><th>Parameters Configured</th></tr></thead>
+              <tbody>
+                <tr><td><b>1</b></td><td><code>Identity &amp; Time</code></td><td>Interface language, node hostname, time zone, and clock synchronization settings.</td></tr>
+                <tr><td><b>2</b></td><td><code>Security</code></td><td><code>RBAC L3</code> administrator account (default <code>admin</code>, minimum 8‑character password), optional 4–6 digit kiosk operator PIN, and SSH password authentication policy.</td></tr>
+                <tr><td><b>3</b></td><td><code>IT &amp; OT Network</code></td><td>Network interface assignment and mode selection: <b>Standard Linux</b> (shared OS sockets, ideal for VMs and Docker) or <b>Exclusive L2</b> (dedicated NIC for <code>NetX Duo</code> and PROFINET RT with minimal jitter).</td></tr>
+                <tr><td><b>4</b></td><td><code>License &amp; Brand</code></td><td>Active quota summary (<code>Community 64 B</code> or loaded <code>.plclic</code> license) and login screen branding options.</td></tr>
+                <tr><td><b>5</b></td><td><code>Profile &amp; Launch</code></td><td>Final configuration summary, optional TLS certificate import hint, and launch into <code>VectorWorX32</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Sign‑in and password rotation.</b> Once setup completes, <code>/setup.html</code> redirects to <code>/index.html</code>. On the very first boot of <code>Community</code>, a temporary administrator password is pre‑filled in the login dialog — click <b>Sign In</b> and change it immediately via <code>File → Change My Password / PIN...</code>. Switching operators is done via <code>File → Switch User / PIN...</code>.</p>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 03 ===================== -->
+      <section class="doc-section" id="s3">
+        <h2>
+          <span class="lang-ru">3. Быстрый старт за 15 минут (сквозной пример)</span>
+          <span class="lang-en">3. 15‑Minute Quick Start (End‑to‑End Workflow)</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>После первичной настройки проект намеренно пуст: нет скрытых станций, демонстрационных тегов и искусственных архивов. Ниже — минимальный путь от пустого экрана до живых данных из встроенного контроллера.</p>
+
+          <div class="step-block">
+            <div class="step-block-title">Шаг 1. Подключение SIMATIC STEP 7 v5.x и загрузка OB1 + DB1</div>
+            <ol class="eng-list">
+              <li>В STEP 7 откройте <b>Options → Set PG/PC Interface</b> и выберите <code>TCP/IP -&gt; &lt;Ваша сетевая карта&gt;</code>.</li>
+              <li>В проекте создайте станцию SIMATIC 300 с <code>CPU 317‑2 PN/DP</code> (или совместимый CPU 300), укажите IP‑адрес узла <code>LC‑RTX‑H</code>. Параметры подключения по S7comm: <b>Rack <code>0</code>, Slot <code>2</code>, порт <code>TCP 102</code></b>.</li>
+              <li>Создайте простой блок данных <code>DB1</code> (например, <code>Counter : DINT</code> по смещению <code>0.0</code>, <code>Setpoint : REAL</code> по смещению <code>4.0</code>) и в <code>OB1</code> увеличивайте <code>DB1.DBD0</code> на каждом цикле.</li>
+              <li>Загрузите <code>DB1</code> и <code>OB1</code> в контроллер и включите <b>Monitor (очки)</b> — убедитесь, что значения обновляются в реальном времени.</li>
+            </ol>
+          </div>
+
+          <div class="step-block">
+            <div class="step-block-title">Шаг 2. Регистрация LC‑RTX‑H в VectorDriver (F7) и проверка DB</div>
+            <ol class="eng-list">
+              <li>В веб‑интерфейсе <code>VectorWorX32</code> нажмите <kbd>F7</kbd> (или меню <code>Tools → VectorDriver (.SCP &amp; Communication Studio)...</code>).</li>
+              <li>Добавьте станцию типа <code>S7‑300/400</code> с адресом <code>127.0.0.1</code> (<code>Rack 0 / Slot 2</code>). Новая станция создаётся с пустым списком тегов (<code>tags: []</code>).</li>
+              <li>Откройте <code>Tools → Live PLC DB Explorer (S7comm RAM)...</code> (<kbd>Ctrl+F9</kbd>) или <code>Inspect DB Bytes &amp; Types</code> (<kbd>F9</kbd>), выберите <code>DB1</code> и добавьте нужные поля (<code>Counter</code>, <code>Setpoint</code>) в проект <code>.SCP</code>.</li>
+              <li>Сохраните конфигурацию <code>.SCP</code>.</li>
+            </ol>
+          </div>
+
+          <div class="step-block">
+            <div class="step-block-title">Шаг 3. Первый экран, привязка тега и переход в Runtime</div>
+            <ol class="eng-list">
+              <li>Создайте экран: <code>File → New Display</code> (<kbd>Ctrl+N</kbd>).</li>
+              <li>В меню <code>Draw</code> разместите на холсте <b>I/O Field (Numeric Input / Readout)</b> для отображения <code>DB1.DBD0</code> и <b>3D Pushbutton</b> (или второе поле ввода для <code>DB1.DBD4</code>).</li>
+              <li>Выделите объект, нажмите <kbd>F4</kbd> (<code>Dynamics → Bind Tag from SYMLIST.DBF...</code>) и выберите тег из проекта <code>.SCP</code>.</li>
+              <li>Сохраните экран на сервер: <code>File → Save to FileX Server (NVMe)...</code> (<kbd>Ctrl+S</kbd>).</li>
+              <li>Переключитесь в рабочий режим: <kbd>Ctrl+M</kbd> или <kbd>F2</kbd> (<code>View → Toggle Runtime Mode</code>). Значения на мнемосхеме начнут обновляться в реальном времени.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lang-en">
+          <p>After initial setup, the workspace is intentionally empty — no hidden stations, pre‑built tags, or synthetic archives. Follow the three steps below to go from a blank canvas to live PLC data.</p>
+
+          <div class="step-block">
+            <div class="step-block-title">Step 1. Connect SIMATIC STEP 7 v5.x and Download OB1 + DB1</div>
+            <ol class="eng-list">
+              <li>In STEP 7, open <b>Options → Set PG/PC Interface</b> and choose <code>TCP/IP -&gt; &lt;Your NIC&gt;</code>.</li>
+              <li>Create a SIMATIC 300 station with <code>CPU 317‑2 PN/DP</code> (or a compatible S7‑300 CPU) and assign the IP address of the <code>LC‑RTX‑H</code> host. S7comm target parameters: <b>Rack <code>0</code>, Slot <code>2</code>, port <code>TCP 102</code></b>.</li>
+              <li>Create a data block <code>DB1</code> (for example, <code>Counter : DINT</code> at offset <code>0.0</code> and <code>Setpoint : REAL</code> at offset <code>4.0</code>) and increment <code>DB1.DBD0</code> cyclically inside <code>OB1</code>.</li>
+              <li>Download <code>DB1</code> and <code>OB1</code> to the controller and turn on <b>Monitor</b> to verify live scan execution.</li>
+            </ol>
+          </div>
+
+          <div class="step-block">
+            <div class="step-block-title">Step 2. Register LC‑RTX‑H in VectorDriver (F7) &amp; Inspect DB1</div>
+            <ol class="eng-list">
+              <li>In <code>VectorWorX32</code>, press <kbd>F7</kbd> (or open <code>Tools → VectorDriver (.SCP &amp; Communication Studio)...</code>).</li>
+              <li>Add an <code>S7‑300/400</code> station pointing to <code>127.0.0.1</code> (<code>Rack 0 / Slot 2</code>). Every new station starts empty (<code>tags: []</code>).</li>
+              <li>Open <code>Tools → Live PLC DB Explorer (S7comm RAM)...</code> (<kbd>Ctrl+F9</kbd>) or <code>Inspect DB Bytes &amp; Types</code> (<kbd>F9</kbd>), select <code>DB1</code>, and add the desired fields (<code>Counter</code>, <code>Setpoint</code>) to your <code>.SCP</code> project.</li>
+              <li>Save the <code>.SCP</code> configuration.</li>
+            </ol>
+          </div>
+
+          <div class="step-block">
+            <div class="step-block-title">Step 3. Build the First Screen, Bind Tags &amp; Enter Runtime</div>
+            <ol class="eng-list">
+              <li>Create a screen: <code>File → New Display</code> (<kbd>Ctrl+N</kbd>).</li>
+              <li>From the <code>Draw</code> menu, drop an <b>I/O Field (Numeric Input / Readout)</b> for <code>DB1.DBD0</code> and a <b>3D Pushbutton</b> (or a second writable I/O Field for <code>DB1.DBD4</code>).</li>
+              <li>Select the widget, press <kbd>F4</kbd> (<code>Dynamics → Bind Tag from SYMLIST.DBF...</code>), and bind it to your <code>.SCP</code> tag.</li>
+              <li>Save the display to server storage: <code>File → Save to FileX Server (NVMe)...</code> (<kbd>Ctrl+S</kbd>).</li>
+              <li>Switch to Runtime via <kbd>Ctrl+M</kbd> or <kbd>F2</kbd> (<code>View → Toggle Runtime Mode</code>) to see live telemetry updates.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 04 ===================== -->
+      <section class="doc-section" id="s4">
+        <h2>
+          <span class="lang-ru">4. Среда разработки VectorWorX32 Studio</span>
+          <span class="lang-en">4. VectorWorX32 Studio</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p><code>VectorWorX32 Studio</code> поддерживает строгий принцип <code>Zero‑Invention</code>: все экраны (<code>.GDF</code>), параметры связи (<code>.SCP</code>) и архивируемые теги создаются только инженером. Для переноса проекта целиком используется единый пакет <code>.plcpkg</code> (<code>File → Project Package (.plcpkg)...</code>).</p>
+          <h3>Структура главного меню</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+              <thead><tr><th>Меню</th><th>Основные команды</th></tr></thead>
+              <tbody>
+                <tr><td><b>File (Файл)</b></td><td><code>New Display</code>, <code>Open .GDF</code>, <code>Load/Save FileX (NVMe)</code>, <code>Save All Modified</code>, <code>Export Clean SVG</code>, <code>Display Background &amp; Gradient</code>, <code>Project Package (.plcpkg)</code>, смена пользователя/PIN, смена пароля, <code>Logout</code>.</td></tr>
+                <tr><td><b>Edit (Правка)</b></td><td><code>Undo</code>, <code>Redo</code>, <code>Copy</code>, <code>Paste</code>, <code>Duplicate</code>, <code>Select All</code>, <code>Delete</code>.</td></tr>
+                <tr><td><b>View (Вид)</b></td><td>Переключение <code>Runtime</code>, полноэкранный режим/киоск, вставка <code>VectorTrend</code> и <code>VectorAlarm</code>, сетка <code>10 px</code>, привязка к сетке, индикаторы качества <code>GOOD</code>, масштаб <code>50–150%</code>, фильтр операторского поста.</td></tr>
+                <tr><td><b>Draw (Рисование)</b></td><td>Курсор, труба/полилиния, полигон, прямоугольник/шина, динамический текст, клапан/заслонка, <code>I/O Field</code>, слайдер уставки, <code>GroupBox</code>, <code>Picture Window (ViewBox)</code>, ёмкость/бак, насос/двигатель, <code>3D Pushbutton</code>, кнопка перехода на экран, <code>VectorTrend</code>, <code>VectorAlarm</code>, <code>ODK Zoom‑FFT Harmonics</code>, <code>Bargraph</code>.</td></tr>
+                <tr><td><b>Dynamics (Динамика)</b></td><td>Привязка тега из <code>SYMLIST.DBF</code>, открытие <code>VW7 Faceplate</code>, назначение перехода на другой экран <code>.GDF</code>, анимация потока в трубах, разрешение ввода оператором (<code>DataEntry</code>).</td></tr>
+                <tr><td><b>Arrange (Компоновка)</b></td><td>Группировка/разгруппировка, сохранение в библиотеку символов (<code>Save to Symbol Library...</code>), поворот на <code>+90° / −90° / +45°</code>, порядок слоёв, выравнивание и одинаковая ширина/высота, сварка труб в линию.</td></tr>
+                <tr><td><b>Tools (Сервис)</b></td><td><code>VectorDriver (.SCP)</code>, автопоиск USB/COM RS‑485, <code>Live DB Inspector</code>, <code>Live PLC DB Explorer (RAM)</code>, <code>STEP 7 Project Manager (.zip)</code>, диагностика станций, <code>SYMLIST.DBF</code>, настройки шлюза, статус WebSocket, <code>User Administrator</code>, фон экрана входа, <code>System &amp; Network</code>.</td></tr>
+                <tr><td><b>PLC / FileX (ПЛК)</b></td><td>Панель <code>LC‑RTX‑H</code>, <code>OPC UA Server (SFB 302 DMZ)</code>, браузер тегов, STEP 7 менеджер, переключатель <code>RUN‑P ↔ RUN</code>, квитирование всех тревог (<code>ACK ALL</code>), проверка хранилища <code>FileX</code>.</td></tr>
+                <tr><td><b>Language / Help</b></td><td>7 языков интерфейса (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), лицензии <code>EXO</code> и квоты <code>I/O</code> (<code>.plclic</code>), окно <code>About</code>. <span class="tag-chip">v2.3.1+</span> Исправлена видимость кнопки «Экспорт» в окне библиотеки символов (<code>Object Library</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Горячие клавиши VectorWorX32</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup>
+              <thead><tr><th>Клавиша</th><th>Действие</th><th>Клавиша</th><th>Действие</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Ctrl+N</kbd></td><td>Новый экран (<code>.GDF</code>)</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Отмена / повтор действия</td></tr>
+                <tr><td><kbd>Ctrl+O</kbd></td><td>Открыть <code>.GDF</code> с диска</td><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd></td><td>Копировать / вставить</td></tr>
+                <tr><td><kbd>Ctrl+L</kbd></td><td>Загрузить экран из <code>FileX</code></td><td><kbd>Ctrl+D</kbd> / <kbd>Ctrl+A</kbd></td><td>Дублировать / выделить всё</td></tr>
+                <tr><td><kbd>Ctrl+S</kbd></td><td>Сохранить в <code>FileX</code> (NVMe)</td><td><kbd>Del</kbd> / <kbd>Esc</kbd></td><td>Удалить / инструмент «Курсор»</td></tr>
+                <tr><td><kbd>Ctrl+Alt+S</kbd></td><td>Сохранить все изменённые экраны</td><td><kbd>Ctrl+G</kbd> / <kbd>Ctrl+U</kbd></td><td>Группировать / разгруппировать</td></tr>
+                <tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Сохранить экран как… на диск</td><td><kbd>Ctrl+J</kbd> / <kbd>R</kbd></td><td>Сварить трубы / поворот +90°</td></tr>
+                <tr><td><kbd>Ctrl+M</kbd> / <kbd>F2</kbd></td><td>Переключить режим Runtime</td><td><kbd>F4</kbd></td><td>Браузер тегов <code>SYMLIST.DBF</code></td></tr>
+                <tr><td><kbd>F11</kbd> / <kbd>Alt+Enter</kbd></td><td>Полноэкранный режим / киоск</td><td><kbd>F5</kbd></td><td>Faceplate / синхронизация <code>FileX</code></td></tr>
+                <tr><td><kbd>Ctrl+B</kbd></td><td>Фон и градиент экрана</td><td><kbd>F7</kbd></td><td>Студия <code>VectorDriver (.SCP)</code></td></tr>
+                <tr><td><kbd>Ctrl+T</kbd></td><td>Вставить компонент <code>VectorTrend</code></td><td><kbd>F8</kbd></td><td>Инспектор станций и диагностики</td></tr>
+                <tr><td><kbd>F9</kbd> / <kbd>Ctrl+F9</kbd></td><td>Инспектор байтов DB / Live DB Explorer</td><td><kbd>F1</kbd></td><td>О программе (с <code>v2.3.2</code> — вход в справку <code>/help</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lang-en">
+          <p><code>VectorWorX32 Studio</code> strictly enforces <code>Zero‑Invention</code>: all displays (<code>.GDF</code>), communication profiles (<code>.SCP</code>), and archived tags are authored explicitly by the engineer. Complete projects are packaged and transferred as <code>.plcpkg</code> archives (<code>File → Project Package (.plcpkg)...</code>).</p>
+          <h3>Main Menu Structure</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+              <thead><tr><th>Menu</th><th>Key Commands</th></tr></thead>
+              <tbody>
+                <tr><td><b>File</b></td><td><code>New Display</code>, <code>Open .GDF</code>, <code>Load/Save FileX (NVMe)</code>, <code>Save All Modified</code>, <code>Export Clean SVG</code>, <code>Display Background &amp; Gradient</code>, <code>Project Package (.plcpkg)</code>, switch user/PIN, change password, <code>Logout</code>.</td></tr>
+                <tr><td><b>Edit</b></td><td><code>Undo</code>, <code>Redo</code>, <code>Copy</code>, <code>Paste</code>, <code>Duplicate</code>, <code>Select All</code>, <code>Delete</code>.</td></tr>
+                <tr><td><b>View</b></td><td><code>Runtime</code> toggle, full‑screen/kiosk, insert <code>VectorTrend</code> and <code>VectorAlarm</code>, <code>10 px</code> grid, snap to grid, <code>GOOD</code> quality badges, zoom <code>50–150%</code>, operator post filter.</td></tr>
+                <tr><td><b>Draw</b></td><td>Pointer, pipe/polyline, polygon, rectangle/busbar, dynamic text, valve/damper, <code>I/O Field</code>, setpoint slider, <code>GroupBox</code>, <code>Picture Window (ViewBox)</code>, vessel/tank, pump/motor, <code>3D Pushbutton</code>, screen jump button, <code>VectorTrend</code>, <code>VectorAlarm</code>, <code>ODK Zoom‑FFT Harmonics</code>, <code>Bargraph</code>.</td></tr>
+                <tr><td><b>Dynamics</b></td><td>Bind tag from <code>SYMLIST.DBF</code>, open <code>VW7 Faceplate</code>, assign screen jump (<code>.GDF</code>), toggle pipe flow animation, toggle operator <code>DataEntry</code>.</td></tr>
+                <tr><td><b>Arrange</b></td><td>Group/ungroup, <code>Save to Symbol Library...</code>, rotate <code>+90° / −90° / +45°</code>, Z‑order, align and match width/height, weld pipes into a continuous line.</td></tr>
+                <tr><td><b>Tools</b></td><td><code>VectorDriver (.SCP)</code>, USB/COM RS‑485 auto‑scan, <code>Live DB Inspector</code>, <code>Live PLC DB Explorer (RAM)</code>, <code>STEP 7 Project Manager (.zip)</code>, PLC stations inspector, <code>SYMLIST.DBF</code>, gateway settings, WebSocket status, <code>User Administrator</code>, login screen background, <code>System &amp; Network</code>.</td></tr>
+                <tr><td><b>PLC / FileX</b></td><td><code>LC‑RTX‑H</code> controller panel, <code>OPC UA Server (SFB 302 DMZ)</code>, tag browser, STEP 7 project manager, <code>RUN‑P ↔ RUN</code> key switch, <code>ACK ALL</code> alarms, <code>FileX</code> storage check.</td></tr>
+                <tr><td><b>Language / Help</b></td><td>7 UI languages (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), <code>EXO</code> licenses &amp; I/O quotas (<code>.plclic</code>), <code>About</code>. <span class="tag-chip">v2.3.1+</span> Fixed visibility of the Export button inside <code>Object Library</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Keyboard Shortcuts</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup>
+              <thead><tr><th>Key</th><th>Action</th><th>Key</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Ctrl+N</kbd></td><td>New display (<code>.GDF</code>)</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Undo / Redo</td></tr>
+                <tr><td><kbd>Ctrl+O</kbd></td><td>Open <code>.GDF</code> from disk</td><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd></td><td>Copy / Paste</td></tr>
+                <tr><td><kbd>Ctrl+L</kbd></td><td>Load display from <code>FileX</code></td><td><kbd>Ctrl+D</kbd> / <kbd>Ctrl+A</kbd></td><td>Duplicate / Select all</td></tr>
+                <tr><td><kbd>Ctrl+S</kbd></td><td>Save to <code>FileX</code> (NVMe)</td><td><kbd>Del</kbd> / <kbd>Esc</kbd></td><td>Delete / Pointer tool</td></tr>
+                <tr><td><kbd>Ctrl+Alt+S</kbd></td><td>Save all modified screens</td><td><kbd>Ctrl+G</kbd> / <kbd>Ctrl+U</kbd></td><td>Group / Ungroup</td></tr>
+                <tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Save display as… to disk</td><td><kbd>Ctrl+J</kbd> / <kbd>R</kbd></td><td>Weld pipes / Rotate +90°</td></tr>
+                <tr><td><kbd>Ctrl+M</kbd> / <kbd>F2</kbd></td><td>Toggle Runtime mode</td><td><kbd>F4</kbd></td><td>Tag Browser (<code>SYMLIST.DBF</code>)</td></tr>
+                <tr><td><kbd>F11</kbd> / <kbd>Alt+Enter</kbd></td><td>Full screen / Kiosk</td><td><kbd>F5</kbd></td><td>Faceplate / Sync <code>FileX</code></td></tr>
+                <tr><td><kbd>Ctrl+B</kbd></td><td>Display background &amp; gradient</td><td><kbd>F7</kbd></td><td><code>VectorDriver (.SCP)</code> Studio</td></tr>
+                <tr><td><kbd>Ctrl+T</kbd></td><td>Insert <code>VectorTrend</code></td><td><kbd>F8</kbd></td><td>PLC Stations &amp; Diagnostics</td></tr>
+                <tr><td><kbd>F9</kbd> / <kbd>Ctrl+F9</kbd></td><td>DB Byte Inspector / Live DB Explorer</td><td><kbd>F1</kbd></td><td>About (built‑in <code>/help</code> shortcut planned in <code>v2.3.2</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 05 ===================== -->
+      <section class="doc-section" id="s5">
+        <h2>
+          <span class="lang-ru">5. Связь с оборудованием (VectorDriver, <code>F7</code>)</span>
+          <span class="lang-en">5. Fieldbus &amp; Communications (VectorDriver, <code>F7</code>)</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Сетевые драйверы опрашивают <b>строго периметр активного проекта <code>.SCP</code></b>. При пустом списке станций фоновые пакеты <code>TCP :102</code> к внешним адресам не отправляются. Разовые операции диагностики (<code>scan</code>, <code>inspect</code>, чтение DB) закрывают временные соединения сразу после завершения запроса.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:24%"><col style="width:28%"><col style="width:48%"></colgroup>
+              <thead><tr><th>Протокол / инструмент</th><th>Поддерживаемые устройства</th><th>Особенности работы</th></tr></thead>
+              <tbody>
+                <tr><td><b>S7comm (Client)</b></td><td><code>S7‑300/400</code>, <code>S7‑1200/1500</code>, <code>LC‑RTX‑H</code>, <code>Model A PLC</code></td><td>Прямой опрос по IP, <code>Rack/Slot</code> и адресу области (<code>DB</code>, <code>M</code>, <code>I</code>, <code>Q</code>). Для S7‑1200/1500 должны быть разрешены PUT/GET и неоптимизированные DB.</td></tr>
+                <tr><td><b>MC7 DB Inspector (<code>F9</code>)</b></td><td><code>LC‑RTX‑H</code> и внешние S7‑300/400</td><td>Читает реальные бинарные дескрипторы сегмента интерфейса <code>.MC7</code> (<code>0x1D</code>/<code>0x1E</code>/<code>0x1F</code>) без угадывания типов. Если символьные метаданные отсутствуют (<code>seg_len == 0</code>), честно переключается в режим <b>RAW</b>.</td></tr>
+                <tr><td><b>Modbus TCP / RTU</b></td><td>Приборы, ЧП, счётчики, УСО</td><td>TCP (порт <code>502</code>) и последовательные порты RS‑485 (поиск через <code>Tools → Auto‑Scan USB / COM Serial Converters</code>). Настраиваемые порядок слов/байтов (<code>WORD_SWAP</code> / <code>BYTE_SWAP</code>), <code>Unit ID</code>, функции <code>FC1–6, 15, 16</code>.</td></tr>
+                <tr><td><b>PROFINET IO‑Controller</b></td><td>Станции ET 200, частотные приводы</td><td>Работает по системному блоку данных <code>SDB</code>, загружаемому из HW Config STEP 7. Для минимального джиттера используется режим <code>Exclusive L2</code>.</td></tr>
+                <tr><td><b>S7 Partner (<code>SFB 12..15</code>)</b></td><td>Межконтроллерный обмен S7</td><td>Встроенные системные блоки <code>BSEND</code>, <code>BRCV</code>, <code>GET</code> и <code>PUT</code> прямо из программы <code>LC‑RTX‑H</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <b>О ёмкости каналов (<code>v2.3</code>).</b> Лицензионный потолок по всем тарифам — до <code>128 IP</code> узлов на экземпляр. В текущей сборке <code>v2.3.0</code> отдельные пулы имеют собственные лимиты (например, <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Выравнивание всех полевых каналов до единого потолка <code>128</code> запланировано в ветке <code>v2.3.2</code>.
+          </div>
+        </div>
+
+        <div class="lang-en">
+          <p>Fieldbus drivers poll <b>strictly within the active <code>.SCP</code> perimeter</b>. With an empty station list, zero background <code>TCP :102</code> packets are sent to external hosts. One‑shot diagnostic operations (<code>scan</code>, <code>inspect</code>, DB reads) close their temporary sockets immediately upon completion.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:24%"><col style="width:28%"><col style="width:48%"></colgroup>
+              <thead><tr><th>Protocol / Tool</th><th>Supported Devices</th><th>Key Behavior</th></tr></thead>
+              <tbody>
+                <tr><td><b>S7comm (Client)</b></td><td><code>S7‑300/400</code>, <code>S7‑1200/1500</code>, <code>LC‑RTX‑H</code>, <code>Model A PLC</code></td><td>Direct polling by IP, <code>Rack/Slot</code>, and memory area (<code>DB</code>, <code>M</code>, <code>I</code>, <code>Q</code>). On S7‑1200/1500, enable PUT/GET access and non‑optimized DBs.</td></tr>
+                <tr><td><b>MC7 DB Inspector (<code>F9</code>)</b></td><td><code>LC‑RTX‑H</code> and external S7‑300/400</td><td>Decodes actual binary <code>.MC7</code> interface segment descriptors (<code>0x1D</code>/<code>0x1E</code>/<code>0x1F</code>) without guessing types. When symbol metadata is absent (<code>seg_len == 0</code>), cleanly falls back to honest <b>RAW</b> byte view.</td></tr>
+                <tr><td><b>Modbus TCP / RTU</b></td><td>Meters, VFDs, I/O modules</td><td>TCP (port <code>502</code>) and RS‑485 serial ports (auto‑detected via <code>Tools → Auto‑Scan USB / COM Serial Converters</code>). Supports <code>WORD_SWAP</code> / <code>BYTE_SWAP</code>, <code>Unit ID</code>, and function codes <code>FC1–6, 15, 16</code>.</td></tr>
+                <tr><td><b>PROFINET IO‑Controller</b></td><td>ET 200 stations, drives</td><td>Driven directly by the <code>SDB</code> hardware configuration downloaded from STEP 7 HW Config. Use <code>Exclusive L2</code> mode for minimal cycle jitter.</td></tr>
+                <tr><td><b>S7 Partner (<code>SFB 12..15</code>)</b></td><td>PLC‑to‑PLC S7 exchange</td><td>Native <code>BSEND</code>, <code>BRCV</code>, <code>GET</code>, and <code>PUT</code> calls directly from the <code>LC‑RTX‑H</code> user program.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <b>Note on channel capacity (<code>v2.3</code>).</b> The global license ceiling is up to <code>128 IP</code> nodes per instance. In <code>v2.3.0</code>, individual internal pools carry separate caps (e.g., <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Unifying all southbound field channels to <code>128</code> is scheduled for <code>v2.3.2</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 06 ===================== -->
+      <section class="doc-section" id="s6">
+        <h2>
+          <span class="lang-ru">6. Панель контроллера LC‑RTX‑H (<code>/lcrtx</code>) и блоки SFB/SFC</span>
+          <span class="lang-en">6. LC‑RTX‑H Controller Panel (<code>/lcrtx</code>) &amp; SFB/SFC Blocks</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Отдельная панель управления SoftPLC доступна по прямому адресу <code>http://&lt;IP&gt;:8080/lcrtx</code> или через меню <code>PLC / FileX → LC‑RTX‑H Controller Panel...</code>. На лицевой панели отображаются светодиоды <code>RUN</code> / <code>STOP</code>, переключатель режимов <code>RUN‑P</code> / <code>STOP</code> и время цикла <code>OB1</code> (текущее / мин. / макс.) и <code>OB35</code>.</p>
+          <p><b>Вкладки панели <code>/lcrtx</code>:</b> <code>RT &amp; Resources</code> (загрузка ядра, пулы памяти, квота), <code>MC7 Blocks</code> (загруженные OB/FB/FC/DB с поиском), <code>PROFINET RT</code> (состояние ведомых устройств), <code>Diagnostics Buffer</code> (системный журнал CPU), <code>OPC UA (DMZ)</code> (управление сервером и сертификатами).</p>
+
+          <h3>6.1. Подключение системной библиотеки <code>PLCLogic_LCRTX_Lib</code> в STEP 7</h3>
+          <div class="note-box">
+            <b>Важно:</b> среда SIMATIC STEP 7 v5.x не позволяет компилировать системные функциональные блоки (<code>SFB</code>) из текстовых исходников <code>.AWL</code>. Блоки <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code> и регуляторы <code>PID Control</code> добавляются в проект строго копированием из официальной библиотеки <code>PLCLogic_LCRTX_Lib.zip</code> (публикуется в релизах GitHub, на <code>plclogic.ru</code> и встраивается в локальный интерфейс <code>LC‑RTX</code> начиная с <code>v2.3.2</code>).
+          </div>
+          <ol class="eng-list">
+            <li>Скачайте архив системной библиотеки <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> (GitHub Releases).</li>
+            <li>В <code>SIMATIC Manager</code> выполните <code>File → Retrieve...</code> и распакуйте библиотеку в каталог <code>Libraries</code> среды STEP 7.</li>
+            <li>Откройте библиотеку <code>PLCLogic_LCRTX_Lib</code> (<code>File → Open → Libraries</code>) и скопируйте нужные системные блоки из папки <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) или <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) в папку <code>Blocks</code> своего проекта.</li>
+            <li>Вызовите скопированный блок в <code>OB1</code> или <code>OB35</code> с отдельным блоком данных экземпляра (например, <code>CALL SFB 300, DB300</code> или <code>CALL SFB 302, DB302</code>) — STEP 7 автоматически создаст instance‑DB точного бинарного размера (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
+          </ol>
+
+          <h3>6.2. Блоки обмена Modbus: <code>SFB 300 "MB_TCP"</code> (<code>48 B DI</code>) и <code>SFB 301 "MB_RTU"</code> (<code>50 B DI</code>)</h3>
+          <p>Блоки находятся в папке библиотеки <code>LCRTX_comm</code> (<code>v1.1</code>) и выполняют асинхронный обмен вне цикла реального времени <code>Core 6</code>. Режимы порядка байт 32‑битных значений (<code>WORD_SWAP</code>, <code>BYTE_SWAP</code>): <code>(0,0)=ABCD</code>, <code>(1,0)=CDAB</code>, <code>(0,1)=BADC</code>, <code>(1,1)=DCBA</code>.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:19%"><col style="width:10.5%"><col style="width:8.5%"><col style="width:17.5%"><col style="width:44.5%"></colgroup>
+              <thead><tr><th>Параметр</th><th>Группа</th><th>Тип</th><th>Смещ. (300/301)</th><th>Назначение</th></tr></thead>
+              <tbody>
+                <tr><td><code>REQ</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.0 / 0.0</code></td><td>Запуск запроса (фронт или уровень при <code>CONT=1</code>).</td></tr>
+                <tr><td><code>CONT</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.1 / 0.1</code></td><td><code>1</code> — непрерывный циклический опрос.</td></tr>
+                <tr><td><code>DISCONNECT</code> / <code>PORT_CLOSE</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.2 / 0.2</code></td><td>Закрыть TCP‑сокет или UART и освободить слот.</td></tr>
+                <tr><td><code>WORD_SWAP</code> / <code>BYTE_SWAP</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.3–0.4</code></td><td>Перестановка 16‑бит слов и/или байт в слове.</td></tr>
+                <tr><td><code>IP_OCT1..4</code>, <code>PORT</code>, <code>UNIT_ID</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0..12.0</code> (300)</td><td>IPv4 сервера, порт (<code>502</code>), Unit ID (<code>0..255</code>).</td></tr>
+                <tr><td><code>PORT_TYPE</code>, <code>PORT_NUM</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0..4.0</code> (301)</td><td><code>0=ttyUSB, 1=ttyS, 2=ttyACM, 3=ttyAMA</code>; порт <code>N</code>.</td></tr>
+                <tr><td><code>BAUD</code></td><td><code>IN</code></td><td><code>DINT</code></td><td><code>6.0</code> (301)</td><td>Скорость UART (<code>1200..921600</code> бит/с, ум. <code>9600</code>).</td></tr>
+                <tr><td><code>PARITY</code>, <code>STOP_BITS</code>, <code>SLAVE_ID</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>10.0..14.0</code> (301)</td><td>Чётность (<code>0=N, 1=E, 2=O</code>), стоп (<code>1/2</code>), Slave ID.</td></tr>
+                <tr><td><code>MB_FUNC</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>14.0 / 16.0</code></td><td>Код функции Modbus: <code>1, 2, 3, 4, 5, 6, 15, 16</code>.</td></tr>
+                <tr><td><code>MB_ADDR</code>, <code>MB_LEN</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>16–18 / 18–20</code></td><td>Начальный адрес (с <code>0</code>) и число регистров/катушек.</td></tr>
+                <tr><td><code>TIMEOUT_MS</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>20.0 / 22.0</code></td><td>Таймаут ответа, мс (по ум. <code>1000</code>).</td></tr>
+                <tr><td><code>DATA_DB</code>, <code>DATA_OFF</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>22–24 / 24–26</code></td><td>Резервный DB и смещение, если <code>DATA_PTR</code> пуст.</td></tr>
+                <tr><td><code>DONE</code>, <code>BUSY</code>, <code>ERROR</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>26.0–26.2</code> /<br><code>28.0–28.2</code></td><td>Импульс завершения (1 скан), занят, ошибка.</td></tr>
+                <tr><td><code>STATUS</code></td><td><code>OUT</code></td><td><code>WORD</code></td><td><code>28.0 / 30.0</code></td><td>Код состояния транзакции (см. раздел 6.4).</td></tr>
+                <tr><td><code>DATA_PTR</code></td><td><code>IN_OUT</code></td><td><code>ANY</code></td><td><code>30.0 / 32.0</code></td><td>Буфер данных (напр. <code>P#DB310.DBX0.0 BYTE 8</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-box">Внутренняя область <code>STAT</code> (байты <code>40.0..47.0</code> в <code>SFB 300</code> и <code>42.0..49.0</code> в <code>SFB 301</code>) хранит служебные поля <code>s_prev_req</code>, <code>s_job_slot</code> и <code>s_last_seq</code> — не изменяйте их из программы пользователя.</p>
+        </div>
+
+        <div class="lang-en">
+          <p>The dedicated SoftPLC console is available at <code>http://&lt;IP&gt;:8080/lcrtx</code> or via <code>PLC / FileX → LC‑RTX‑H Controller Panel...</code>. It shows live <code>RUN</code> / <code>STOP</code> indicators, <code>RUN‑P</code> / <code>STOP</code> mode switch, and cycle times for <code>OB1</code> (current / min / max) and <code>OB35</code>.</p>
+          <p><b>Panel tabs (<code>/lcrtx</code>):</b> <code>RT &amp; Resources</code> (core load, memory pools, quota), <code>MC7 Blocks</code> (searchable OB/FB/FC/DB list), <code>PROFINET RT</code> (IO‑Device status), <code>Diagnostics Buffer</code> (CPU event log), and <code>OPC UA (DMZ)</code> (server and certificate control).</p>
+
+          <h3>6.1. Installing the <code>PLCLogic_LCRTX_Lib</code> System Library in STEP 7</h3>
+          <div class="note-box">
+            <b>Important:</b> SIMATIC STEP 7 v5.x does not allow compiling System Function Blocks (<code>SFB</code>) from <code>.AWL</code> text sources. Blocks <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>, and the <code>PID Control</code> suite are added strictly by copying them from the official library archive <code>PLCLogic_LCRTX_Lib.zip</code> (published on GitHub Releases, <code>plclogic.ru</code>, and bundled offline inside <code>LC‑RTX</code> starting in <code>v2.3.2</code>).
+          </div>
+          <ol class="eng-list">
+            <li>Download the <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> system library archive (GitHub Releases).</li>
+            <li>In <code>SIMATIC Manager</code>, select <code>File → Retrieve...</code> and extract the library into STEP 7 <code>Libraries</code>.</li>
+            <li>Open the <code>PLCLogic_LCRTX_Lib</code> library (<code>File → Open → Libraries</code>) and copy the required blocks from <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) or <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) into your project's <code>Blocks</code> folder.</li>
+            <li>Call the block in <code>OB1</code> or <code>OB35</code> with a dedicated Instance DB (for example, <code>CALL SFB 300, DB300</code> or <code>CALL SFB 302, DB302</code>) — STEP 7 automatically creates the Instance DB with the exact binary size (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
+          </ol>
+
+          <h3>6.2. Modbus System Blocks: <code>SFB 300 "MB_TCP"</code> (<code>48 B DI</code>) &amp; <code>SFB 301 "MB_RTU"</code> (<code>50 B DI</code>)</h3>
+          <p>Located in the <code>LCRTX_comm</code> library folder (<code>v1.1</code>), both blocks execute asynchronous fieldbus transactions outside the <code>Core 6</code> real‑time scan. 32‑bit swap modes (<code>WORD_SWAP</code>, <code>BYTE_SWAP</code>): <code>(0,0)=ABCD</code>, <code>(1,0)=CDAB</code>, <code>(0,1)=BADC</code>, <code>(1,1)=DCBA</code>.</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:15%"><col style="width:45%"></colgroup>
+              <thead><tr><th>Parameter</th><th>Dir</th><th>Type</th><th>Offset (300 / 301)</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>REQ</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.0 / 0.0</code></td><td>Trigger request (edge or level when <code>CONT = 1</code>).</td></tr>
+                <tr><td><code>CONT</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.1 / 0.1</code></td><td><code>1</code> — continuous cyclic polling.</td></tr>
+                <tr><td><code>DISCONNECT</code> / <code>PORT_CLOSE</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.2 / 0.2</code></td><td>Close TCP socket or UART port and release slot.</td></tr>
+                <tr><td><code>WORD_SWAP</code> / <code>BYTE_SWAP</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.3–0.4</code></td><td>Swap 16‑bit words and/or bytes inside each word.</td></tr>
+                <tr><td><code>IP_OCT1..4</code>, <code>PORT</code>, <code>UNIT_ID</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0..12.0</code> (300)</td><td>Server IPv4 octets, port (<code>502</code>), Unit ID (<code>0..255</code>).</td></tr>
+                <tr><td><code>PORT_TYPE</code>, <code>PORT_NUM</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0..4.0</code> (301)</td><td><code>0=ttyUSB</code>, <code>1=ttyS</code>, <code>2=ttyACM</code>, <code>3=ttyAMA</code>; port index <code>N</code>.</td></tr>
+                <tr><td><code>BAUD</code></td><td><code>IN</code></td><td><code>DINT</code></td><td><code>6.0</code> (301)</td><td>UART baud rate (<code>1200..921600</code> bps, default <code>9600</code>).</td></tr>
+                <tr><td><code>PARITY</code>, <code>STOP_BITS</code>, <code>SLAVE_ID</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>10.0..14.0</code> (301)</td><td>Parity (<code>0=N, 1=E, 2=O</code>), stop bits (<code>1/2</code>), Slave ID (<code>1..247</code>).</td></tr>
+                <tr><td><code>MB_FUNC</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>14.0 / 16.0</code></td><td>Modbus function code: <code>1, 2, 3, 4, 5, 6, 15, 16</code>.</td></tr>
+                <tr><td><code>MB_ADDR</code>, <code>MB_LEN</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>16.0–18.0 / 18.0–20.0</code></td><td>0‑based start address and register/coil count.</td></tr>
+                <tr><td><code>TIMEOUT_MS</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>20.0 / 22.0</code></td><td>Response timeout in ms (default <code>1000</code>).</td></tr>
+                <tr><td><code>DATA_DB</code>, <code>DATA_OFF</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>22.0–24.0 / 24.0–26.0</code></td><td>Fallback DB number and byte offset when <code>DATA_PTR</code> is unused.</td></tr>
+                <tr><td><code>DONE</code>, <code>BUSY</code>, <code>ERROR</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>26.0–26.2 / 28.0–28.2</code></td><td>1‑scan completion pulse, active flag, error flag.</td></tr>
+                <tr><td><code>STATUS</code></td><td><code>OUT</code></td><td><code>WORD</code></td><td><code>28.0 / 30.0</code></td><td>Transaction status code (see section 6.4).</td></tr>
+                <tr><td><code>DATA_PTR</code></td><td><code>IN_OUT</code></td><td><code>ANY</code></td><td><code>30.0 / 32.0</code></td><td>Target/source buffer (e.g. <code>P#DB310.DBX0.0 BYTE 8</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-box">The internal <code>STAT</code> region (bytes <code>40.0..47.0</code> on <code>SFB 300</code> and <code>42.0..49.0</code> on <code>SFB 301</code>) holds <code>s_prev_req</code>, <code>s_job_slot</code>, and <code>s_last_seq</code> — do not modify them from user logic.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>STL · SFB 300 "MB_TCP" call example (OB1 / OB35)</span><button type="button" class="btn-copy" data-copy>Copy</button></div>
+<pre>      CALL  SFB  300 , DB300
+       REQ       :=M10.0
+       CONT      :=TRUE
+       DISCONNECT:=FALSE
+       WORD_SWAP :=FALSE
+       BYTE_SWAP :=FALSE
+       IP_OCT1   :=192
+       IP_OCT2   :=168
+       IP_OCT3   :=10
+       IP_OCT4   :=98
+       PORT      :=502
+       UNIT_ID   :=1
+       MB_FUNC   :=3
+       MB_ADDR   :=0
+       MB_LEN    :=4
+       TIMEOUT_MS:=1000
+       DATA_DB   :=0
+       DATA_OFF  :=0
+       DONE      :=M10.1
+       BUSY      :=M10.2
+       ERROR     :=M10.3
+       STATUS    :=MW12
+       DATA_PTR  :=P#DB310.DBX0.0 BYTE 8</pre>
+        </div>
+
+        <div class="lang-ru">
+          <h3>6.3. Публикация OPC UA DMZ: <code>SFB 302 "OPC_MAP"</code> (<code>22 B DI</code>)</h3>
+          <p><code>SFB 302</code> монтирует блок данных (<code>DB_NUM</code>) в адресное пространство встроенного OPC UA Server. Схема instance‑DB точно соответствует байтовым смещениям ядра <code>lcrtx_opcua_dmz.cpp</code> (<code>22 B</code>).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:17%"><col style="width:9%"><col style="width:9%"><col style="width:10%"><col style="width:55%"></colgroup>
+              <thead><tr><th>Параметр</th><th>Группа</th><th>Тип</th><th>Смещ.</th><th>Назначение</th></tr></thead>
+              <tbody>
+                <tr><td><code>EN_MAP</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.0</code></td><td><code>TRUE</code> — публикация; <code>FALSE</code> — <code>BadOutOfService</code>, возврат квоты.</td></tr>
+                <tr><td><code>DB_NUM</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0</code></td><td>Номер публикуемого блока данных.</td></tr>
+                <tr><td><code>MODE</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>4.0</code></td><td><code>1</code> — только чтение (<code>RO</code>), <code>2</code> — чтение и запись (<code>RW</code>).</td></tr>
+                <tr><td><code>ACTIVE</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.0</code></td><td>Слот активен и виден клиентам OPC UA.</td></tr>
+                <tr><td><code>ERR</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.1</code></td><td>Ошибка параметров, размера DB или квоты.</td></tr>
+                <tr><td><code>WR_NEW</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.2</code></td><td>Импульс на 1 скан при новой записи от клиента OPC UA.</td></tr>
+                <tr><td><code>CLIENTS</code></td><td><code>OUT</code></td><td><code>INT</code></td><td><code>8.0</code></td><td>Текущее число подключённых клиентов OPC UA.</td></tr>
+                <tr><td><code>WR_CNT</code></td><td><code>OUT</code></td><td><code>DINT</code></td><td><code>10.0</code></td><td>Накопительный счётчик записей от клиентов OPC UA.</td></tr>
+                <tr><td><code>STATUS</code></td><td><code>OUT</code></td><td><code>WORD</code></td><td><code>14.0</code></td><td>Код состояния слота (<code>0x0000</code>, <code>0x7000</code>, <code>0x7001</code>, <code>0x80A1..0x80A7</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-box">Служебные поля <code>STAT</code> (<code>16.0</code> <code>s_slot_hint : INT</code>, <code>18.0</code> <code>s_last_wr : DINT</code>) используются ядром DMZ (слоты <code>1..64</code>) — не редактируйте их вручную.</p>
+        </div>
+
+        <div class="lang-en">
+          <h3>6.3. OPC UA DMZ Publication: <code>SFB 302 "OPC_MAP"</code> (<code>22 B DI</code>)</h3>
+          <p><code>SFB 302</code> mounts an explicit Data Block (<code>DB_NUM</code>) into the built‑in OPC UA Server namespace. The Instance DB layout matches the exact byte offsets enforced by <code>lcrtx_opcua_dmz.cpp</code> (<code>22 B</code>).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:18%"><col style="width:10%"><col style="width:11%"><col style="width:12%"><col style="width:49%"></colgroup>
+              <thead><tr><th>Parameter</th><th>Dir</th><th>Type</th><th>Offset</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>EN_MAP</code></td><td><code>IN</code></td><td><code>BOOL</code></td><td><code>0.0</code></td><td><code>TRUE</code> — publish DB; <code>FALSE</code> — <code>BadOutOfService</code> &amp; release quota.</td></tr>
+                <tr><td><code>DB_NUM</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>2.0</code></td><td>Target Data Block number to publish.</td></tr>
+                <tr><td><code>MODE</code></td><td><code>IN</code></td><td><code>INT</code></td><td><code>4.0</code></td><td><code>1</code> — Read‑Only (<code>RO</code>), <code>2</code> — Read/Write (<code>RW</code>).</td></tr>
+                <tr><td><code>ACTIVE</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.0</code></td><td>DMZ slot is active and published to OPC UA clients.</td></tr>
+                <tr><td><code>ERR</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.1</code></td><td>Configuration, DB size, or quota error flag.</td></tr>
+                <tr><td><code>WR_NEW</code></td><td><code>OUT</code></td><td><code>BOOL</code></td><td><code>6.2</code></td><td>1‑scan pulse on a new write from an OPC UA client.</td></tr>
+                <tr><td><code>CLIENTS</code></td><td><code>OUT</code></td><td><code>INT</code></td><td><code>8.0</code></td><td>Active connected OPC UA client count.</td></tr>
+                <tr><td><code>WR_CNT</code></td><td><code>OUT</code></td><td><code>DINT</code></td><td><code>10.0</code></td><td>Cumulative OPC UA client write counter.</td></tr>
+                <tr><td><code>STATUS</code></td><td><code>OUT</code></td><td><code>WORD</code></td><td><code>14.0</code></td><td>Slot status code (<code>0x0000</code>, <code>0x7000</code>, <code>0x7001</code>, <code>0x80A1..0x80A7</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-box">Internal <code>STAT</code> bytes (<code>16.0</code> <code>s_slot_hint : INT</code>, <code>18.0</code> <code>s_last_wr : DINT</code>) are managed by the DMZ kernel (slots <code>1..64</code>) — do not alter them in user logic.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>STL · SFB 302 "OPC_MAP" call example (publish DB200 RO)</span><button type="button" class="btn-copy" data-copy>Copy</button></div>
+<pre>      CALL  SFB  302 , DB302
+       EN_MAP :=TRUE
+       DB_NUM :=200
+       MODE   :=1
+       ACTIVE :=M20.0
+       ERR    :=M20.1
+       WR_NEW :=M20.2
+       CLIENTS:=MW22
+       WR_CNT :=MD24
+       STATUS :=MW28</pre>
+        </div>
+
+        <div class="lang-ru">
+          <h3>6.4. Коды состояния <code>STATUS</code></h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:16%"><col style="width:16%"><col style="width:68%"></colgroup>
+              <thead><tr><th>Блок</th><th>Код <code>STATUS</code></th><th>Расшифровка</th></tr></thead>
+              <tbody>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x0000</code></td><td>Транзакция завершена успешно (<code>DONE = 1</code>).</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x7002</code></td><td>Выполняется асинхронный обмен (<code>BUSY = 1</code>).</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x81xx</code></td><td>Исключение Modbus (код <code>xx</code> вернул ведомый прибор).</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x80Cx</code></td><td>Таймаут ответа или обрыв соединения.</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x80D0</code></td><td>Превышена лицензионная квота обмена <code>EXO</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x0000</code></td><td>Блок опубликован и активен (<code>ACTIVE = 1, ERR = 0</code>).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x7000</code></td><td>Выключено (<code>EN_MAP = FALSE</code>); узлы отдают <code>BadOutOfService</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x7001</code></td><td>Кратковременная занятость конфигурации, автоматический повтор в следующем скане.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A1</code></td><td>Целевой <code>DB_NUM</code> отсутствует в <code>LC‑RTX‑H</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A2</code></td><td>Ошибка разбора интерфейса <code>.MC7</code> либо пустой <code>DB</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A3</code></td><td>Недопустимое значение <code>MODE</code> (разрешены только <code>1</code> и <code>2</code>).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A4</code></td><td>Дубликат <code>DB_NUM</code> или заняты все <code>64</code> слота DMZ.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A5</code></td><td>Размер блока превышает <code>16 384 B</code> (<code>DB_TOO_LARGE</code>, обрезка не выполняется).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A6</code></td><td>Недостаточно байтовой квоты <code>PLC‑EXO‑V3</code> (<code>QUOTA_EXCEEDED</code>).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A7</code></td><td>Активен 10‑секундный интервал защиты от мультиплексирования <code>DB_NUM</code> (<code>COOLDOWN_ACTIVE</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>6.5. Библиотека <code>PID Control</code> и стандартные системные функции (<code>SFC</code>)</h3>
+          <ul class="eng-list">
+            <li><b>ПИД‑регуляторы (<code>PID Control</code>):</b> <code>SFB 41</code> (<code>CONT_C</code>), <code>SFB 42</code> (<code>CONT_S</code>), <code>SFB 43</code> (<code>PULSEGEN</code>), <code>SFB 58</code> (<code>TCONT_CP</code>), <code>SFB 59</code> (<code>TCONT_S</code>).</li>
+            <li><b>Модульное регулирование (<code>PID Control</code>):</b> <code>SFB 200</code> (<code>ROC_LIM</code>), <code>SFB 201</code> (<code>DEADBAND</code>), <code>SFB 202</code> (<code>MOD_PID</code>), <code>SFB 203</code> (<code>LMNGEN_C</code>), <code>SFB 204</code> (<code>LMNGEN_S</code>), <code>SFB 205</code> (<code>LAG1ST</code>), <code>SFB 206</code> (<code>PROC_C</code>), <code>SFB 207</code> (<code>OVERRIDE</code>).</li>
+            <li><b>Системные функции <code>SFC</code>:</b> <code>SFC 0/1</code> (<code>SET_CLK / READ_CLK</code>), <code>SFC 2/3/4</code> (<code>SET_RTM / CTRL_RTM / READ_RTM</code>), <code>SFC 6</code> (<code>RD_SINFO</code>), <code>SFC 14/15</code> (<code>DPRD_DAT / DPWR_DAT</code>), <code>SFC 17..19</code> (<code>ALARM_SQ / ALARM_S / ALARM_SC</code>), <code>SFC 20</code> (<code>BLKMOV</code>), <code>SFC 21</code> (<code>FILL</code>), <code>SFC 24</code> (<code>TEST_DB</code>), <code>SFC 46/47</code> (<code>STP / WAIT</code>), <code>SFC 51</code> (<code>RDSYSST</code> — чтение <code>SZL</code>).</li>
+          </ul>
+        </div>
+
+        <div class="lang-en">
+          <h3>6.4. <code>STATUS</code> Return Codes</h3>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:16%"><col style="width:16%"><col style="width:68%"></colgroup>
+              <thead><tr><th>Block</th><th><code>STATUS</code> Code</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x0000</code></td><td>Transaction completed successfully (<code>DONE = 1</code>).</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x7002</code></td><td>Asynchronous transaction in progress (<code>BUSY = 1</code>).</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x81xx</code></td><td>Modbus exception code <code>xx</code> returned by slave device.</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x80Cx</code></td><td>Response timeout or socket disconnect.</td></tr>
+                <tr><td><code>SFB 300/301</code></td><td><code>0x80D0</code></td><td><code>EXO</code> license I/O quota exceeded.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x0000</code></td><td>Data Block published and active (<code>ACTIVE = 1, ERR = 0</code>).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x7000</code></td><td>Disabled (<code>EN_MAP = FALSE</code>); OPC UA nodes serve <code>BadOutOfService</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x7001</code></td><td>Configuration mutex busy; retried automatically next scan.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A1</code></td><td>Target <code>DB_NUM</code> does not exist in <code>LC‑RTX‑H</code>.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A2</code></td><td><code>.MC7</code> interface parse error or empty Data Block.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A3</code></td><td>Invalid <code>MODE</code> (only <code>1</code> and <code>2</code> are allowed).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A4</code></td><td>Duplicate <code>DB_NUM</code> or all <code>64</code> DMZ slots occupied.</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A5</code></td><td>Block exceeds <code>16,384 B</code> (<code>DB_TOO_LARGE</code>; never silently truncated).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A6</code></td><td>Insufficient <code>PLC‑EXO‑V3</code> byte quota (<code>QUOTA_EXCEEDED</code>).</td></tr>
+                <tr><td><code>SFB 302</code></td><td><code>0x80A7</code></td><td>10‑second anti‑multiplexing cooldown active on <code>DB_NUM</code> switch (<code>COOLDOWN_ACTIVE</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>6.5. <code>PID Control</code> Library &amp; Standard System Functions (<code>SFC</code>)</h3>
+          <ul class="eng-list">
+            <li><b>PID Controllers (<code>PID Control</code>):</b> <code>SFB 41</code> (<code>CONT_C</code>), <code>SFB 42</code> (<code>CONT_S</code>), <code>SFB 43</code> (<code>PULSEGEN</code>), <code>SFB 58</code> (<code>TCONT_CP</code>), <code>SFB 59</code> (<code>TCONT_S</code>).</li>
+            <li><b>Modular Control (<code>PID Control</code>):</b> <code>SFB 200</code> (<code>ROC_LIM</code>), <code>SFB 201</code> (<code>DEADBAND</code>), <code>SFB 202</code> (<code>MOD_PID</code>), <code>SFB 203</code> (<code>LMNGEN_C</code>), <code>SFB 204</code> (<code>LMNGEN_S</code>), <code>SFB 205</code> (<code>LAG1ST</code>), <code>SFB 206</code> (<code>PROC_C</code>), <code>SFB 207</code> (<code>OVERRIDE</code>).</li>
+            <li><b>System Functions (<code>SFC</code>):</b> <code>SFC 0/1</code> (<code>SET_CLK / READ_CLK</code>), <code>SFC 2/3/4</code> (<code>SET_RTM / CTRL_RTM / READ_RTM</code>), <code>SFC 6</code> (<code>RD_SINFO</code>), <code>SFC 14/15</code> (<code>DPRD_DAT / DPWR_DAT</code>), <code>SFC 17..19</code> (<code>ALARM_SQ / ALARM_S / ALARM_SC</code>), <code>SFC 20</code> (<code>BLKMOV</code>), <code>SFC 21</code> (<code>FILL</code>), <code>SFC 24</code> (<code>TEST_DB</code>), <code>SFC 46/47</code> (<code>STP / WAIT</code>), <code>SFC 51</code> (<code>RDSYSST</code> — read <code>SZL</code> records).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 07 ===================== -->
+      <section class="doc-section" id="s7">
+        <h2>
+          <span class="lang-ru">7. Встроенный OPC UA Server (DA и HDA, Вариант C)</span>
+          <span class="lang-en">7. Built‑in OPC UA Server (DA &amp; HDA, Variant C)</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Сервер реализован на немодифицированной библиотеке <code>open62541 v1.5.11</code> и <b>выключен по умолчанию</b> (порт <code>TCP 4840</code> закрыт). Открыть панель управления можно из трёх мест: меню <code>PLC / FileX → OPC UA Server (SFB 302 DMZ)...</code>, студия <code>VectorDriver (F7)</code> или вкладка <code>OPC UA (DMZ)</code> на <code>/lcrtx</code>.</p>
+          <h3>7.1. Модель безопасности и периметр</h3>
+          <ul class="eng-list">
+            <li><b>Строгий периметр (Coupling DB DMZ).</b> В пространстве имён <code>ns=2</code> (<code>urn:plclogic:lcrtx:opcua:dmz</code>) видны только переменные <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code>, смонтированные через <code>SFB 302</code> (максимум <code>64</code> слота по <code>16 КБ</code>).</li>
+            <li><b>Шифрование и вход.</b> Политика <code>Basic256Sha256 (SignAndEncrypt)</code>, анонимный доступ отключён (<code>Anonymous OFF</code>). Используются те же учётные записи, что и в SCADA RBAC.</li>
+            <li><b>Права доступа.</b> Роли <code>L0 Viewer</code> / <code>L1 Operator</code> — только чтение и подписка (при попытке записи возвращается <code>BadUserAccessDenied</code>); роли <code>L2 Engineer</code> / <code>L3 Admin</code> — чтение и запись в блоки с <code>MODE = 2 (RW)</code>.</li>
+            <li><b>Доверие сертификатам (TOFU).</b> Новый клиентский сертификат попадает в список ожидания (<code>Rejected</code>). Администратор переводит его в <code>Trusted</code> кнопкой <b>Trust</b> прямо в панели OPC UA.</li>
+            <li><b>Честные статусы качества.</b> <code>Good</code> — только при работе ПЛК в <code>RUN</code> и <code>EN_MAP = TRUE</code>; <code>BadWaitingForInitialData</code> — до первого снимка; <code>BadOutOfService</code> — в <code>STOP</code> или при снятом <code>EN_MAP</code>; <code>BadNotWritable</code> — запись в блок <code>MODE = 1 (RO)</code>; <code>BadOutOfRange</code> — <code>NaN/Inf</code> или выход за границы DB.</li>
+          </ul>
+          <h3>7.2. Пошаговое подключение клиента (на примере UaExpert)</h3>
+          <ol class="eng-list">
+            <li>Загрузите в <code>LC‑RTX‑H</code> вызов <code>SFB 302</code> с <code>EN_MAP = TRUE</code>, нужным <code>DB_NUM</code> и <code>MODE</code> (<code>1</code> или <code>2</code>); убедитесь, что <code>STATUS = 0x0000</code>.</li>
+            <li>В панели <code>OPC UA Server (SFB 302 DMZ)</code> включите сервер и сохраните настройки.</li>
+            <li>В <code>UaExpert</code> добавьте адрес <code>opc.tcp://&lt;IP&gt;:4840</code>, выберите политику <code>Basic256Sha256 — Sign &amp; Encrypt</code>, тип входа <b>Username/Password</b>.</li>
+            <li>При первом подключении примите сертификат сервера в <code>UaExpert</code>; если соединение отклонено сервером — откройте панель <code>OPC UA (DMZ)</code>, нажмите <b>Trust</b> напротив сертификата клиента и повторите подключение.</li>
+          </ol>
+          <h3>7.3. Исторический доступ OPC UA HDA (<code>HistoryRead</code> поверх <code>TRB2</code>) <span class="tag-chip">v2.3.1+</span></h3>
+          <p>Доступен только для чтения (<code>HistoryUpdate</code> и <code>HistoryDelete</code> всегда запрещены) и только для тех полей <code>SFB 302</code>, которые совпадают по локальному адресу с архивируемыми тегами <code>.SCP</code> в кольцевом архиве <code>TRB2</code>. Выключен по умолчанию (<code>hda_enabled = false</code>).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:28%"><col style="width:18%"><col style="width:54%"></colgroup>
+              <thead><tr><th>Параметр HDA</th><th>По умолчанию</th><th>Назначение и диапазон</th></tr></thead>
+              <tbody>
+                <tr><td><code>hda_enabled</code></td><td><code>false</code></td><td>Включает выдачу <code>HistoryRead</code> для узлов <code>SFB 302</code>.</td></tr>
+                <tr><td><code>hda_max_values_per_node</code></td><td><code>10000</code></td><td>Лимит точек за один шаг ответа (<code>100..100000</code>); остаток отдаётся через <code>ContinuationPoint</code>.</td></tr>
+                <tr><td><code>hda_max_range_days</code></td><td><code>30</code></td><td>Максимальная глубина запроса в днях (<code>0..3650</code>; <code>0</code> — ограничено глубиной хранения <code>TRB2</code>).</td></tr>
+                <tr><td><code>hda_min_role</code></td><td><code>0</code> (Viewer)</td><td>Минимальная роль для <code>HistoryRead</code> (<code>0=Viewer, 1=Operator, 2=Engineer, 3=Admin</code>).</td></tr>
+                <tr><td><code>hda_allow_processed</code></td><td><code>true</code></td><td>Разрешает серверные агрегаты <code>ReadProcessedDetails</code> (<code>Average</code>, <code>TimeAverage</code>, <code>Minimum</code>, <code>Maximum</code>, <code>Count</code>, <code>Start</code>, <code>End</code>, <code>Range</code>, <code>Delta</code>, <code>Interpolative</code>).</td></tr>
+                <tr><td><code>hda_allow_at_time</code></td><td><code>true</code></td><td>Разрешает выборку в заданные моменты времени <code>ReadAtTimeDetails</code> (интерполяция / ступенчатое значение).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Для сырого чтения <code>ReadRawModifiedDetails</code> поддерживается <code>isReadModified = false</code> (включая границы <code>returnBounds</code> и обратный порядок времени); запрос модифицированной истории (<code>isReadModified = true</code>) возвращает <code>BadHistoryOperationUnsupported</code>. Квота <code>EXO</code> дополнительно за <code>HDA</code> не списывается.</p>
+        </div>
+
+        <div class="lang-en">
+          <p>The server is built on unmodified <code>open62541 v1.5.11</code> and is <b>disabled by default</b> (port <code>TCP 4840</code> closed). Open its panel from <code>PLC / FileX → OPC UA Server (SFB 302 DMZ)...</code>, inside <code>VectorDriver (F7)</code>, or from the <code>OPC UA (DMZ)</code> tab on <code>/lcrtx</code>.</p>
+          <h3>7.1. Security Model &amp; Perimeter</h3>
+          <ul class="eng-list">
+            <li><b>Strict perimeter (Coupling DB DMZ).</b> Namespace <code>ns=2</code> (<code>urn:plclogic:lcrtx:opcua:dmz</code>) exposes exclusively variables <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code> mounted via <code>SFB 302</code> (up to <code>64</code> slots × <code>16 KB</code>).</li>
+            <li><b>Encryption &amp; login.</b> Security policy <code>Basic256Sha256 (SignAndEncrypt)</code> with <code>Anonymous OFF</code>. Authenticates against the SCADA RBAC user database.</li>
+            <li><b>Access rights.</b> <code>L0 Viewer</code> / <code>L1 Operator</code> have read &amp; subscribe access only (writes return <code>BadUserAccessDenied</code>); <code>L2 Engineer</code> / <code>L3 Admin</code> can also write to blocks mounted with <code>MODE = 2 (RW)</code>.</li>
+            <li><b>Certificate trust (TOFU).</b> New client certificates land in the <code>Rejected</code> bucket. An administrator approves them with the <b>Trust</b> button directly inside the panel.</li>
+            <li><b>Honest StatusCodes.</b> <code>Good</code> only when the PLC is in <code>RUN</code> with <code>EN_MAP = TRUE</code>; <code>BadWaitingForInitialData</code> before the first scan snapshot; <code>BadOutOfService</code> in <code>STOP</code> or when <code>EN_MAP = FALSE</code>; <code>BadNotWritable</code> on <code>MODE = 1 (RO)</code> writes; <code>BadOutOfRange</code> on <code>NaN/Inf</code> or out‑of‑bounds offsets.</li>
+          </ul>
+          <h3>7.2. Connecting a Client (Example: UaExpert)</h3>
+          <ol class="eng-list">
+            <li>Call <code>SFB 302</code> in <code>LC‑RTX‑H</code> with <code>EN_MAP = TRUE</code>, the target <code>DB_NUM</code>, and <code>MODE</code> (<code>1</code> or <code>2</code>); confirm <code>STATUS = 0x0000</code>.</li>
+            <li>Enable the server inside the <code>OPC UA Server (SFB 302 DMZ)</code> panel and save.</li>
+            <li>In <code>UaExpert</code>, add endpoint <code>opc.tcp://&lt;IP&gt;:4840</code>, choose <code>Basic256Sha256 — Sign &amp; Encrypt</code>, and select <b>Username/Password</b> authentication.</li>
+            <li>Accept the server certificate in <code>UaExpert</code>; if the server rejects the client certificate, open the <code>OPC UA (DMZ)</code> panel, click <b>Trust</b> next to the client entry, and reconnect.</li>
+          </ol>
+          <h3>7.3. OPC UA Historical Data Access (<code>HDA / HistoryRead</code> over <code>TRB2</code>) <span class="tag-chip">v2.3.1+</span></h3>
+          <p>Read‑only (<code>HistoryUpdate</code> and <code>HistoryDelete</code> are always disabled). Active strictly for <code>SFB 302</code> fields whose local address matches an archived tag in <code>.SCP</code> stored in the <code>TRB2</code> ring historian. Disabled by default (<code>hda_enabled = false</code>).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:28%"><col style="width:18%"><col style="width:54%"></colgroup>
+              <thead><tr><th>HDA Parameter</th><th>Default</th><th>Description &amp; Range</th></tr></thead>
+              <tbody>
+                <tr><td><code>hda_enabled</code></td><td><code>false</code></td><td>Enables <code>HistoryRead</code> on matching <code>SFB 302</code> nodes.</td></tr>
+                <tr><td><code>hda_max_values_per_node</code></td><td><code>10000</code></td><td>Maximum samples per response chunk (<code>100..100000</code>); remaining samples stream via <code>ContinuationPoint</code>.</td></tr>
+                <tr><td><code>hda_max_range_days</code></td><td><code>30</code></td><td>Maximum query span in days (<code>0..3650</code>; <code>0</code> uses the full <code>TRB2</code> retention period).</td></tr>
+                <tr><td><code>hda_min_role</code></td><td><code>0</code> (Viewer)</td><td>Minimum role allowed for <code>HistoryRead</code> (<code>0=Viewer, 1=Operator, 2=Engineer, 3=Admin</code>).</td></tr>
+                <tr><td><code>hda_allow_processed</code></td><td><code>true</code></td><td>Enables server‑side <code>ReadProcessedDetails</code> aggregates (<code>Average</code>, <code>TimeAverage</code>, <code>Minimum</code>, <code>Maximum</code>, <code>Count</code>, <code>Start</code>, <code>End</code>, <code>Range</code>, <code>Delta</code>, <code>Interpolative</code>).</td></tr>
+                <tr><td><code>hda_allow_at_time</code></td><td><code>true</code></td><td>Enables <code>ReadAtTimeDetails</code> queries (linear interpolation or simple bounds).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>ReadRawModifiedDetails</code> supports raw reads (<code>isReadModified = false</code>), including <code>returnBounds</code> and reverse time order; requests with <code>isReadModified = true</code> return <code>BadHistoryOperationUnsupported</code>. <code>HDA</code> consumes zero additional <code>EXO</code> quota beyond the mounted <code>SFB 302</code> bytes.</p>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 08 ===================== -->
+      <section class="doc-section" id="s8">
+        <h2>
+          <span class="lang-ru">8. Тревоги (<code>VectorAlarm</code>), архивы <code>TRB2</code>, тренды и <code>FFT</code></span>
+          <span class="lang-en">8. Alarms (<code>VectorAlarm</code>), <code>TRB2</code> Historian, Trends &amp; <code>FFT</code></span>
+        </h2>
+
+        <div class="lang-ru">
+          <ol class="eng-list">
+            <li><b>Архивирование (<code>TRB2</code>).</b> В студии <code>VectorDriver (F7)</code> включите признак архивации у нужных тегов проекта <code>.SCP</code> и задайте глубину хранения (retention). Данные пишутся в собственный бинарный кольцевой архив <code>TRB2</code> (<code>.trb</code>‑сегменты) без внешней СУБД.</li>
+            <li><b>Тренды (<code>VectorTrend</code>).</b> Нажмите <kbd>Ctrl+T</kbd> или выберите <code>Draw → VectorTrend Control</code>, привяжите архивируемые теги и настройте временное окно и шкалы. В режиме <code>Runtime</code> доступно масштабирование и просмотр истории.</li>
+            <li><b>Тревоги (<code>VectorAlarm</code>).</b> Уставки и сообщения задаются только инженером. Разместите таблицу тревог через <code>Draw → VectorAlarm Control</code>. Массовое квитирование выполняется оператором через <code>PLC / FileX → Acknowledge All Alarms (ACK ALL)</code> или кнопкой внутри виджета.</li>
+            <li><b>Спектральный анализ (<code>ODK Zoom‑FFT Harmonics</code>).</b> Компонент из меню <code>Draw</code> отображает гармонический состав сигнала и используется для задач диагностики приводов, сетей и вибрации.</li>
+          </ol>
+        </div>
+
+        <div class="lang-en">
+          <ol class="eng-list">
+            <li><b>Archiving (<code>TRB2</code>).</b> In <code>VectorDriver (F7)</code>, mark the required <code>.SCP</code> tags as archived and configure retention. Samples are appended to the native binary ring historian <code>TRB2</code> (<code>.trb</code> segments) with zero external SQL server.</li>
+            <li><b>Trends (<code>VectorTrend</code>).</b> Press <kbd>Ctrl+T</kbd> or select <code>Draw → VectorTrend Control</code>, assign archived tags, and set scales and time windows. Operators can zoom and pan live and historical traces in <code>Runtime</code>.</li>
+            <li><b>Alarms (<code>VectorAlarm</code>).</b> Alarm limits and texts are defined strictly by the engineer. Place the alarm list via <code>Draw → VectorAlarm Control</code>. Acknowledge all active alarms via <code>PLC / FileX → Acknowledge All Alarms (ACK ALL)</code> or inside the control toolbar.</li>
+            <li><b>Spectrum Analysis (<code>ODK Zoom‑FFT Harmonics</code>).</b> Available from the <code>Draw</code> menu for harmonic diagnostics of drives, power grids, and rotating machinery.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 09 ===================== -->
+      <section class="doc-section" id="s9">
+        <h2>
+          <span class="lang-ru">9. Пользователи, роли (RBAC) и резервное копирование</span>
+          <span class="lang-en">9. Users, Roles (RBAC) &amp; Backup</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Управление учётными записями находится в <code>Tools → User Administrator...</code> (требуется роль <code>Admin</code>). В системе действуют четыре уровня привилегий:</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:18%"><col style="width:12%"><col style="width:70%"></colgroup>
+              <thead><tr><th>Роль</th><th>Уровень</th><th>Разрешённые действия</th></tr></thead>
+              <tbody>
+                <tr><td><code>viewer</code></td><td><code>L0</code></td><td>Только просмотр экранов Runtime, трендов и тревог; чтение OPC UA (если <code>hda_min_role = 0</code> — и HDA). Запись запрещена.</td></tr>
+                <tr><td><code>operator</code></td><td><code>L1</code></td><td>Просмотр, квитирование тревог, операторский ввод уставок (если у виджета разрешён <code>DataEntry</code>), переключение по PIN на киоске.</td></tr>
+                <tr><td><code>engineer</code></td><td><code>L2</code></td><td>Редактирование экранов <code>.GDF</code> и проектов <code>.SCP</code>, работа в <code>VectorDriver</code>, запись в RW‑блоки OPC UA (<code>MODE = 2</code>).</td></tr>
+                <tr><td><code>admin</code></td><td><code>L3</code></td><td>Полный доступ: управление пользователями, фоном экрана входа, сетью, сертификатами OPC UA, настройками <code>System &amp; Network</code> и лицензиями.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Резервное копирование.</b> Последнюю защищённую учётную запись администратора удалить невозможно. Для регулярного бэкапа проекта используйте <code>File → Project Package (.plcpkg)...</code> (экраны, конфигурация и ресурсы в одном файле). Полная резервная копия рабочего состояния узла на уровне ОС включает каталог <code>/var/lib/scada/</code>:</p>
+        </div>
+
+        <div class="lang-en">
+          <p>Account management is located under <code>Tools → User Administrator...</code> (requires <code>Admin</code>). Four privilege levels are enforced across SCADA, REST API, and OPC UA:</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:18%"><col style="width:12%"><col style="width:70%"></colgroup>
+              <thead><tr><th>Role</th><th>Level</th><th>Permitted Actions</th></tr></thead>
+              <tbody>
+                <tr><td><code>viewer</code></td><td><code>L0</code></td><td>Read‑only Runtime monitoring, trends, alarms, and OPC UA reads (plus HDA when <code>hda_min_role = 0</code>). All writes denied.</td></tr>
+                <tr><td><code>operator</code></td><td><code>L1</code></td><td>Monitoring, alarm acknowledgment, operator setpoint entry (where <code>DataEntry</code> is enabled), and quick kiosk PIN switching.</td></tr>
+                <tr><td><code>engineer</code></td><td><code>L2</code></td><td>Editing <code>.GDF</code> displays and <code>.SCP</code> projects, configuring <code>VectorDriver</code>, and writing to OPC UA <code>MODE = 2 (RW)</code> blocks.</td></tr>
+                <tr><td><code>admin</code></td><td><code>L3</code></td><td>Full access: user management, login background, networking, OPC UA trust store, <code>System &amp; Network</code>, and licenses.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Backups.</b> The last remaining administrator account is protected from deletion. Export portable project backups using <code>File → Project Package (.plcpkg)...</code>. For a complete host‑level backup of displays, settings, OPC UA state, and historian archives, archive <code>/var/lib/scada/</code>:</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>Bash · Backup /var/lib/scada/</span><button type="button" class="btn-copy" data-copy>Copy</button></div>
+<pre>sudo tar -czf "plclogic-backup-$(date +%Y%m%d).tar.gz" /var/lib/scada/</pre>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 10 ===================== -->
+      <section class="doc-section" id="s10">
+        <h2>
+          <span class="lang-ru">10. Лицензирование <code>EXO</code>, <code>HWID</code> и обновления</span>
+          <span class="lang-en">10. <code>EXO</code> Licensing, <code>HWID</code> &amp; Safe Upgrades</span>
+        </h2>
+
+        <div class="lang-ru">
+          <p>Состояние лицензии и фактическое потребление байтовой квоты отображаются в окне <code>Help → EXO Licenses &amp; I/O Quotas (.plclic)...</code>. Суммарная квота <code>PLC‑EXO‑V3</code> считается честно по всем активным каналам ввода/вывода (включая S7, Modbus и байты блоков <code>SFB 302</code> для OPC UA; <code>HDA</code> дополнительную квоту не списывает).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:24%"><col style="width:22%"><col style="width:54%"></colgroup>
+              <thead><tr><th>Уровень / редакция</th><th>Квота I/O</th><th>Примечание</th></tr></thead>
+              <tbody>
+                <tr><td><b>Community</b></td><td><code>64 B</code></td><td>Без ограничения по времени и функционалу. Подходит для обучения, малых узлов и стендов.</td></tr>
+                <tr><td><b>EXO‑128 / EXO‑256</b></td><td><code>128 B / 256 B</code></td><td>Локальные установки, насосные станции, шкафы автоматики.</td></tr>
+                <tr><td><b>EXO‑512 / EXO‑1K</b></td><td><code>512 B / 1 024 B</code></td><td>Технологические линии и узлы агрегации с несколькими ПЛК.</td></tr>
+                <tr><td><b>EXO‑4K+ / EXO‑HS</b></td><td><code>4 КБ+</code></td><td>Крупные комплексы и высокоскоростные объекты (по запросу).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Два варианта привязки коммерческой лицензии</h3>
+          <ol class="eng-list">
+            <li><b>Программная привязка (к <code>HWID</code> узла).</b> Код активации привязывается к аппаратному идентификатору конкретного ПК или ВМ (с версии <code>v2.3.1</code> отображается в режиме read‑only прямо в редакции <code>Community</code>). Удобно для быстрого ввода, но при выходе из строя платы или пересоздании виртуальной машины потребуется перевыпуск ключа.</li>
+            <li><b>Аппаратная привязка (USB‑ключ Рутокен ЭЦП 3.0).</b> Лицензия хранится на собственном USB‑токене заказчика. При замене сервера, диска или переустановке ОС достаточно переставить ключ в новую машину — лицензия продолжает работать без перевыпуска.</li>
+          </ol>
+          <p><b>Безопасное обновление пакета <code>.deb</code>.</b> Установка новой версии сохраняет ваши проекты, экраны, архивы <code>TRB2</code>, учётные записи и лицензии в <code>/var/lib/scada/</code>. Перед обновлением рекомендуется сделать резервную копию (раздел 9).</p>
+        </div>
+
+        <div class="lang-en">
+          <p>Check active licensing and real‑time byte consumption in <code>Help → EXO Licenses &amp; I/O Quotas (.plclic)...</code>. The combined <code>PLC‑EXO‑V3</code> quota sums active I/O across S7, Modbus, and mounted <code>SFB 302</code> OPC UA blocks (<code>HDA</code> consumes zero extra quota).</p>
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:24%"><col style="width:22%"><col style="width:54%"></colgroup>
+              <thead><tr><th>Tier / Edition</th><th>I/O Quota</th><th>Typical Use Case</th></tr></thead>
+              <tbody>
+                <tr><td><b>Community</b></td><td><code>64 B</code></td><td>No time limit and full feature parity. Ideal for evaluation, labs, and compact nodes.</td></tr>
+                <tr><td><b>EXO‑128 / EXO‑256</b></td><td><code>128 B / 256 B</code></td><td>Standalone machines, pumping stations, and compact control cabinets.</td></tr>
+                <tr><td><b>EXO‑512 / EXO‑1K</b></td><td><code>512 B / 1,024 B</code></td><td>Production lines and multi‑PLC aggregation nodes.</td></tr>
+                <tr><td><b>EXO‑4K+ / EXO‑HS</b></td><td><code>4 KB+</code></td><td>Large industrial plants and high‑speed systems (on request).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Two Commercial License Binding Options</h3>
+          <ol class="eng-list">
+            <li><b>Software binding (node <code>HWID</code>).</b> The license binds to the hardware identifier of a specific host or VM (shown read‑only in <code>Community</code> starting with <code>v2.3.1</code>). Fast to activate, but a failed motherboard or recreated VM requires license reissue.</li>
+            <li><b>Hardware binding (Rutoken ECP 3.0 USB key).</b> The license resides on the customer’s own USB token. If the server or disk is replaced, move the USB key to the new host and keep running without reissue.</li>
+          </ol>
+          <p><b>Safe <code>.deb</code> upgrades.</b> Installing a newer release preserves displays, <code>.SCP</code> projects, <code>TRB2</code> archives, users, and licenses inside <code>/var/lib/scada/</code>. Taking a quick backup (Section 9) beforehand is always recommended.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>Bash · Upgrade .deb package</span><button type="button" class="btn-copy" data-copy>Copy</button></div>
+<pre>sudo dpkg -i plclogic-community_*.deb
+sudo systemctl status plclogic* --no-pager</pre>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 11 ===================== -->
+      <section class="doc-section" id="s11">
+        <h2>
+          <span class="lang-ru">11. Диагностика и типовые ситуации</span>
+          <span class="lang-en">11. Diagnostics &amp; Troubleshooting</span>
+        </h2>
+
+        <div class="lang-ru">
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:28%"><col style="width:28%"><col style="width:44%"></colgroup>
+              <thead><tr><th>Симптом</th><th>Вероятная причина</th><th>Что проверить и сделать</th></tr></thead>
+              <tbody>
+                <tr><td>STEP 7 не подключается к контроллеру</td><td>Закрыт порт <code>102</code>, неверный <code>Rack/Slot</code> или интерфейс PG/PC</td><td>Проверьте <code>Rack 0 / Slot 2</code>, выбранный адаптер <code>TCP/IP</code> в PG/PC и доступность порта <code>TCP 102</code> (межсетевой экран / проброс портов ВМ или Docker).</td></tr>
+                <tr><td>Пустой список полей в <code>MC7 DB Inspector</code></td><td>Блок данных загружен без сегмента интерфейса <code>.MC7</code> (<code>seg_len == 0</code>)</td><td>Пересоберите и загрузите <code>DB</code> из STEP 7 с символами либо работайте в честном режиме <b>RAW</b>, указав тип и смещение явно.</td></tr>
+                <tr><td><code>SFB 302</code> выдаёт <code>0x80A5</code> / <code>0x80A6</code> / <code>0x80A7</code></td><td>Превышен размер DB, квота <code>EXO</code> или сработал 10‑секундный cooldown</td><td><code>0x80A5</code>: уменьшите DB до <code>≤ 16 384 B</code>; <code>0x80A6</code>: проверьте остаток байт в <code>Help → EXO</code>; <code>0x80A7</code>: подождите 10 с после смены <code>DB_NUM</code>.</td></tr>
+                <tr><td>Клиент OPC UA получает <code>BadCertificateUntrusted</code></td><td>Сертификат клиента ещё не одобрен (TOFU)</td><td>Откройте панель <code>OPC UA Server (SFB 302 DMZ)</code>, найдите клиента в списке <code>Rejected</code> и нажмите <b>Trust</b>.</td></tr>
+                <tr><td>OPC UA отклоняет запись (<code>BadUserAccessDenied</code>)</td><td>Роль пользователя ниже <code>L2 Engineer</code> или блок смонтирован с <code>MODE = 1</code></td><td>Проверьте роль в <code>Tools → User Administrator</code> и значение <code>MODE = 2 (RW)</code> на входе <code>SFB 302</code>.</td></tr>
+                <tr><td>Отказ в открытии <code>/index.html</code> (редирект на <code>/setup.html</code>)</td><td>Не завершён мастер первичной настройки OOBE</td><td>Пройдите шаги 1–5 в <code>/setup.html</code> и нажмите запуск системы на шаге 5.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Базовая проверка службы в Linux</h3>
+        </div>
+
+        <div class="lang-en">
+          <div class="tbl-wrap">
+            <table>
+              <colgroup><col style="width:28%"><col style="width:28%"><col style="width:44%"></colgroup>
+              <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Check &amp; Resolution</th></tr></thead>
+              <tbody>
+                <tr><td>STEP 7 cannot reach the PLC</td><td>Port <code>102</code> blocked, wrong <code>Rack/Slot</code>, or PG/PC interface</td><td>Verify <code>Rack 0 / Slot 2</code>, active <code>TCP/IP</code> PG/PC adapter, and firewall / port forwarding for <code>TCP 102</code>.</td></tr>
+                <tr><td>Empty field list in <code>MC7 DB Inspector</code></td><td>DB lacks <code>.MC7</code> interface segment (<code>seg_len == 0</code>)</td><td>Recompile and download the DB from STEP 7 with interface metadata, or use explicit <b>RAW</b> byte view with manual offsets.</td></tr>
+                <tr><td><code>SFB 302</code> returns <code>0x80A5</code> / <code>0x80A6</code> / <code>0x80A7</code></td><td>DB too large, <code>EXO</code> quota hit, or 10‑second cooldown</td><td><code>0x80A5</code>: keep DB <code>≤ 16,384 B</code>; <code>0x80A6</code>: check remaining quota in <code>Help → EXO</code>; <code>0x80A7</code>: wait 10 s after changing <code>DB_NUM</code>.</td></tr>
+                <tr><td>OPC UA client gets <code>BadCertificateUntrusted</code></td><td>Client certificate awaits TOFU approval</td><td>Open the <code>OPC UA Server (SFB 302 DMZ)</code> panel, locate the client under <code>Rejected</code>, and click <b>Trust</b>.</td></tr>
+                <tr><td>OPC UA write returns <code>BadUserAccessDenied</code></td><td>User role below <code>L2 Engineer</code> or block mounted as <code>MODE = 1</code></td><td>Check the user’s role in <code>Tools → User Administrator</code> and confirm <code>MODE = 2 (RW)</code> on <code>SFB 302</code>.</td></tr>
+                <tr><td><code>/index.html</code> redirects to <code>/setup.html</code></td><td>First‑boot OOBE wizard not finished</td><td>Complete Steps 1–5 on <code>/setup.html</code> and launch the runtime from Step 5.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Basic Service Health Commands (Linux)</h3>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>Bash · Diagnostics (systemd / journalctl / ports)</span><button type="button" class="btn-copy" data-copy>Copy</button></div>
+<pre>sudo ss -tlnp | grep -E ':(102|502|4840|8080)\b'
+sudo journalctl -p err -n 30 --no-pager
+df -h /var/lib/scada</pre>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>PLCLogic LC‑RTX‑H &amp; VectorWorX32 · <span class="lang-ru">Ветка документации</span><span class="lang-en">Documentation branch</span> <b>v2.3</b> (<span class="js-ver">2.3</span>)</span>
+        <span>© 2018–2026 PLCLogic project</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var HELP_LANG_KEY = 'plclogic_help_lang';
+  var STUDIO_LANG_KEY = 'vectorworx_lang';
+  var THEME_KEY = 'plclogic_help_theme';
+
+  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3')
+  var liveVer = (typeof window.LCRTX_RELEASE_VER === 'string' && window.LCRTX_RELEASE_VER.trim())
+    ? window.LCRTX_RELEASE_VER.trim()
+    : '2.3';
+  var verBadge = document.getElementById('ver-badge');
+  if (verBadge) verBadge.textContent = 'v' + liveVer;
+  var verNodes = document.querySelectorAll('.js-ver');
+  for (var v = 0; v < verNodes.length; v++) verNodes[v].textContent = liveVer;
+
+  // 2. Language detection: ?lang=ru|en -> plclogic_help_lang -> vectorworx_lang (never mutates vectorworx_lang)
+  function detectInitialLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qp = (params.get('lang') || '').toLowerCase();
+      if (qp === 'ru' || qp === 'en') return qp;
+    } catch (e) {}
+    try {
+      var own = (localStorage.getItem(HELP_LANG_KEY) || '').toLowerCase();
+      if (own === 'ru' || own === 'en') return own;
+    } catch (e) {}
+    try {
+      var studio = (localStorage.getItem(STUDIO_LANG_KEY) || '').toLowerCase();
+      if (studio === 'ru') return 'ru';
+    } catch (e) {}
+    return 'en';
+  }
+
+  var btnRu = document.getElementById('btn-lang-ru');
+  var btnEn = document.getElementById('btn-lang-en');
+  var searchInput = document.getElementById('search-input');
+
+  function applyLang(lang, persist) {
+    var norm = (lang === 'ru') ? 'ru' : 'en';
+    root.setAttribute('data-lang', norm);
+    root.setAttribute('lang', norm);
+    if (btnRu) btnRu.classList.toggle('active', norm === 'ru');
+    if (btnEn) btnEn.classList.toggle('active', norm === 'en');
+    document.title = norm === 'ru'
+      ? 'PLCLogic LC-RTX-H & VectorWorX32 — Руководство v' + liveVer
+      : 'PLCLogic LC-RTX-H & VectorWorX32 — Manual v' + liveVer;
+    if (searchInput) {
+      searchInput.placeholder = norm === 'ru' ? 'Поиск по руководству…' : 'Search manual…';
+    }
+    if (persist) {
+      try { localStorage.setItem(HELP_LANG_KEY, norm); } catch (e) {}
+    }
+    runFilter();
+  }
+
+  if (btnRu) btnRu.addEventListener('click', function () { applyLang('ru', true); });
+  if (btnEn) btnEn.addEventListener('click', function () { applyLang('en', true); });
+
+  // 3. Light / Dark theme (Light default; @media print always forces B&W)
+  var btnTheme = document.getElementById('btn-theme');
+  function applyTheme(t) {
+    var norm = (t === 'dark') ? 'dark' : 'light';
+    root.setAttribute('data-theme', norm);
+    try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+  } catch (e) {}
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 4. Print / PDF button
+  var btnPrint = document.getElementById('btn-print');
+  if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+
+  // 5. Mobile sidebar toggle
+  var sidebar = document.getElementById('sidebar');
+  var btnMenu = document.getElementById('btn-menu-toggle');
+  if (btnMenu && sidebar) {
+    btnMenu.addEventListener('click', function () { sidebar.classList.toggle('open'); });
+    sidebar.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.toc-link')) {
+        sidebar.classList.remove('open');
+      }
+    });
+  }
+
+  // 6. Instant search strictly over active language text
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.doc-section'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-list .toc-link'));
+  var searchWrap = document.getElementById('search-wrap');
+  var searchClear = document.getElementById('search-clear');
+  var searchStatus = document.getElementById('search-status');
+  var searchStatusText = document.getElementById('search-status-text');
+  var btnResetFilter = document.getElementById('btn-reset-filter');
+  var emptySearch = document.getElementById('empty-search');
+
+  function getActiveLangText(sec, lang) {
+    var skipCls = lang === 'ru' ? 'lang-en' : 'lang-ru';
+    var clone = sec.cloneNode(true);
+    var hidden = clone.querySelectorAll('.' + skipCls);
+    for (var i = 0; i < hidden.length; i++) hidden[i].parentNode.removeChild(hidden[i]);
+    return (clone.textContent || '').toLowerCase();
+  }
+
+  function runFilter() {
+    if (!searchInput) return;
+    var q = searchInput.value.trim().toLowerCase();
+    var lang = root.getAttribute('data-lang') || 'en';
+    if (searchWrap) searchWrap.classList.toggle('has-query', q.length > 0);
+    var matched = 0;
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      var hit = !q || getActiveLangText(sec, lang).indexOf(q) !== -1;
+      sec.classList.toggle('is-hidden', !hit);
+      if (hit) matched++;
+      for (var j = 0; j < tocLinks.length; j++) {
+        if (tocLinks[j].getAttribute('data-target') === sec.id) {
+          tocLinks[j].classList.toggle('is-hidden', !hit);
+        }
+      }
+    }
+    if (searchStatus && searchStatusText) {
+      if (q) {
+        searchStatus.classList.add('visible');
+        searchStatusText.textContent = lang === 'ru'
+          ? 'Найдено разделов: ' + matched + ' из ' + sections.length + ' по запросу «' + searchInput.value.trim() + '»'
+          : 'Matching sections: ' + matched + ' of ' + sections.length + ' for “' + searchInput.value.trim() + '”';
+      } else {
+        searchStatus.classList.remove('visible');
+      }
+    }
+    if (emptySearch) emptySearch.classList.toggle('visible', q.length > 0 && matched === 0);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', runFilter);
+  }
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = '';
+    runFilter();
+    searchInput.focus();
+  }
+  if (searchClear) searchClear.addEventListener('click', clearSearch);
+  if (btnResetFilter) btnResetFilter.addEventListener('click', clearSearch);
+
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault();
+      if (searchInput) { searchInput.focus(); searchInput.select(); }
+    } else if (ev.key === '/' && document.activeElement !== searchInput &&
+               !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
+      ev.preventDefault();
+      if (searchInput) { searchInput.focus(); }
+    } else if (ev.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
+      ev.preventDefault();
+      clearSearch();
+    }
+  });
+
+  // 7. Copy button on code blocks (with file:/// fallback)
+  function copyText(text, btn) {
+    var lang = root.getAttribute('data-lang') || 'en';
+    function done() {
+      var prev = btn.textContent;
+      btn.textContent = lang === 'ru' ? 'Скопировано' : 'Copied';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = lang === 'ru' ? 'Копировать' : 'Copy';
+        btn.classList.remove('copied');
+      }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+  var copyBtns = document.querySelectorAll('.btn-copy');
+  for (var c = 0; c < copyBtns.length; c++) {
+    copyBtns[c].addEventListener('click', function () {
+      var box = this.closest('.code-block');
+      var pre = box ? box.querySelector('pre') : null;
+      if (pre) copyText(pre.textContent, this);
+    });
+  }
+
+  function syncCopyLabels() {
+    var lang = root.getAttribute('data-lang') || 'en';
+    var lbl = lang === 'ru' ? 'Копировать' : 'Copy';
+    for (var i = 0; i < copyBtns.length; i++) {
+      if (!copyBtns[i].classList.contains('copied')) copyBtns[i].textContent = lbl;
+    }
+  }
+  if (btnRu) btnRu.addEventListener('click', syncCopyLabels);
+  if (btnEn) btnEn.addEventListener('click', syncCopyLabels);
+
+  // 8. Scroll spy for TOC
+  function updateSpy() {
+    var currentId = sections.length ? sections[0].id : '';
+    var scrollPos = window.scrollY + 110;
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      if (!sec.classList.contains('is-hidden') && sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+    for (var j = 0; j < tocLinks.length; j++) {
+      tocLinks[j].classList.toggle('is-active', tocLinks[j].getAttribute('data-target') === currentId);
+    }
+  }
+  window.addEventListener('scroll', updateSpy, { passive: true });
+
+  // Init
+  applyLang(detectInitialLang(), false);
+  syncCopyLabels();
+  updateSpy();
+})();
+</script>
+</body>
+</html>

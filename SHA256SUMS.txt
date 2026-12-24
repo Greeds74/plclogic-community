@@ -2,3 +2,4 @@
 78f9ba69d7840ad93e846058d70f8a842c5d4a30f6e6dba537be92569a76e024  plclogic-community_2.3.0_arm64.deb
 95e0267caf885425c8722e9c0985a3f741547a63ebe3a23a374e34e64d4b588e  PLCLogic_Community_v2.3.0_x86_64.ova
 ea964ff077a24c2118c9bcf08b715fc8814439453b8015fe1ca6514b0c2b937a  plclogic-lcrtx-community-docker-2.3.0.tar.gz
+ed24291741e6cb09951fb2396bd8046b7001029f3b99ab111b1393a6f5f3a2b8  PLCLogic_LCRTX_Lib.zip

@@ -2,7 +2,7 @@
 
 STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
 This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.0`. Runtime source code is not published here.
 
@@ -33,7 +33,7 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - `VectorWorX32` HTML5 HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, user roles, and 7 UI languages.
 - `S7comm (:102)`, `PROFINET RT` (L2 `0x8892` in `.deb` and bridged `.ova`), and `Modbus TCP (:502)` drivers, plus a live DB inspector reading `.MC7` type descriptors.
 - Built-in **OPC UA Server (`opc.tcp://:4840`)** powered by `open62541` (`MPL-2.0`): `Basic256Sha256` (`Sign` / `SignAndEncrypt`) with X.509 PKI trust list management in the Web UI, RBAC, `SFB 302` DMZ coupling (`MODE=1` RO telemetry / `MODE=2` RW mailbox), and hot-reload of the address space without PLC restart (disabled by default until enabled by the administrator).
-- Built-in PID demo package (`Demo_TCONT_CP_PID.migpkg`) and sample STEP 7 `LAD` / `CFC` projects downloadable directly from the web UI.
+- Built-in PID demo package (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects downloadable from the web UI, and standalone STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip) (`SFB 300/301/302` & `PID Control`, `File → Retrieve...`).
 - Runs on Linux (`amd64` and `arm64`); studio and operator screens work in any modern browser on Windows, Linux, or macOS.
 
 ## Community Edition limits
@@ -67,7 +67,8 @@ Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.m
 
 ## Links & license
 
-- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt)
+- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip)
+- [Engineer's Manual (11 sections, RU/EN, A4 print)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.md`](BENCHMARKS.md) · [`SECURITY.md`](SECURITY.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
