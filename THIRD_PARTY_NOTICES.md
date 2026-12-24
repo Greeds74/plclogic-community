@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Attributions
 
-**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.3.0`)**
+**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.3.1`)**
 
 The binary distributions of PLCLogic Community Edition include or dynamically link against the following third-party open-source components, whose respective licenses and copyrights remain in full force:
 

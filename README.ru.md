@@ -2,9 +2,9 @@
 
 SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
 
-[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.1) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
-В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.0`. Исходный код рантайма здесь не публикуется.
+В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.1`. Исходный код рантайма здесь не публикуется.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID" width="100%">
@@ -32,8 +32,9 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
 - Ядро `LC-RTX` выполняет скомпилированные блоки STEP 7 v5.x (`.MC7`): `OB`, `FB`, `FC`, `DB`, с онлайн-мониторингом, таблицами VAT и встроенными `SFB 58` (PID / PWM) и `SFB 206`.
 - Редактор мнемосхем и операторский режим `VectorWorX32` в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, роли доступа и 7 языков интерфейса.
 - Драйверы `S7comm (:102)`, `PROFINET RT` (L2 `0x8892` в `.deb` и в `.ova` с сетевым мостом) и `Modbus TCP (:502)`, а также инспектор DB, читающий дескрипторы типов из `.MC7`.
-- Встроенный **OPC UA Server (`opc.tcp://:4840`)** на базе `open62541` (`MPL-2.0`): `Basic256Sha256` (`Sign` / `SignAndEncrypt`), управление доверенными X.509-сертификатами (PKI) в веб-интерфейсе, RBAC, DMZ-буферы `SFB 302` (`MODE=1` RO-телеметрия / `MODE=2` RW-mailbox) и горячее обновление адресного пространства без остановки ПЛК (по умолчанию выключен до активации администратором).
-- Встроенный демопакет ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`) прямо из веб-интерфейса и готовая системная библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip) (`SFB 300/301/302` и `PID Control`, `File → Retrieve...`).
+- Встроенный **OPC UA Server (`opc.tcp://:4840`)** на базе `open62541` (`MPL-2.0`): `Basic256Sha256` (`Sign` / `SignAndEncrypt`), список доверенных X.509-сертификатов (PKI) в веб-интерфейсе, RBAC, DMZ-буферы `SFB 302` (`MODE=1` RO / `MODE=2` RW), горячее обновление тегов без остановки ПЛК и **исторический доступ OPC UA HDA (`HistoryRead` поверх `TRB2`)**: `ReadRaw`, `ReadAtTime` и все 10 агрегатов `ReadProcessed` (строго read-only, выключен по умолчанию через `hda_enabled=false`, работает вне `Core 6`).
+- Просмотр и копирование `HWID` узла (read-only, кнопка **Copy HWID**) в окне `Help → EXO Licenses` (Community остаётся полностью бесплатной: без DRM, без файлов лицензий и с фиксированной квотой `64 Б`), а также восстановленная кнопка **Экспорт…** для архивов `.vxlib` в `Object Library`.
+- Встроенный демопакет ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`) прямо из веб-интерфейса и готовая системная библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip) (`SFB 300/301/302` и `PID Control`, `File → Retrieve...`).
 - Служба работает на Linux (`amd64` и `arm64`), а студия и операторские экраны открываются в любом современном браузере на Windows, Linux или macOS.
 
 ## Ограничения Community Edition
@@ -42,32 +43,32 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
 - Безлимитная внутренняя шина `SoftBus (127.0.0.1:102)` и блоки логики ПЛК.
 - Бесплатно, бессрочно и без аппаратного ключа. Редакция предназначена только для обучения и ознакомления — не для промышленной эксплуатации (см. [`EULA.md`](EULA.md)).
 
-## Установка (v2.3.0)
+## Установка (v2.3.1)
 
-Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.0) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
+Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/tag/v2.3.1) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-**Linux `.deb` (`amd64` / `arm64`, ~3,0 МиБ)**
+**Linux `.deb` (`amd64` 3,05 МиБ / `arm64` 3,15 МиБ)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.0_amd64.deb
-# или ./plclogic-community_2.3.0_arm64.deb для ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.3.1_amd64.deb
+# или ./plclogic-community_2.3.1_arm64.deb для ARM64
 ```
 
 Откройте `https://<host-ip>/`, войдите с паролем первого запуска (он подставляется прямо в форму входа) и задайте постоянный пароль администратора.
 
 **VirtualBox (`.ova`, 252 МиБ)**
 
-Импортируйте `PLCLogic_Community_v2.3.0_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
+Импортируйте `PLCLogic_Community_v2.3.1_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
 
-**Docker**
+**Docker (59 МиБ)**
 
-Загрузите `plclogic-lcrtx-community-docker-2.3.0.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
+Загрузите `plclogic-lcrtx-community-docker-2.3.1.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
 
 Подробная инструкция и подключение STEP 7: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Ссылки и лицензия
 
-- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip)
+- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip)
 - [Руководство инженера (11 разделов, RU/EN, печать A4)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.ru.md`](BENCHMARKS.ru.md) · [`SECURITY.ru.md`](SECURITY.ru.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)

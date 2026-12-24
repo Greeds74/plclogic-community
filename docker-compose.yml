@@ -1,17 +1,17 @@
 # ==============================================================================
 #  PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA
-#  Community Edition v2.3.0 — Docker Compose Deployment
+#  Community Edition v2.3.1 — Docker Compose Deployment
 #  Copyright (c) 2018-2026 PLCLogic Project
 # ==============================================================================
 # Usage:
 #   1. Verify SHA-256 against SHA256SUMS.txt
-#   2. docker load -i plclogic-lcrtx-community-docker-2.3.0.tar.gz
+#   2. docker load -i plclogic-lcrtx-community-docker-2.3.1.tar.gz
 #   3. docker compose up -d
 #   4. Open https://localhost (or https://<HOST-IP>) in your browser
 
 services:
   plclogic-community:
-    image: ghcr.io/plclogic/lcrtx-community:2.3.0
+    image: ghcr.io/plclogic/lcrtx-community:2.3.1
     container_name: plclogic-community
     restart: unless-stopped
     ports:

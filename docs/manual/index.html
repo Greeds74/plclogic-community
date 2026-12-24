@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3</title>
+<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3.1</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -866,9 +866,9 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PL</div>
     <span class="brand-title">PLCLogic LC‑RTX‑H &amp; VectorWorX32</span>
-    <span class="ver-badge" id="ver-badge">v2.3</span>
+    <span class="ver-badge" id="ver-badge">v2.3.1</span>
     <select class="ver-select" id="ver-select" aria-label="Manual version">
-      <option value="2.3" selected>v2.3 (Current)</option>
+      <option value="2.3.1" selected>v2.3.1 (Current)</option>
     </select>
   </div>
 
@@ -943,7 +943,7 @@
         </h1>
         <div class="ph-meta">
           <span><span class="lang-ru">Ветка документации:</span><span class="lang-en">Documentation branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3</b></span>
+          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3.1</b></span>
           <span><span class="lang-ru">Правообладатель:</span><span class="lang-en">Copyright:</span> <b>PLCLogic project</b></span>
         </div>
       </div>
@@ -981,7 +981,7 @@
         </p>
         <div class="meta-row">
           <span><span class="lang-ru">Ветка:</span><span class="lang-en">Branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3</b></span>
+          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3.1</b></span>
           <span><span class="lang-ru">Языки:</span><span class="lang-en">Languages:</span> <b>RU / EN</b></span>
           <span><span class="lang-ru">Охват:</span><span class="lang-en">Scope:</span> <span class="lang-ru">Community и коммерческие уровни EXO (единый функционал)</span><span class="lang-en">Community &amp; commercial EXO tiers (identical feature set)</span></span>
         </div>
@@ -1012,7 +1012,7 @@
             <li><b>LC‑RTX‑H (SoftPLC).</b> Исполняемое ядро реального времени на выделенном ядре ЦПУ (<code>Core 6</code>, <code>SCHED_FIFO</code>) на базе <code>Eclipse ThreadX</code> и стека <code>NetX Duo</code>. Напрямую выполняет скомпилированный байткод <code>MC7</code> (SIMATIC S7‑300/400) из среды STEP 7 v5.x.</li>
             <li><b>VectorWorX32 Studio.</b> Браузерный редактор мнемосхем и операторский клиент (Runtime) в одном окне. Работает с файлами экранов <code>.GDF</code> и проектами связи <code>.SCP</code> по принципу нулевого домысливания (<code>Zero‑Invention</code>).</li>
             <li><b>VectorDriver (<code>F7</code>).</b> Студия настройки каналов связи: S7‑300/400/1200/1500, Modbus TCP/RTU, PROFINET IO‑Controller и инспектор блоков данных <code>MC7 DB Inspector</code>.</li>
-            <li><b>Встроенный OPC UA Server.</b> Сервер промышленной публикации данных (DA и, начиная с <code>v2.3.1</code>, HDA) на базе немодифицированного <code>open62541 v1.5.11</code>. Публикует только блоки данных, явно примонтированные программой ПЛК через <code>SFB 302 "OPC_MAP"</code>.</li>
+            <li><b>Встроенный OPC UA Server.</b> Сервер промышленной публикации данных (<code>DA</code> и исторический доступ <code>HDA / HistoryRead</code> поверх <code>TRB2</code>, начиная с <code>v2.3.1</code>) на базе немодифицированного <code>open62541 v1.5.11</code>. Публикует только блоки данных, явно примонтированные программой ПЛК через <code>SFB 302 "OPC_MAP"</code>.</li>
           </ol>
           <div class="note-box">
             <b>Важно о редакциях.</b> Функциональные возможности среды, редактора, SoftPLC, драйверов, архиватора <code>TRB2</code> и сервера OPC UA полностью одинаковы в <code>Community</code> и в коммерческих уровнях <code>EXO</code>. Отличие касается только объёма квоты обмена данными (вход/выход в байтах) и способа привязки лицензии.
@@ -1039,7 +1039,7 @@
             <li><b>LC‑RTX‑H (SoftPLC).</b> Real‑time execution engine pinned to a dedicated CPU core (<code>Core 6</code>, <code>SCHED_FIFO</code>), built on <code>Eclipse ThreadX</code> and <code>NetX Duo</code>. Executes compiled SIMATIC S7‑300/400 <code>MC7</code> bytecode directly from STEP 7 v5.x.</li>
             <li><b>VectorWorX32 Studio.</b> Browser‑based HMI designer and operator Runtime in a single workspace. Uses <code>.GDF</code> display files and <code>.SCP</code> communication projects under a strict <code>Zero‑Invention</code> policy.</li>
             <li><b>VectorDriver (<code>F7</code>).</b> Communication studio for S7‑300/400/1200/1500, Modbus TCP/RTU, PROFINET IO‑Controller, and the binary <code>MC7 DB Inspector</code>.</li>
-            <li><b>Built‑in OPC UA Server.</b> Industrial data server (DA and, from <code>v2.3.1</code>, HDA) powered by unmodified <code>open62541 v1.5.11</code>. Exposes strictly the Data Blocks mounted by the PLC program via <code>SFB 302 "OPC_MAP"</code>.</li>
+            <li><b>Built‑in OPC UA Server.</b> Industrial data server (<code>DA</code> and <code>HDA / HistoryRead</code> over <code>TRB2</code>, starting with <code>v2.3.1</code>) powered by unmodified <code>open62541 v1.5.11</code>. Exposes strictly the Data Blocks mounted by the PLC program via <code>SFB 302 "OPC_MAP"</code>.</li>
           </ol>
           <div class="note-box">
             <b>Edition parity.</b> The studio, SoftPLC kernel, fieldbus drivers, <code>TRB2</code> historian, and OPC UA server share an identical feature set across <code>Community</code> and commercial <code>EXO</code> tiers. Editions differ solely in I/O exchange byte quota and license binding method.
@@ -1206,7 +1206,7 @@
                 <tr><td><b>Arrange (Компоновка)</b></td><td>Группировка/разгруппировка, сохранение в библиотеку символов (<code>Save to Symbol Library...</code>), поворот на <code>+90° / −90° / +45°</code>, порядок слоёв, выравнивание и одинаковая ширина/высота, сварка труб в линию.</td></tr>
                 <tr><td><b>Tools (Сервис)</b></td><td><code>VectorDriver (.SCP)</code>, автопоиск USB/COM RS‑485, <code>Live DB Inspector</code>, <code>Live PLC DB Explorer (RAM)</code>, <code>STEP 7 Project Manager (.zip)</code>, диагностика станций, <code>SYMLIST.DBF</code>, настройки шлюза, статус WebSocket, <code>User Administrator</code>, фон экрана входа, <code>System &amp; Network</code>.</td></tr>
                 <tr><td><b>PLC / FileX (ПЛК)</b></td><td>Панель <code>LC‑RTX‑H</code>, <code>OPC UA Server (SFB 302 DMZ)</code>, браузер тегов, STEP 7 менеджер, переключатель <code>RUN‑P ↔ RUN</code>, квитирование всех тревог (<code>ACK ALL</code>), проверка хранилища <code>FileX</code>.</td></tr>
-                <tr><td><b>Language / Help</b></td><td>7 языков интерфейса (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), лицензии <code>EXO</code> и квоты <code>I/O</code> (<code>.plclic</code>), окно <code>About</code>. <span class="tag-chip">v2.3.1+</span> Исправлена видимость кнопки «Экспорт» в окне библиотеки символов (<code>Object Library</code>).</td></tr>
+                <tr><td><b>Language / Help</b></td><td>7 языков интерфейса (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), лицензии <code>EXO</code> и квоты <code>I/O</code> (<code>.plclic</code>), окно <code>About</code>. <span class="tag-chip">v2.3.1+</span> Восстановлена кнопка <b>Экспорт…</b> для сохранения и переноса библиотек символов (<code>Object Library</code>, формат <code>.vxlib</code>); в дереве DB сохраняются имена элементов одномерных массивов (<code>ARR[0..N]</code>).</td></tr>
               </tbody>
             </table>
           </div>
@@ -1248,7 +1248,7 @@
                 <tr><td><b>Arrange</b></td><td>Group/ungroup, <code>Save to Symbol Library...</code>, rotate <code>+90° / −90° / +45°</code>, Z‑order, align and match width/height, weld pipes into a continuous line.</td></tr>
                 <tr><td><b>Tools</b></td><td><code>VectorDriver (.SCP)</code>, USB/COM RS‑485 auto‑scan, <code>Live DB Inspector</code>, <code>Live PLC DB Explorer (RAM)</code>, <code>STEP 7 Project Manager (.zip)</code>, PLC stations inspector, <code>SYMLIST.DBF</code>, gateway settings, WebSocket status, <code>User Administrator</code>, login screen background, <code>System &amp; Network</code>.</td></tr>
                 <tr><td><b>PLC / FileX</b></td><td><code>LC‑RTX‑H</code> controller panel, <code>OPC UA Server (SFB 302 DMZ)</code>, tag browser, STEP 7 project manager, <code>RUN‑P ↔ RUN</code> key switch, <code>ACK ALL</code> alarms, <code>FileX</code> storage check.</td></tr>
-                <tr><td><b>Language / Help</b></td><td>7 UI languages (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), <code>EXO</code> licenses &amp; I/O quotas (<code>.plclic</code>), <code>About</code>. <span class="tag-chip">v2.3.1+</span> Fixed visibility of the Export button inside <code>Object Library</code>.</td></tr>
+                <tr><td><b>Language / Help</b></td><td>7 UI languages (<code>EN</code>, <code>DE</code>, <code>IT</code>, <code>ZH</code>, <code>AR</code>, <code>HI</code>, <code>RU</code>), <code>EXO</code> licenses &amp; I/O quotas (<code>.plclic</code>), <code>About</code>. <span class="tag-chip">v2.3.1+</span> Restored the <b>Export…</b> button for exporting and importing <code>Object Library</code> symbol archives (<code>.vxlib</code>); 1D array element names (<code>ARR[0..N]</code>) are preserved in the DB tree.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1298,7 +1298,7 @@
             </table>
           </div>
           <div class="note-box">
-            <b>О ёмкости каналов (<code>v2.3</code>).</b> Лицензионный потолок по всем тарифам — до <code>128 IP</code> узлов на экземпляр. В текущей сборке <code>v2.3.0</code> отдельные пулы имеют собственные лимиты (например, <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Выравнивание всех полевых каналов до единого потолка <code>128</code> запланировано в ветке <code>v2.3.2</code>.
+            <b>О ёмкости каналов (<code>v2.3</code>).</b> Лицензионный потолок по всем тарифам — до <code>128 IP</code> узлов на экземпляр. В текущей сборке <code>v2.3.1</code> отдельные пулы имеют собственные лимиты (например, <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Выравнивание всех полевых каналов до единого потолка <code>128</code> запланировано в ветке <code>v2.3.2</code>.
           </div>
         </div>
 
@@ -1318,7 +1318,7 @@
             </table>
           </div>
           <div class="note-box">
-            <b>Note on channel capacity (<code>v2.3</code>).</b> The global license ceiling is up to <code>128 IP</code> nodes per instance. In <code>v2.3.0</code>, individual internal pools carry separate caps (e.g., <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Unifying all southbound field channels to <code>128</code> is scheduled for <code>v2.3.2</code>.
+            <b>Note on channel capacity (<code>v2.3</code>).</b> The global license ceiling is up to <code>128 IP</code> nodes per instance. In <code>v2.3.1</code>, individual internal pools carry separate caps (e.g., <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Unifying all southbound field channels to <code>128</code> is scheduled for <code>v2.3.2</code>.
           </div>
         </div>
       </section>
@@ -1339,7 +1339,7 @@
             <b>Важно:</b> среда SIMATIC STEP 7 v5.x не позволяет компилировать системные функциональные блоки (<code>SFB</code>) из текстовых исходников <code>.AWL</code>. Блоки <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code> и регуляторы <code>PID Control</code> добавляются в проект строго копированием из официальной библиотеки <code>PLCLogic_LCRTX_Lib.zip</code> (публикуется в релизах GitHub, на <code>plclogic.ru</code> и встраивается в локальный интерфейс <code>LC‑RTX</code> начиная с <code>v2.3.2</code>).
           </div>
           <ol class="eng-list">
-            <li>Скачайте архив системной библиотеки <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> (GitHub Releases).</li>
+            <li>Скачайте архив системной библиотеки <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> (GitHub Releases).</li>
             <li>В <code>SIMATIC Manager</code> выполните <code>File → Retrieve...</code> и распакуйте библиотеку в каталог <code>Libraries</code> среды STEP 7.</li>
             <li>Откройте библиотеку <code>PLCLogic_LCRTX_Lib</code> (<code>File → Open → Libraries</code>) и скопируйте нужные системные блоки из папки <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) или <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) в папку <code>Blocks</code> своего проекта.</li>
             <li>Вызовите скопированный блок в <code>OB1</code> или <code>OB35</code> с отдельным блоком данных экземпляра (например, <code>CALL SFB 300, DB300</code> или <code>CALL SFB 302, DB302</code>) — STEP 7 автоматически создаст instance‑DB точного бинарного размера (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
@@ -1382,7 +1382,7 @@
             <b>Important:</b> SIMATIC STEP 7 v5.x does not allow compiling System Function Blocks (<code>SFB</code>) from <code>.AWL</code> text sources. Blocks <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>, and the <code>PID Control</code> suite are added strictly by copying them from the official library archive <code>PLCLogic_LCRTX_Lib.zip</code> (published on GitHub Releases, <code>plclogic.ru</code>, and bundled offline inside <code>LC‑RTX</code> starting in <code>v2.3.2</code>).
           </div>
           <ol class="eng-list">
-            <li>Download the <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.0/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> system library archive (GitHub Releases).</li>
+            <li>Download the <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> system library archive (GitHub Releases).</li>
             <li>In <code>SIMATIC Manager</code>, select <code>File → Retrieve...</code> and extract the library into STEP 7 <code>Libraries</code>.</li>
             <li>Open the <code>PLCLogic_LCRTX_Lib</code> library (<code>File → Open → Libraries</code>) and copy the required blocks from <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) or <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) into your project's <code>Blocks</code> folder.</li>
             <li>Call the block in <code>OB1</code> or <code>OB35</code> with a dedicated Instance DB (for example, <code>CALL SFB 300, DB300</code> or <code>CALL SFB 302, DB302</code>) — STEP 7 automatically creates the Instance DB with the exact binary size (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
@@ -1611,6 +1611,11 @@
             </table>
           </div>
           <p>Для сырого чтения <code>ReadRawModifiedDetails</code> поддерживается <code>isReadModified = false</code> (включая границы <code>returnBounds</code> и обратный порядок времени); запрос модифицированной истории (<code>isReadModified = true</code>) возвращает <code>BadHistoryOperationUnsupported</code>. Квота <code>EXO</code> дополнительно за <code>HDA</code> не списывается.</p>
+          <ol class="eng-list">
+            <li><b>Проверка метки архива <code>TRB2</code>.</b> В <code>VectorDriver (F7)</code> и в панели <code>/lcrtx</code> раскройте нужный блок данных <code>SFB 302</code>: архивируемые поля отмечены бейджем <code>TRB2</code>, остальные — прочерком <code>—</code> (для них история недоступна).</li>
+            <li><b>Чтение в <code>UaExpert</code>.</b> Включите <code>hda_enabled = true</code> и сохраните настройки OPC UA. В <code>UaExpert</code> добавьте документ <b>History Trend View</b>, перетащите нужный узел <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code> и выберите режим <code>ReadRaw</code>, <code>ReadAtTime</code> или один из 10 серверных агрегатов <code>ReadProcessed</code>.</li>
+            <li><b>Защита цикла реального времени и аудит.</b> Все запросы <code>HDA</code> выполняются вне <code>Core 6</code> с буфером ответа до <code>4 MB</code> и бюджетом шага до <code>250 ms</code>. Лимит курсоров <code>ContinuationPoint</code> — до <code>8</code> на сессию и <code>64</code> всего (время жизни <code>60 s</code>). Обращения фиксируются в журнале с тегом <code>[OPCUA-HDA]</code>.</li>
+          </ol>
         </div>
 
         <div class="lang-en">
@@ -1647,6 +1652,11 @@
             </table>
           </div>
           <p><code>ReadRawModifiedDetails</code> supports raw reads (<code>isReadModified = false</code>), including <code>returnBounds</code> and reverse time order; requests with <code>isReadModified = true</code> return <code>BadHistoryOperationUnsupported</code>. <code>HDA</code> consumes zero additional <code>EXO</code> quota beyond the mounted <code>SFB 302</code> bytes.</p>
+          <ol class="eng-list">
+            <li><b>Check the <code>TRB2</code> archive badge.</b> In <code>VectorDriver (F7)</code> or <code>/lcrtx</code>, expand the mounted <code>SFB 302</code> Data Block: archived fields show a <code>TRB2</code> badge, while unarchived fields show <code>—</code>.</li>
+            <li><b>Reading history in <code>UaExpert</code>.</b> Set <code>hda_enabled = true</code> and save OPC UA settings. Open a <b>History Trend View</b> document in <code>UaExpert</code>, drag in <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code>, and run <code>ReadRaw</code>, <code>ReadAtTime</code>, or any of the 10 <code>ReadProcessed</code> aggregates.</li>
+            <li><b>Real‑time isolation &amp; audit trail.</b> All <code>HDA</code> queries execute off <code>Core 6</code> with a <code>≤ 4 MB</code> response buffer and a <code>≤ 250 ms</code> step budget. Up to <code>8</code> ContinuationPoints per session (<code>64</code> global, <code>60 s</code> TTL) are allowed. Access events are logged with the <code>[OPCUA-HDA]</code> tag.</li>
+          </ol>
         </div>
       </section>
 
@@ -1746,9 +1756,12 @@
           </div>
           <h3>Два варианта привязки коммерческой лицензии</h3>
           <ol class="eng-list">
-            <li><b>Программная привязка (к <code>HWID</code> узла).</b> Код активации привязывается к аппаратному идентификатору конкретного ПК или ВМ (с версии <code>v2.3.1</code> отображается в режиме read‑only прямо в редакции <code>Community</code>). Удобно для быстрого ввода, но при выходе из строя платы или пересоздании виртуальной машины потребуется перевыпуск ключа.</li>
+            <li><b>Программная привязка (к <code>HWID</code> узла).</b> Код активации привязывается к аппаратному идентификатору конкретного ПК или ВМ. Начиная с <code>v2.3.1</code> редакция <code>Community</code> показывает <code>HWID</code> в режиме <b>read‑only</b> с кнопкой <b>Copy HWID</b> в окне <code>Help → EXO Licenses</code>, не создавая каталог <code>/var/lib/scada/licenses/</code> и не записывая никаких файлов лицензий (фиксированная квота <code>64 B</code>, без DRM и PKCS#11).</li>
             <li><b>Аппаратная привязка (USB‑ключ Рутокен ЭЦП 3.0).</b> Лицензия хранится на собственном USB‑токене заказчика. При замене сервера, диска или переустановке ОС достаточно переставить ключ в новую машину — лицензия продолжает работать без перевыпуска.</li>
           </ol>
+          <div class="note-box">
+            <b>Замечание про Docker.</b> При пересоздании контейнера Docker идентификатор узла (<code>HWID</code>) может измениться. Для постоянной привязки коммерческой лицензии используйте пакет <code>.deb</code>, образ ВМ <code>.ova</code> или аппаратный ключ Рутокен ЭЦП 3.0.
+          </div>
           <p><b>Безопасное обновление пакета <code>.deb</code>.</b> Установка новой версии сохраняет ваши проекты, экраны, архивы <code>TRB2</code>, учётные записи и лицензии в <code>/var/lib/scada/</code>. Перед обновлением рекомендуется сделать резервную копию (раздел 9).</p>
         </div>
 
@@ -1768,9 +1781,12 @@
           </div>
           <h3>Two Commercial License Binding Options</h3>
           <ol class="eng-list">
-            <li><b>Software binding (node <code>HWID</code>).</b> The license binds to the hardware identifier of a specific host or VM (shown read‑only in <code>Community</code> starting with <code>v2.3.1</code>). Fast to activate, but a failed motherboard or recreated VM requires license reissue.</li>
+            <li><b>Software binding (node <code>HWID</code>).</b> The license binds to the hardware identifier of a specific host or VM. Starting with <code>v2.3.1</code>, <code>Community</code> displays the node <code>HWID</code> in <b>read‑only</b> mode with a <b>Copy HWID</b> button under <code>Help → EXO Licenses</code> without creating <code>/var/lib/scada/licenses/</code> or any license files (fixed <code>64 B</code> quota, zero DRM or PKCS#11).</li>
             <li><b>Hardware binding (Rutoken ECP 3.0 USB key).</b> The license resides on the customer’s own USB token. If the server or disk is replaced, move the USB key to the new host and keep running without reissue.</li>
           </ol>
+          <div class="note-box">
+            <b>Docker note.</b> Recreating a Docker container can change its generated <code>HWID</code>. For persistent commercial license binding, deploy via <code>.deb</code>, the <code>.ova</code> VM image, or a hardware Rutoken ECP 3.0 key.
+          </div>
           <p><b>Safe <code>.deb</code> upgrades.</b> Installing a newer release preserves displays, <code>.SCP</code> projects, <code>TRB2</code> archives, users, and licenses inside <code>/var/lib/scada/</code>. Taking a quick backup (Section 9) beforehand is always recommended.</p>
         </div>
 
@@ -1799,6 +1815,8 @@ sudo systemctl status plclogic* --no-pager</pre>
                 <tr><td><code>SFB 302</code> выдаёт <code>0x80A5</code> / <code>0x80A6</code> / <code>0x80A7</code></td><td>Превышен размер DB, квота <code>EXO</code> или сработал 10‑секундный cooldown</td><td><code>0x80A5</code>: уменьшите DB до <code>≤ 16 384 B</code>; <code>0x80A6</code>: проверьте остаток байт в <code>Help → EXO</code>; <code>0x80A7</code>: подождите 10 с после смены <code>DB_NUM</code>.</td></tr>
                 <tr><td>Клиент OPC UA получает <code>BadCertificateUntrusted</code></td><td>Сертификат клиента ещё не одобрен (TOFU)</td><td>Откройте панель <code>OPC UA Server (SFB 302 DMZ)</code>, найдите клиента в списке <code>Rejected</code> и нажмите <b>Trust</b>.</td></tr>
                 <tr><td>OPC UA отклоняет запись (<code>BadUserAccessDenied</code>)</td><td>Роль пользователя ниже <code>L2 Engineer</code> или блок смонтирован с <code>MODE = 1</code></td><td>Проверьте роль в <code>Tools → User Administrator</code> и значение <code>MODE = 2 (RW)</code> на входе <code>SFB 302</code>.</td></tr>
+                <tr><td>OPC UA HDA возвращает пустые данные или <code>BadHistoryOperationUnsupported</code></td><td><code>HDA</code> выключен, поле не архивируется в <code>TRB2</code>, нехватка роли или запрос <code>isReadModified = true</code></td><td>Включите <code>hda_enabled = true</code>, проверьте бейдж <code>TRB2</code> на поле <code>SFB 302</code>, роль <code>≥ hda_min_role</code> и режим чтения (<code>ReadRaw</code>/<code>ReadAtTime</code>/<code>ReadProcessed</code>, строго <code>read‑only</code>, <code>isReadModified = false</code>).</td></tr>
+                <tr><td><code>HWID</code> изменился после пересоздания контейнера Docker</td><td>Идентификатор контейнера временный и пересчитывается при создании нового слоя</td><td>Используйте пакет <code>.deb</code> на Debian/Ubuntu, виртуальную машину <code>.ova</code> или аппаратный ключ Рутокен ЭЦП 3.0 для стабильной привязки.</td></tr>
                 <tr><td>Отказ в открытии <code>/index.html</code> (редирект на <code>/setup.html</code>)</td><td>Не завершён мастер первичной настройки OOBE</td><td>Пройдите шаги 1–5 в <code>/setup.html</code> и нажмите запуск системы на шаге 5.</td></tr>
               </tbody>
             </table>
@@ -1817,6 +1835,8 @@ sudo systemctl status plclogic* --no-pager</pre>
                 <tr><td><code>SFB 302</code> returns <code>0x80A5</code> / <code>0x80A6</code> / <code>0x80A7</code></td><td>DB too large, <code>EXO</code> quota hit, or 10‑second cooldown</td><td><code>0x80A5</code>: keep DB <code>≤ 16,384 B</code>; <code>0x80A6</code>: check remaining quota in <code>Help → EXO</code>; <code>0x80A7</code>: wait 10 s after changing <code>DB_NUM</code>.</td></tr>
                 <tr><td>OPC UA client gets <code>BadCertificateUntrusted</code></td><td>Client certificate awaits TOFU approval</td><td>Open the <code>OPC UA Server (SFB 302 DMZ)</code> panel, locate the client under <code>Rejected</code>, and click <b>Trust</b>.</td></tr>
                 <tr><td>OPC UA write returns <code>BadUserAccessDenied</code></td><td>User role below <code>L2 Engineer</code> or block mounted as <code>MODE = 1</code></td><td>Check the user’s role in <code>Tools → User Administrator</code> and confirm <code>MODE = 2 (RW)</code> on <code>SFB 302</code>.</td></tr>
+                <tr><td>OPC UA HDA returns empty data or <code>BadHistoryOperationUnsupported</code></td><td><code>HDA</code> disabled, field not archived in <code>TRB2</code>, role too low, or <code>isReadModified = true</code></td><td>Enable <code>hda_enabled = true</code>, confirm the <code>TRB2</code> badge on the <code>SFB 302</code> field, check role <code>≥ hda_min_role</code>, and query read‑only (<code>ReadRaw</code>/<code>ReadAtTime</code>/<code>ReadProcessed</code>, <code>isReadModified = false</code>).</td></tr>
+                <tr><td><code>HWID</code> changed after recreating a Docker container</td><td>Container host identifiers are ephemeral</td><td>Deploy via <code>.deb</code> on Debian/Ubuntu, the <code>.ova</code> VM image, or a hardware Rutoken ECP 3.0 USB key for persistent binding.</td></tr>
                 <tr><td><code>/index.html</code> redirects to <code>/setup.html</code></td><td>First‑boot OOBE wizard not finished</td><td>Complete Steps 1–5 on <code>/setup.html</code> and launch the runtime from Step 5.</td></tr>
               </tbody>
             </table>
@@ -1833,7 +1853,7 @@ df -h /var/lib/scada</pre>
       </section>
 
       <footer class="doc-footer">
-        <span>PLCLogic LC‑RTX‑H &amp; VectorWorX32 · <span class="lang-ru">Ветка документации</span><span class="lang-en">Documentation branch</span> <b>v2.3</b> (<span class="js-ver">2.3</span>)</span>
+        <span>PLCLogic LC‑RTX‑H &amp; VectorWorX32 · <span class="lang-ru">Ветка документации</span><span class="lang-en">Documentation branch</span> <b>v2.3</b> (<span class="js-ver">2.3.1</span>)</span>
         <span>© 2018–2026 PLCLogic project</span>
       </footer>
     </div>
@@ -1849,10 +1869,10 @@ df -h /var/lib/scada</pre>
   var STUDIO_LANG_KEY = 'vectorworx_lang';
   var THEME_KEY = 'plclogic_help_theme';
 
-  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3')
+  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3.1')
   var liveVer = (typeof window.LCRTX_RELEASE_VER === 'string' && window.LCRTX_RELEASE_VER.trim())
     ? window.LCRTX_RELEASE_VER.trim()
-    : '2.3';
+    : '2.3.1';
   var verBadge = document.getElementById('ver-badge');
   if (verBadge) verBadge.textContent = 'v' + liveVer;
   var verNodes = document.querySelectorAll('.js-ver');

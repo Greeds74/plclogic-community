@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.0)
+# Performance Benchmarks (v2.3.1)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.0`) against real hardware PLCs over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.1`) against real hardware PLCs over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -68,17 +68,19 @@ Measured with continuous `1 s` logging enabled for every active tag alongside li
 
 **Caveat:** Initial background storage initialization runs asynchronously and does not affect polling cycle time, memory stability (`1 625 MB` flat across all steps), or REST responsiveness.
 
-## Test 5 — Built-in OPC UA Server (`Basic256Sha256`, `SFB 302`)
+## Test 5 — Built-in OPC UA Server (`DA` & `HDA`, `Basic256Sha256`, `SFB 302`)
 
-Verified on the same testbed during `v2.3.0` QA acceptance (`open62541 v1.5.11`, OpenSSL 3.x, access strictly restricted to `DB` blocks explicitly mounted via `SFB 302`).
+Verified on the same testbed during `v2.3.1` QA acceptance (`open62541 v1.5.11`, OpenSSL 3.x, access strictly restricted to `DB` blocks explicitly mounted via `SFB 302`).
 
 | Metric | Result | Notes |
 | :--- | :--- | :--- |
 | Concurrent encrypted sessions | `32 / 32 OK` | `Basic256Sha256 SignAndEncrypt` with active subscriptions; 33rd rejected (`BadTooManySessions`) |
+| OPC UA HDA (`HistoryRead` over `TRB2`) | `10 / 10` aggregates | `ReadRaw` (`isReadModified=false`), `ReadAtTime`, `ReadProcessed`; read-only, off `Core 6`, `<= 4 MB` buffer, `<= 250 ms` step budget, `8/64` ContinuationPoints (`60 s` TTL) |
 | Sampling rate clamp | `≥ 50 ms` | Requesting `1.0 ms` is clamped to `RevisedSamplingInterval = 50.0 ms` |
 | Maximum DMZ block size | `16 384 B` | `4 096 × REAL` (`0x0000`); `16 388 B` cleanly rejected with `0x80A5` |
 | Schema hot reload | `OK`, zero resubscribe | Added `DB` fields appear live in active client subscriptions |
-| Core stability under storm | `0` restarts | Steady `OB1 = 0.29–0.88 µs`, `Jitter(1s) = 8.29–50 µs`; port `:4840` closed when disabled |
+| Real-time jitter (`max_jitter_us`) | `335×` reduction | Cut from `45.3 ms` to `134.92 µs` (RK3588) / `335.58 µs` (x86_64 test bench) |
+| Core stability under storm | `0` restarts | `OB1 = 0.58–1.17 µs`, `Jitter(1s) = 6.29–15.62 µs` under 32 sessions + HDA + 3× `STOP/RUN` + hot-reload; port `:4840` closed when disabled |
 
 ## Terminology Explained
 
