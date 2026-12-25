@@ -10,7 +10,7 @@ Community Edition `v2.3.2` runs on Linux (`amd64` / `arm64`) with no dongle or l
 
 | Artifact | Size | Compression / Target | SHA-256 |
 | --- | --- | --- | --- |
-| `plclogic-community_2.3.2_amd64.deb` | `3 242 960 B` (`3.09 MiB`) | `xz` · Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ | `52e16ac579d7c48270826a206f147dfdbfbcbd5368c5a8844a74dae048b87cb7` |
+| `plclogic-community_2.3.2_amd64.deb` | `3 242 960 B` (`3.09 MiB`) | `xz` · Debian 12+, Ubuntu 22.04+, Linux Mint 21+ | `52e16ac579d7c48270826a206f147dfdbfbcbd5368c5a8844a74dae048b87cb7` |
 | `plclogic-community_2.3.2_arm64.deb` | `3 353 906 B` (`3.20 MiB`) | `zstd` (`dpkg >= 1.21.18`) · Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ | `6d75b204517e8e81b96883bc6dfcea3022bf8f499f607be142e8b322633d300d` |
 | `PLCLogic_Community_v2.3.2_x86_64.ova` | `263 864 320 B` (`251.64 MiB`) | VirtualBox `x86_64` (`2 vCPU / 2 GB RAM`) | `2d906e457bbb6766f013220dd8146147595bfdbfe3cc7c93615a0e5b61e3459b` |
 | `plclogic-lcrtx-community-docker-2.3.2.tar.gz` | `62 117 812 B` (`59.24 MiB`) | Docker OCI (`linux/amd64`) | `08846e3838436bdc5ff611e28cfbcfde3abef049d03b4f3daca83790965679bf` |
@@ -32,7 +32,7 @@ The native `.deb` package installs the complete `LC-RTX` SoftPLC runtime, `Vecto
 
 - **Linux-Only Runtime:** PLCLogic runtime runs strictly on Linux (`amd64` or `arm64`). There is no Windows runtime port — open Web Studio / HMI from any desktop browser over `HTTPS :443` and connect `SIMATIC STEP 7 v5.x` over `TCP :102`.
 - **Dependencies (auto-resolved by `apt`):** `openssl (>= 3.0)`, `nginx`, `systemd`, `iproute2`, `libusb-1.0-0`, `libssl3t64 | libssl3`, `libstdc++6`, `python3`.
-- **Compression Note:** `plclogic-community_2.3.2_amd64.deb` uses `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.2_arm64.deb` uses **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
+- **OS & OpenSSL 3.0 Floor (Footprint: `12.5 MiB` installed):** Requires **`OpenSSL >= 3.0`** — Debian 12+, Ubuntu 22.04 LTS+, Linux Mint 21+, Armbian Bookworm+, Raspberry Pi OS Bookworm+ (64-bit). **Not supported:** Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `amd64` `.deb` uses `xz`; `arm64` `.deb` uses **`zstd`** (`dpkg >= 1.21.18`). `plclogic-community_2.3.2_arm64.deb` uses **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
 
 #### Step 1 — Install the Package
 On `x86_64` (`amd64`):
@@ -82,6 +82,11 @@ sudo apt purge plclogic-community
 5. Click **Import**.
 
 #### Step 2 — Network Configuration (Before First Boot)
+
+> **Wired Ethernet NIC required for L2 `PROFINET RT` (`0x8892` / DCP):** Do **not** select a Wi-Fi adapter for *Bridged* networking — `802.11` drivers strip or rewrite Layer-2 MAC/EtherType frames, preventing DCP discovery and cyclic `0x8892`. Use a wired Ethernet NIC (or USB-to-Ethernet adapter). L3 protocols (`HTTPS`, `S7comm :102`, `Modbus TCP :502`, `OPC UA :4840`) work over Wi-Fi normally.
+>
+> **Storage media warning:** Avoid consumer `microSD` cards for continuous `100 ms` / `1 s` `TRB2` historian logging (`24 B/sample`: `100` tags @ `100 ms` ≈ `2.07 GB/day`). Use **NVMe / SATA SSD** or **industrial eMMC** for `/var/lib/scada`.
+
 The `.ova` ships with `NAT` for maximum portability across hosts. To access Web Studio from your host browser, connect SIMATIC STEP 7 over the LAN, or use PROFINET RT (`L2 0x8892`):
 1. Open **Settings → Network → Adapter 1** on the imported VM.
 2. Change **Attached to** from `NAT` to **Bridged Adapter** and select your active LAN/Wi-Fi NIC.
@@ -184,7 +189,7 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
 
 - **Рантайм только под Linux:** среда выполнения `PLCLogic` выпускается **строго под Linux (`amd64` и `arm64`)** — порта рантайма под Windows нет. Веб-студия и HMI работают из любого современного браузера по `HTTPS :443`, а `SIMATIC STEP 7 v5.x` подключается по `TCP :102`.
 - **Зависимости (автоматически разрешаются через `apt`):** `openssl (>= 3.0)`, `nginx`, `systemd`, `iproute2`, `libusb-1.0-0`, `libssl3t64 | libssl3`, `libstdc++6`, `python3`.
-- **Сжатие пакетов:** `plclogic-community_2.3.2_amd64.deb` использует `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.2_arm64.deb` использует **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
+- **Требования ОС и OpenSSL 3.0 (объём: `12,5 МиБ` после установки):** нужен **`OpenSSL >= 3.0`** — Debian 12+, Ubuntu 22.04 LTS+, Linux Mint 21+, Armbian Bookworm+, Raspberry Pi OS Bookworm+ (64-bit). **Не поддерживаются:** Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `amd64` `.deb` использует `xz`; `arm64` `.deb` использует **`zstd`** (`dpkg >= 1.21.18`). `plclogic-community_2.3.2_arm64.deb` использует **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
 
 #### Шаг 1 — Установка пакета
 Для `x86_64` (`amd64`):
@@ -234,6 +239,11 @@ sudo apt purge plclogic-community
 5. Нажмите **Импорт**.
 
 #### Шаг 2 — Настройка сети (до первого запуска)
+
+> **Проводной Ethernet обязателен для L2 `PROFINET RT` (`0x8892` / DCP):** **не** выбирайте Wi-Fi-адаптер в режиме *Сетевой мост (Bridged)* — драйверы `802.11` режут или подменяют MAC/EtherType на втором уровне, из-за чего DCP и `0x8892` не видят станцию. Используйте проводной Ethernet NIC (или USB-Ethernet адаптер). Протоколы L3 (`HTTPS`, `S7comm :102`, `Modbus TCP :502`, `OPC UA :4840`) работают по Wi-Fi штатно.
+>
+> **Предупреждение о `microSD`:** не используйте бытовые карты `microSD` для плотной записи архивов `TRB2` с шагом `100 мс` / `1 с` (`24 Б/точка`: `100` тегов @ `100 мс` ≈ `2,07 ГБ/сут`). Для `/var/lib/scada` используйте **NVMe / SATA SSD** или **промышленную eMMC**.
+
 Образ `.ova` поставляется в режиме `NAT` для совместимости с любым хостом. Для прямого доступа из браузера хоста, подключения SIMATIC STEP 7 по локальной сети и работы PROFINET RT (`L2 0x8892`):
 1. Откройте **Настройки → Сеть → Адаптер 1** импортированной ВМ.
 2. Переключите **Тип подключения** с `NAT` на **Сетевой мост** (*Bridged Adapter*) и выберите ваш активный LAN/Wi-Fi интерфейс.

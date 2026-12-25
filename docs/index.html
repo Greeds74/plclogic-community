@@ -1534,6 +1534,13 @@
           </table>
         </div>
 
+        <div class="callout-warn" style="margin:14px 0 18px;padding:12px 16px;border:1px solid #d0d7de;border-left:4px solid #0969da;background:#f6f8fa;font-size:13px;line-height:1.5;">
+          <p style="margin:0 0 6px;" data-i18n-html="req_note_os"><strong>Minimal footprint &amp; OS:</strong> <code>3.09 MiB</code> <code>.deb</code> (<strong><code>12.5 MiB</code> installed</strong>, zero JVM/Node.js/SQL). Requires <code>OpenSSL &gt;= 3.0</code> (Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Armbian Bookworm+). Not supported: Debian 11 / Ubuntu 20.04 / Mint 20.x.</p>
+          <p style="margin:0 0 6px;" data-i18n-html="req_note_trb"><strong>Sizing &amp; <code>TRB2</code> historian (<code>24 B/sample</code>):</strong> <code>1–2</code> cores / <code>1 GB RAM</code> (&le; 1k tags) · <code>2–4</code> cores / <code>2 GB RAM</code> (8k tags: <code>558 MB</code> RSS) · <code>4–8</code> cores / <code>4 GB RAM</code> (50k archived tags: <code>1 625 MB</code> RSS). Storage: <code>1</code> tag @ <code>1 s</code> &approx; <code>2.07 MB/day</code>; @ <code>100 ms</code> &approx; <code>20.7 MB/day</code>.</p>
+          <p style="margin:0 0 6px;" data-i18n-html="req_note_wifi"><strong>Wi-Fi warning (L2 <code>PROFINET RT</code>):</strong> For VirtualBox <em>Bridged</em> mode with DCP / <code>0x8892</code>, use a <strong>wired Ethernet NIC</strong> (or USB-Ethernet) — 802.11 Wi-Fi drivers strip/rewrite L2 frames. L3 protocols (HTTPS, S7comm, Modbus TCP, OPC UA) work over Wi-Fi normally.</p>
+          <p style="margin:0;" data-i18n-html="req_note_ssd"><strong>Storage warning:</strong> Consumer <code>microSD</code> cards wear out quickly under continuous <code>100 ms</code> / <code>1 s</code> <code>TRB2</code> logging (<code>100</code> tags @ <code>100 ms</code> &approx; <code>2.07 GB/day</code>). Use <strong>NVMe / SATA SSD</strong> or <strong>industrial eMMC</strong> for <code>/var/lib/scada</code>.</p>
+        </div>
+
         <h3 class="dl-subhead" data-i18n="qs_subhead">Quick Setup Instructions</h3>
         <div class="tab-bar" role="tablist">
           <button type="button" class="tab-btn active" data-tab="deb" role="tab" aria-selected="true" data-i18n="tab_deb">Native Linux (.deb)</button>
@@ -1563,7 +1570,7 @@ systemctl status plclogic-rtx nginx --no-pager</pre>
             <div class="qs-box">
               <table class="kv-table" style="border:1px solid var(--border);background:#FFFFFF;">
                 <tbody>
-                  <tr><th data-i18n="db_k0">Supported OS (amd64)</th><td data-i18n="db_v0">Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ (xz)</td></tr>
+                  <tr><th data-i18n="db_k0">Supported OS (amd64)</th><td data-i18n="db_v0">Debian 12+, Ubuntu 22.04+, Linux Mint 21+ (OpenSSL >= 3.0, xz)</td></tr>
                   <tr><th data-i18n="db_k1">Supported OS (arm64)</th><td data-i18n="db_v1">Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ (zstd)</td></tr>
                   <tr><th data-i18n="db_k2">Package Footprint</th><td class="mono">3.09 MiB / 3.20 MiB</td></tr>
                   <tr><th data-i18n="db_k3">PROFINET L2</th><td data-i18n="db_v3">Supported (0x8892, CAP_NET_RAW)</td></tr>
@@ -2018,8 +2025,12 @@ docker compose up -d</pre>
           deb_2: "Install with <code>apt</code> so dependencies (<code>nginx</code>, <code>openssl</code>, <code>python3</code>, etc.) are resolved automatically. Upgrades preserve <code>/var/lib/scada</code>.",
           deb_3: "Verify <code>plclogic-rtx</code> and <code>nginx</code> are active, then open <code>https://&lt;HOST-IP&gt;/</code> in any modern browser and complete the auto-filled first-boot password change.",
           cmd_deb: "Install & verify (amd64 / arm64)",
-          db_k0: "Supported OS (amd64)",
-          db_v0: "Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ (xz)",
+          req_note_os: "<strong>Minimal footprint &amp; OS:</strong> <code>3.09 MiB</code> <code>.deb</code> (<strong><code>12.5 MiB</code> installed</strong>, zero JVM/Node.js/SQL). Requires <code>OpenSSL &gt;= 3.0</code> (Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Armbian Bookworm+). Not supported: Debian 11 / Ubuntu 20.04 / Mint 20.x.",
+        req_note_trb: "<strong>Sizing &amp; <code>TRB2</code> historian (<code>24 B/sample</code>):</strong> <code>1–2</code> cores / <code>1 GB RAM</code> (&le; 1k tags) · <code>2–4</code> cores / <code>2 GB RAM</code> (8k tags: <code>558 MB</code> RSS) · <code>4–8</code> cores / <code>4 GB RAM</code> (50k archived tags: <code>1 625 MB</code> RSS). Storage: <code>1</code> tag @ <code>1 s</code> &approx; <code>2.07 MB/day</code>; @ <code>100 ms</code> &approx; <code>20.7 MB/day</code>.",
+        req_note_wifi: "<strong>Wi-Fi warning (L2 <code>PROFINET RT</code>):</strong> For VirtualBox <em>Bridged</em> mode with DCP / <code>0x8892</code>, use a <strong>wired Ethernet NIC</strong> (or USB-Ethernet) — 802.11 Wi-Fi drivers strip/rewrite L2 frames. L3 protocols (HTTPS, S7comm, Modbus TCP, OPC UA) work over Wi-Fi normally.",
+        req_note_ssd: "<strong>Storage warning:</strong> Consumer <code>microSD</code> cards wear out quickly under continuous <code>100 ms</code> / <code>1 s</code> <code>TRB2</code> logging (<code>100</code> tags @ <code>100 ms</code> &approx; <code>2.07 GB/day</code>). Use <strong>NVMe / SATA SSD</strong> or <strong>industrial eMMC</strong> for <code>/var/lib/scada</code>.",
+        db_k0: "Supported OS (amd64)",
+          db_v0: "Debian 12+, Ubuntu 22.04+, Linux Mint 21+ (OpenSSL >= 3.0, xz)",
           db_k1: "Supported OS (arm64)",
           db_v1: "Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ (zstd)",
           db_k2: "Package Footprint",
@@ -2226,8 +2237,12 @@ docker compose up -d</pre>
           deb_2: "Установите через <code>apt</code> для автоматической установки зависимостей (<code>nginx</code>, <code>openssl</code>, <code>python3</code> и др.). Обновление поверх сохраняет <code>/var/lib/scada</code>.",
           deb_3: "Убедитесь, что службы <code>plclogic-rtx</code> и <code>nginx</code> активны, откройте <code>https://&lt;HOST-IP&gt;/</code> в браузере и завершите смену временного пароля.",
           cmd_deb: "Установка и проверка (amd64 / arm64)",
-          db_k0: "Поддержка ОС (amd64)",
-          db_v0: "Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ (xz)",
+          req_note_os: "<strong>Объём и ОС:</strong> пакет <code>.deb</code> — <code>3,09 МиБ</code> (<strong><code>12,5 МиБ</code> на диске</strong>, без JVM/Node.js/SQL). Требуется <code>OpenSSL &gt;= 3.0</code> (Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Armbian Bookworm+). Не поддерживаются: Debian 11 / Ubuntu 20.04 / Mint 20.x.",
+        req_note_trb: "<strong>Ресурсы и архив <code>TRB2</code> (<code>24 Б/точка</code>):</strong> <code>1–2</code> ядра / <code>1 ГБ RAM</code> (&le; 1k тегов) · <code>2–4</code> ядра / <code>2 ГБ RAM</code> (8k тегов: <code>558 МБ</code> RSS) · <code>4–8</code> ядер / <code>4 ГБ RAM</code> (50k архивных тегов: <code>1 625 МБ</code> RSS). Диск: <code>1</code> тег @ <code>1 с</code> &approx; <code>2,07 МБ/сут</code>; @ <code>100 мс</code> &approx; <code>20,7 МБ/сут</code>.",
+        req_note_wifi: "<strong>Предупреждение про Wi-Fi (L2 <code>PROFINET RT</code>):</strong> для режима <em>Bridged</em> в VirtualBox (DCP / <code>0x8892</code>) используйте <strong>проводной Ethernet NIC</strong> (или USB-Ethernet) — драйверы 802.11 режут L2-кадры. L3 (HTTPS, S7comm, Modbus TCP, OPC UA) работают по Wi-Fi штатно.",
+        req_note_ssd: "<strong>Предупреждение о <code>microSD</code>:</strong> бытовые карты памяти быстро изнашиваются при непрерывной записи <code>TRB2</code> с шагом <code>100 мс</code> / <code>1 с</code> (<code>100</code> тегов @ <code>100 мс</code> &approx; <code>2,07 ГБ/сут</code>). Используйте <strong>NVMe / SATA SSD</strong> или <strong>промышленную eMMC</strong> для <code>/var/lib/scada</code>.",
+        db_k0: "Поддержка ОС (amd64)",
+          db_v0: "Debian 12+, Ubuntu 22.04+, Linux Mint 21+ (OpenSSL >= 3.0, xz)",
           db_k1: "Поддержка ОС (arm64)",
           db_v1: "Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ (zstd)",
           db_k2: "Размер пакета",

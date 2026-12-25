@@ -44,6 +44,25 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - Unlimited internal `SoftBus (127.0.0.1:102)` and PLC logic blocks.
 - Free, non-expiring, no hardware key required. Intended for education and evaluation only — not for industrial production use (see [`EULA.md`](EULA.md)).
 
+## System requirements & hardware sizing
+
+**Software footprint:** native `.deb` is **`3.09 MiB`** (`amd64`) / **`3.20 MiB`** (`arm64`), **`12.5 MiB` installed** (`Installed-Size: 12 808 KiB`). Zero JVM, Node.js, .NET, or external SQL engine required.
+
+**Supported OS (Linux only, `OpenSSL >= 3.0`, `systemd`):** **Debian 12+**, **Ubuntu 22.04 LTS+**, **Linux Mint 21+**, **Armbian Bookworm+**, **Raspberry Pi OS Bookworm+ (64-bit)**. Not supported: Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `arm64` `.deb` uses `zstd` (`dpkg >= 1.21.18`).
+
+| Tier | Tags / Historian (`1 s`) | CPU / RAM | Storage (`/var/lib/scada`) |
+| :--- | :--- | :--- | :--- |
+| **Lab / Small SBC** | `≤ 1 000` tags (`≤ 100` archived) | `1–2` cores · `1 GB RAM` | `≥ 8–16 GB` SSD / eMMC |
+| **Medium Edge / Bench** | `1 000 – 10 000` tags (`≤ 1 000` archived, `≤ 16` ops) | `2–4` cores · `2 GB RAM` (`558 MB` RSS @ `8k`) | `≥ 64–128 GB` SSD / NVMe / eMMC |
+| **Plant Concentrator** | `10 000 – 50 000` tags (all archived, `≤ 64` ops, `32` OPC UA) | `4–8` cores · `4 GB RAM` (`1 625 MB` RSS @ `50k`) | NVMe SSD (size by retention) |
+| **High-Density Tags** | `50 000 – 250 000` tags (selective historian) | `8` cores · `4–8 GB RAM` (`1 838 MB` RSS @ `250k`) | NVMe SSD |
+
+**`TRB2` historian storage math (`24 bytes / sample`, uncompressed):** `1` tag @ `1 s` ≈ **`2.07 MB/day`** (`~62 MB/month`); `1` tag @ `100 ms` ≈ **`20.7 MB/day`** (`~622 MB/month`); `100` tags @ `1 s` ≈ `207 MB/day`; `1 000` tags @ `1 s` ≈ `2.07 GB/day`.
+
+> **Wired Ethernet NIC for L2 `PROFINET RT` (`0x8892` / DCP):** Do **not** bridge VirtualBox / VM over Wi-Fi — `802.11` drivers strip or rewrite Layer-2 MAC/EtherType frames, breaking DCP discovery and cyclic `0x8892` I/O. Use a wired Ethernet NIC (or USB-to-Ethernet adapter) in *Bridged* mode. L3 protocols (`HTTPS`, `S7comm :102`, `Modbus TCP :502`, `OPC UA :4840`) work normally over Wi-Fi.
+>
+> **Storage media (`microSD` vs `SSD / NVMe / industrial eMMC`):** Consumer `microSD` cards wear out quickly under continuous `100 ms` / `1 s` `TRB2` historian logging (e.g., `100` tags @ `100 ms` writes `~2.07 GB/day`). Use **NVMe / SATA SSD** or **industrial eMMC** for `/var/lib/scada`.
+
 ## Install (v2.3.2)
 
 Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
