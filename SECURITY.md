@@ -14,9 +14,9 @@
 
 Please report suspected vulnerabilities privately through GitHub Security Advisories in this repository (or open an issue without exploit details requesting a private contact channel). Do not disclose unpatched vulnerabilities publicly.
 
-## Release Security Audit Summary (`v2.3.1`, Linux `amd64` / `arm64`)
+## Release Security Audit Summary (`v2.3.2`, Linux `amd64` / `arm64`)
 
-Verified across the final `v2.3.1` `amd64` and `arm64` packages, Community Docker image (`Debian 12.15`), and live runtime before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
+Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged `libopen62541.so.1.5.11` and hardening flags in `v2.3.2`), Community Docker image (`Debian 12.15`), and live runtime before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
 
 ### Binary Hardening
 
@@ -34,8 +34,8 @@ Verified across the final `v2.3.1` `amd64` and `arm64` packages, Community Docke
 
 - `systemd` isolation: `Seccomp` filtering, `NoNewPrivs`, read-only system filesystem protection, and minimal runtime privileges.
 - External service ports limited to `HTTPS :443` (`HTTP :80` redirects with `301` to HTTPS) and `S7comm :102`. Optional `OPC UA :4840` is **closed by default** until explicitly enabled by the administrator.
-- **OPC UA security (`v2.3.1`):** `Basic256Sha256` (`Sign` / `SignAndEncrypt`), X.509 PKI trust-list management, role-based access control (RBAC), per-IP brute-force rate limiting, and `SFB 302` DMZ isolation (`MODE=1` RO telemetry / `MODE=2` RW mailbox). **HDA (`HistoryRead`)** is strictly read-only (`HistoryUpdate`/`HistoryDelete` disabled), disabled by default (`hda_enabled=false`), gated by `hda_min_role` RBAC, and logged with the `[OPCUA-HDA]` audit tag.
-- **Community zero-DRM posture (`v2.3.1`):** Displays read-only `HWID` with **Copy HWID** in `Help → EXO Licenses`; zero DRM, PKCS#11, Rutoken, or Ed25519 `.plclic` code runs, and `/var/lib/scada/licenses/` is never created.
+- **OPC UA security (`v2.3.2`):** `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, and `Aes256_Sha256_RsaPss` (`SignAndEncrypt`), X.509 PKI trust-list management, role-based access control (RBAC), per-IP brute-force rate limiting, and `SFB 302` DMZ isolation (`MODE=1` RO telemetry / `MODE=2` RW mailbox). **HDA (`HistoryRead`)** is strictly read-only (`HistoryUpdate`/`HistoryDelete` disabled), disabled by default (`hda_enabled=false`), gated by `hda_min_role` RBAC, and logged with the `[OPCUA-HDA]` audit tag.
+- **Community zero-DRM posture (`v2.3.2`):** Displays read-only `HWID` with **Copy HWID** in `Help → EXO Licenses`; zero DRM, PKCS#11, Rutoken, or Ed25519 `.plclic` code runs, and `/var/lib/scada/licenses/` is never created.
 
 ### TLS, HTTP Headers, and Access Control
 
@@ -51,7 +51,7 @@ Verified across the final `v2.3.1` `amd64` and `arm64` packages, Community Docke
 | :--- | :--- | :--- |
 | **OWASP ZAP Baseline** (`https://127.0.0.1/`) | `0 High`, `0` new critical/high, `62 PASS` | Baseline verified on `v2.3.x`; `4 Medium` findings relate to inline SVG HMI bindings required by the operator canvas. |
 | **Trivy** (standalone packages & config) | `0 CVE`, `0 secrets`, `0` web server misconfigs | Shipped packages contain no bundled JS frameworks or third-party package manifests; system libraries follow standard Debian/Ubuntu OS updates. |
-| **Trivy `v0.77.0`** (Community Docker, `Debian 12.15`) | `0` fixable `CRITICAL/HIGH` CVEs, `0` secrets | Verified against the final `v2.3.1` Docker OCI archive. |
+| **Trivy `v0.77.0`** (Community Docker, `Debian 12.15`) | `0` fixable `CRITICAL/HIGH` CVEs, `0` secrets | Baseline verified against the `v2.3.1` Docker OCI archive (`Debian 12.15`). |
 
 ### Release Integrity
 

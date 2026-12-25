@@ -2,18 +2,18 @@
 
 **Copyright (c) 2018-2026 PLCLogic Project**
 
-Community Edition `v2.3.1` runs on Linux (`amd64` / `arm64`) with no dongle or license key required. Web Studio and HMI open in any modern browser over `HTTPS :443`, `SIMATIC STEP 7 v5.x` connects over `TCP :102`, and the built-in **OPC UA Server** (`opc.tcp://:4840`, disabled by default until enabled by the administrator) exposes `SFB 302` DMZ buffers with `Basic256Sha256` X.509 PKI and RBAC. It includes unlimited internal `OB/FC/FB/DB/SFB/SFC` blocks, a `64 B` combined external I/O limit (across `PROFINET RT`, `Modbus TCP`, `S7 Partner`, `OPC UA SFB 302`, and external `.SCP` SCADA tags), and a built-in `SFB 58 (TCONT_CP)` closed-loop PID demo.
+Community Edition `v2.3.2` runs on Linux (`amd64` / `arm64`) with no dongle or license key required. Web Studio and HMI open in any modern browser over `HTTPS :443`, `SIMATIC STEP 7 v5.x` connects over `TCP :102`, and the built-in **OPC UA Server** (`opc.tcp://:4840`, disabled by default until enabled by the administrator) exposes `SFB 302` DMZ buffers with `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, and `Aes256_Sha256_RsaPss` X.509 PKI and RBAC. It includes unlimited internal `OB/FC/FB/DB/SFB/SFC` blocks, a `64 B` combined external I/O limit (across `PROFINET RT`, `Modbus TCP`, `S7 Partner`, `OPC UA SFB 302`, and external `.SCP` SCADA tags), and a built-in `SFB 58 (TCONT_CP)` closed-loop PID demo.
 
-> **Intended Use Notice / Назначение релиза:** Community Edition `v2.3.1` is intended strictly for education and product evaluation and is **not intended for field deployment or industrial production use**. The authors assume no liability for any damage or consequences resulting from improper or unintended use. See [`EULA.md`](EULA.md). / Редакция Community Edition `v2.3.1` предназначена сугубо для обучения и ознакомления с продуктом и **не предназначена для полевого и промышленного использования**. Авторы не несут ответственности за любой ущерб и последствия неправильного или нецелевого применения. См. [`EULA.md`](EULA.md).
+> **Intended Use Notice / Назначение релиза:** Community Edition `v2.3.2` is intended strictly for education and product evaluation and is **not intended for field deployment or industrial production use**. The authors assume no liability for any damage or consequences resulting from improper or unintended use. See [`EULA.md`](EULA.md). / Редакция Community Edition `v2.3.2` предназначена сугубо для обучения и ознакомления с продуктом и **не предназначена для полевого и промышленного использования**. Авторы не несут ответственности за любой ущерб и последствия неправильного или нецелевого применения. См. [`EULA.md`](EULA.md).
 
-### Verified Release Artifacts (v2.3.1)
+### Verified Release Artifacts (v2.3.2)
 
 | Artifact | Size | Compression / Target | SHA-256 |
 | --- | --- | --- | --- |
-| `plclogic-community_2.3.1_amd64.deb` | `3 197 192 B` (`3.05 MiB`) | `xz` · Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ | `64dea4ff633f7c1d8b3cd7ffaa0eb6199939523aa4335a420c4d24666db6b88b` |
-| `plclogic-community_2.3.1_arm64.deb` | `3 307 868 B` (`3.15 MiB`) | `zstd` (`dpkg >= 1.21.18`) · Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ | `c7c6d9fd3bacac9a4ad0f8f33d31c27561dcf0ae5fdb57fb0fb2d5d7436589e` |
-| `PLCLogic_Community_v2.3.1_x86_64.ova` | `264 611 840 B` (`252.35 MiB`) | VirtualBox `x86_64` (`2 vCPU / 2 GB RAM`) | `d31c062ed8412c6891240e3d1537a8806cca7b7d8093daed28282ce9672b9968` |
-| `plclogic-lcrtx-community-docker-2.3.1.tar.gz` | `62 040 879 B` (`59.17 MiB`) | Docker OCI (`linux/amd64`) | `cd5785d3fa8ecc8f1948eae87bab14df741d7a0ef17ceea7ac57fe300e979439` |
+| `plclogic-community_2.3.2_amd64.deb` | `3 242 960 B` (`3.09 MiB`) | `xz` · Debian 11/12, Ubuntu 22.04+, Linux Mint 21+ | `52e16ac579d7c48270826a206f147dfdbfbcbd5368c5a8844a74dae048b87cb7` |
+| `plclogic-community_2.3.2_arm64.deb` | `3 353 906 B` (`3.20 MiB`) | `zstd` (`dpkg >= 1.21.18`) · Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ | `6d75b204517e8e81b96883bc6dfcea3022bf8f499f607be142e8b322633d300d` |
+| `PLCLogic_Community_v2.3.2_x86_64.ova` | `263 864 320 B` (`251.64 MiB`) | VirtualBox `x86_64` (`2 vCPU / 2 GB RAM`) | `2d906e457bbb6766f013220dd8146147595bfdbfe3cc7c93615a0e5b61e3459b` |
+| `plclogic-lcrtx-community-docker-2.3.2.tar.gz` | `62 117 812 B` (`59.24 MiB`) | Docker OCI (`linux/amd64`) | `08846e3838436bdc5ff611e28cfbcfde3abef049d03b4f3daca83790965679bf` |
 | `PLCLogic_LCRTX_Lib.zip` | `119 727 B` (`0.11 MiB`) | STEP 7 v5.x System Library (`SFB 300/301/302`, PID) | `ed24291741e6cb09951fb2396bd8046b7001029f3b99ab111b1393a6f5f3a2b8` |
 
 Verify all downloaded files before installation:
@@ -26,22 +26,22 @@ sha256sum -c SHA256SUMS.txt
 
 ## 1. Quick Start Guide (English — First Steps)
 
-### 1.1 Native Linux `.deb` Package (`amd64` / `arm64`, ~`3.0 MiB`) — Recommended
+### 1.1 Native Linux `.deb` Package (`amd64` / `arm64`, ~`3.1 MiB`) — Recommended
 
-The native `.deb` package installs the complete `LC-RTX` SoftPLC runtime, `VectorWorX32` HTML5 Web SCADA UI, sample archives, and `systemd` / `nginx` configuration in **`~3.0 MiB`** with no container overhead.
+The native `.deb` package installs the complete `LC-RTX` SoftPLC runtime, `VectorWorX32` HTML5 Web SCADA UI, sample archives, and `systemd` / `nginx` configuration in **`~3.1 MiB`** with no container overhead.
 
 - **Linux-Only Runtime:** PLCLogic runtime runs strictly on Linux (`amd64` or `arm64`). There is no Windows runtime port — open Web Studio / HMI from any desktop browser over `HTTPS :443` and connect `SIMATIC STEP 7 v5.x` over `TCP :102`.
 - **Dependencies (auto-resolved by `apt`):** `openssl (>= 3.0)`, `nginx`, `systemd`, `iproute2`, `libusb-1.0-0`, `libssl3t64 | libssl3`, `libstdc++6`, `python3`.
-- **Compression Note:** `plclogic-community_2.3.1_amd64.deb` uses `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.1_arm64.deb` uses **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
+- **Compression Note:** `plclogic-community_2.3.2_amd64.deb` uses `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.2_arm64.deb` uses **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
 
 #### Step 1 — Install the Package
 On `x86_64` (`amd64`):
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.1_amd64.deb
+sudo apt update && sudo apt install ./plclogic-community_2.3.2_amd64.deb
 ```
 On `ARM64` (`arm64`, e.g., Raspberry Pi / RK3588 SBC running Debian 12+ / Armbian Bookworm+):
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.1_arm64.deb
+sudo apt update && sudo apt install ./plclogic-community_2.3.2_arm64.deb
 ```
 
 > **Upgrading an existing `.deb` installation:** Running the same `apt install` command (or `sudo dpkg -i`) performs a **non-destructive in-place upgrade** — `/var/lib/scada`, your projects, HMI screens, user accounts, and Device Root CA certificate are preserved.
@@ -72,7 +72,7 @@ sudo apt purge plclogic-community
 
 #### Step 1 — Import the Appliance
 1. Open **Oracle VM VirtualBox** and choose **File → Import Appliance…**.
-2. Select `PLCLogic_Community_v2.3.1_x86_64.ova`.
+2. Select `PLCLogic_Community_v2.3.2_x86_64.ova`.
 3. Confirm the imported hardware profile:
    - **Guest OS:** `Debian (64-bit)`
    - **CPU / RAM:** `2 vCPU` / `2048 MB RAM`
@@ -123,7 +123,7 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
 
 1. Load the released Docker image archive:
    ```bash
-   docker load -i plclogic-lcrtx-community-docker-2.3.1.tar.gz
+   docker load -i plclogic-lcrtx-community-docker-2.3.2.tar.gz
    ```
 2. Run the non-privileged container with a persistent volume for `/var/lib/scada` (projects, MC7 blocks, users, and Device Root CA):
    ```bash
@@ -138,7 +138,7 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
      -e LCRTX_HTTP_BIND=0.0.0.0 \
      -e LCRTX_S7_BIND=0.0.0.0 \
      -v scada_data:/var/lib/scada \
-     ghcr.io/plclogic/lcrtx-community:2.3.1
+     ghcr.io/plclogic/lcrtx-community:2.3.2
    ```
    *(Alternatively, deploy via `docker compose up -d` using `docker-compose.yml` from the repository root.)*
 3. Open **`https://localhost/`** (Web Studio) or **`https://localhost/lcrtx.html`** (LC-RTX Panel): `admin` and the generated temporary password are **prefilled automatically** on first boot; click **Sign In** and set your own password.
@@ -146,9 +146,9 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
 
 ---
 
-### 1.4 Ports & Supported Protocols (v2.3.1)
+### 1.4 Ports & Supported Protocols (v2.3.2)
 
-| Feature / Protocol | Specification in Community v2.3.1 |
+| Feature / Protocol | Specification in Community v2.3.2 |
 | --- | --- |
 | **Web Studio / LC-RTX Panel** | `443/tcp` (HTTPS reverse proxy to gateway; `/api/tls/ca.crt` for Device Root CA) |
 | **S7comm / SIMATIC STEP 7** | `102/tcp` (ISO-on-TCP: `Slot 1` IE General, `Slot 2` WinLC RTX, `Slot 125` Stationmanager; `SFB 14/15` S7 Partner GET/PUT) |
@@ -166,7 +166,7 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
 | Symptom | Cause & Resolution |
 | --- | --- |
 | **`.deb` install fails with `unknown compression for member 'control.tar.zst'`** | The `arm64.deb` package uses `zstd` compression. Install on **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+** (`dpkg >= 1.21.18`), or upgrade `dpkg`. |
-| **`dpkg -i` reports missing dependencies (`nginx`, `python3`, etc.)** | Use `sudo apt install ./plclogic-community_2.3.1_<arch>.deb` (preferred) or run `sudo apt -f install` after `dpkg -i`. |
+| **`dpkg -i` reports missing dependencies (`nginx`, `python3`, etc.)** | Use `sudo apt install ./plclogic-community_2.3.2_<arch>.deb` (preferred) or run `sudo apt -f install` after `dpkg -i`. |
 | **`Login incorrect` on TTY1 with `admin`** | `admin` is only for HTTPS Web Studio. Local `.ova` Linux TTY1 credentials are **`plclogic` / `plclogic`**. |
 | **`.ova` banner shows `10.0.2.15`** | VirtualBox Adapter 1 is still in `NAT` mode. Switch **Adapter 1 → Bridged Adapter** and run `sudo reboot` in the console. |
 | **First-boot autofill no longer appears** | Expected after changing the temporary password once (`/var/lib/scada/.initial_admin_password` is permanently deleted). Sign in with your new password. |
@@ -184,16 +184,16 @@ Start the virtual machine. Within 60 seconds, the **TTY1 console banner** prints
 
 - **Рантайм только под Linux:** среда выполнения `PLCLogic` выпускается **строго под Linux (`amd64` и `arm64`)** — порта рантайма под Windows нет. Веб-студия и HMI работают из любого современного браузера по `HTTPS :443`, а `SIMATIC STEP 7 v5.x` подключается по `TCP :102`.
 - **Зависимости (автоматически разрешаются через `apt`):** `openssl (>= 3.0)`, `nginx`, `systemd`, `iproute2`, `libusb-1.0-0`, `libssl3t64 | libssl3`, `libstdc++6`, `python3`.
-- **Сжатие пакетов:** `plclogic-community_2.3.1_amd64.deb` использует `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.1_arm64.deb` использует **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
+- **Сжатие пакетов:** `plclogic-community_2.3.2_amd64.deb` использует `xz` (Debian 11/12, Ubuntu 22.04+, Linux Mint 21+). `plclogic-community_2.3.2_arm64.deb` использует **`zstd`** (`dpkg >= 1.21.18`: **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+**).
 
 #### Шаг 1 — Установка пакета
 Для `x86_64` (`amd64`):
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.1_amd64.deb
+sudo apt update && sudo apt install ./plclogic-community_2.3.2_amd64.deb
 ```
 Для `ARM64` (`arm64`, например Raspberry Pi / RK3588 с Debian 12+ / Armbian Bookworm+):
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.1_arm64.deb
+sudo apt update && sudo apt install ./plclogic-community_2.3.2_arm64.deb
 ```
 
 > **Обновление существующей установки `.deb`:** повторный запуск `apt install` (или `sudo dpkg -i`) выполняет **безопасное обновление поверх** — каталог `/var/lib/scada`, проекты, мнемосхемы, учётные записи и корневой сертификат Device Root CA сохраняются.
@@ -224,7 +224,7 @@ sudo apt purge plclogic-community
 
 #### Шаг 1 — Импорт образа виртуальной машины
 1. Откройте **Oracle VM VirtualBox** и выберите **Файл → Импорт конфигураций…** (*File → Import Appliance…*).
-2. Укажите файл `PLCLogic_Community_v2.3.1_x86_64.ova`.
+2. Укажите файл `PLCLogic_Community_v2.3.2_x86_64.ova`.
 3. Проверьте параметры импортируемой ВМ:
    - **Гостевая ОС:** `Debian (64-bit)`
    - **CPU / ОЗУ:** `2 vCPU` / `2048 MB RAM`
@@ -275,7 +275,7 @@ sudo apt purge plclogic-community
 
 1. Загрузите релизный архив Docker-образа:
    ```bash
-   docker load -i plclogic-lcrtx-community-docker-2.3.1.tar.gz
+   docker load -i plclogic-lcrtx-community-docker-2.3.2.tar.gz
    ```
 2. Запустите непривилегированный контейнер с постоянным томом для `/var/lib/scada` (проекты, блоки MC7, пользователи и Device Root CA):
    ```bash
@@ -290,7 +290,7 @@ sudo apt purge plclogic-community
      -e LCRTX_HTTP_BIND=0.0.0.0 \
      -e LCRTX_S7_BIND=0.0.0.0 \
      -v scada_data:/var/lib/scada \
-     ghcr.io/plclogic/lcrtx-community:2.3.1
+     ghcr.io/plclogic/lcrtx-community:2.3.2
    ```
    *(Либо используйте `docker compose up -d` с файлом `docker-compose.yml` из корня репозитория.)*
 3. Откройте **`https://localhost/`** (Web Studio) или **`https://localhost/lcrtx.html`** (панель LC-RTX): логин `admin` и одноразовый пароль **подставятся автоматически** — нажмите **«Войти»** и задайте свой постоянный пароль.
@@ -298,9 +298,9 @@ sudo apt purge plclogic-community
 
 ---
 
-### 2.4 Порты и поддерживаемые протоколы (v2.3.1)
+### 2.4 Порты и поддерживаемые протоколы (v2.3.2)
 
-| Параметр / Протокол | Характеристика в Community v2.3.1 |
+| Параметр / Протокол | Характеристика в Community v2.3.2 |
 | --- | --- |
 | **Web Studio / Панель LC-RTX** | `443/tcp` (HTTPS-прокси на шлюз; `/api/tls/ca.crt` для загрузки Device Root CA) |
 | **S7comm / SIMATIC STEP 7** | `102/tcp` (ISO-on-TCP: `Slot 1` IE General, `Slot 2` WinLC RTX, `Slot 125` Stationmanager; `SFB 14/15` S7 Partner GET/PUT) |
@@ -318,7 +318,7 @@ sudo apt purge plclogic-community
 | Симптом | Причина и решение |
 | --- | --- |
 | **Ошибка установки `.deb`: `unknown compression for member 'control.tar.zst'`** | Пакет `arm64.deb` сжат алгоритмом `zstd`. Устанавливайте на **Debian 12+ / Ubuntu 22.04+ / Armbian Bookworm+** (`dpkg >= 1.21.18`) или обновите `dpkg`. |
-| **`dpkg -i` сообщает о недостающих зависимостях (`nginx`, `python3` и т. д.)** | Используйте `sudo apt install ./plclogic-community_2.3.1_<arch>.deb` (рекомендуется) либо выполните `sudo apt -f install` после `dpkg -i`. |
+| **`dpkg -i` сообщает о недостающих зависимостях (`nginx`, `python3` и т. д.)** | Используйте `sudo apt install ./plclogic-community_2.3.2_<arch>.deb` (рекомендуется) либо выполните `sudo apt -f install` после `dpkg -i`. |
 | **`Login incorrect` в консоли TTY1 при вводе `admin`** | Учётная запись `admin` предназначена только для HTTPS Web Studio. Логин и пароль локальной консоли Linux TTY1 в `.ova`: **`plclogic` / `plclogic`**. |
 | **На баннере `.ova` указан IP `10.0.2.15`** | Адаптер 1 в VirtualBox работает в режиме `NAT`. Переключите **Адаптер 1 → Сетевой мост** (*Bridged Adapter*) и выполните в консоли `sudo reboot`. |
 | **Автоподстановка пароля больше не появляется** | Штатное поведение после первой смены временного пароля (файл `/var/lib/scada/.initial_admin_password` безвозвратно удалён). Входите со своим новым паролем. |

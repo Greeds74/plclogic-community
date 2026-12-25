@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3.1</title>
+<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3.2</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -866,9 +866,9 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PL</div>
     <span class="brand-title">PLCLogic LC‑RTX‑H &amp; VectorWorX32</span>
-    <span class="ver-badge" id="ver-badge">v2.3.1</span>
+    <span class="ver-badge" id="ver-badge">v2.3.2</span>
     <select class="ver-select" id="ver-select" aria-label="Manual version">
-      <option value="2.3.1" selected>v2.3.1 (Current)</option>
+      <option value="2.3.2" selected>v2.3.2 (Current)</option>
     </select>
   </div>
 
@@ -943,7 +943,7 @@
         </h1>
         <div class="ph-meta">
           <span><span class="lang-ru">Ветка документации:</span><span class="lang-en">Documentation branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3.1</b></span>
+          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3.2</b></span>
           <span><span class="lang-ru">Правообладатель:</span><span class="lang-en">Copyright:</span> <b>PLCLogic project</b></span>
         </div>
       </div>
@@ -981,7 +981,7 @@
         </p>
         <div class="meta-row">
           <span><span class="lang-ru">Ветка:</span><span class="lang-en">Branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3.1</b></span>
+          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3.2</b></span>
           <span><span class="lang-ru">Языки:</span><span class="lang-en">Languages:</span> <b>RU / EN</b></span>
           <span><span class="lang-ru">Охват:</span><span class="lang-en">Scope:</span> <span class="lang-ru">Community и коммерческие уровни EXO (единый функционал)</span><span class="lang-en">Community &amp; commercial EXO tiers (identical feature set)</span></span>
         </div>
@@ -1298,7 +1298,8 @@
             </table>
           </div>
           <div class="note-box">
-            <b>О ёмкости каналов (<code>v2.3</code>).</b> Лицензионный потолок по всем тарифам — до <code>128 IP</code> узлов на экземпляр. В текущей сборке <code>v2.3.1</code> отдельные пулы имеют собственные лимиты (например, <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Выравнивание всех полевых каналов до единого потолка <code>128</code> запланировано в ветке <code>v2.3.2</code>.
+            <!-- [2026-12-24 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-173: Update channel capacity and VectorDriver pagination notes for v2.3.2 -->
+            <b>О ёмкости каналов и больших проектах (<code>v2.3.2</code>).</b> Единый потолок по всем полевым каналам поднят до <code>128 IP</code> узлов (<code>S7 Reactor</code>, <code>S7 Server</code>, <code>Passive Peers</code>, <code>Modbus TCP Nx/POSIX</code>, <code>Modbus SFB Jobs</code>, <code>PROFINET RT</code>). Лимит слотов <code>SFB 302 «OPC_MAP»</code> остаётся строго <code>64</code>. В <code>VectorDriver (F7)</code> добавлена пагинация (<code>50 / 100 / 200</code> строк, по умолчанию <code>100</code>), фильтрация в памяти, закреплённая шапка таблиц и подписка WebSocket только на видимую страницу (<code>≤ 200</code> тегов, <code>&lt; 4 KiB</code>), что устраняет тормоза и обрывы связи на проектах <code>8 000+</code> тегов.
           </div>
         </div>
 
@@ -1318,7 +1319,8 @@
             </table>
           </div>
           <div class="note-box">
-            <b>Note on channel capacity (<code>v2.3</code>).</b> The global license ceiling is up to <code>128 IP</code> nodes per instance. In <code>v2.3.1</code>, individual internal pools carry separate caps (e.g., <code>Modbus TCP</code>: <code>16</code>, <code>S7 Partner</code>: <code>16</code>, <code>S7 Reactor</code>: <code>64</code>, <code>PROFINET RT</code>: <code>128</code>). Unifying all southbound field channels to <code>128</code> is scheduled for <code>v2.3.2</code>.
+            <!-- [2026-12-24 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-173: Update channel capacity and VectorDriver pagination notes for v2.3.2 -->
+            <b>Channel capacity &amp; large projects (<code>v2.3.2</code>).</b> All primary field channels are unified to a <code>128 IP</code> node ceiling (<code>S7 Reactor</code>, <code>S7 Server</code>, <code>Passive Peers</code>, <code>Modbus TCP Nx/POSIX</code>, <code>Modbus SFB Jobs</code>, <code>PROFINET RT</code>). The <code>SFB 302 “OPC_MAP”</code> limit remains fixed at <code>64</code> slots. <code>VectorDriver (F7)</code> adds pagination (<code>50 / 100 / 200</code> rows, default <code>100</code>), in‑memory filtering, sticky table headers, and visible‑page‑only WebSocket subscriptions (<code>≤ 200</code> tags, <code>&lt; 4 KiB</code>) for responsive operation on <code>8,000+</code>‑tag projects.
           </div>
         </div>
       </section>
@@ -1339,7 +1341,7 @@
             <b>Важно:</b> среда SIMATIC STEP 7 v5.x не позволяет компилировать системные функциональные блоки (<code>SFB</code>) из текстовых исходников <code>.AWL</code>. Блоки <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code> и регуляторы <code>PID Control</code> добавляются в проект строго копированием из официальной библиотеки <code>PLCLogic_LCRTX_Lib.zip</code> (публикуется в релизах GitHub, на <code>plclogic.ru</code> и встраивается в локальный интерфейс <code>LC‑RTX</code> начиная с <code>v2.3.2</code>).
           </div>
           <ol class="eng-list">
-            <li>Скачайте архив системной библиотеки <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> (GitHub Releases).</li>
+            <li>Скачайте архив системной библиотеки <code>PLCLogic_LCRTX_Lib.zip</code> (GitHub Releases).</li>
             <li>В <code>SIMATIC Manager</code> выполните <code>File → Retrieve...</code> и распакуйте библиотеку в каталог <code>Libraries</code> среды STEP 7.</li>
             <li>Откройте библиотеку <code>PLCLogic_LCRTX_Lib</code> (<code>File → Open → Libraries</code>) и скопируйте нужные системные блоки из папки <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) или <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) в папку <code>Blocks</code> своего проекта.</li>
             <li>Вызовите скопированный блок в <code>OB1</code> или <code>OB35</code> с отдельным блоком данных экземпляра (например, <code>CALL SFB 300, DB300</code> или <code>CALL SFB 302, DB302</code>) — STEP 7 автоматически создаст instance‑DB точного бинарного размера (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
@@ -1382,7 +1384,7 @@
             <b>Important:</b> SIMATIC STEP 7 v5.x does not allow compiling System Function Blocks (<code>SFB</code>) from <code>.AWL</code> text sources. Blocks <code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>, and the <code>PID Control</code> suite are added strictly by copying them from the official library archive <code>PLCLogic_LCRTX_Lib.zip</code> (published on GitHub Releases, <code>plclogic.ru</code>, and bundled offline inside <code>LC‑RTX</code> starting in <code>v2.3.2</code>).
           </div>
           <ol class="eng-list">
-            <li>Download the <a href="https://github.com/Greeds74/plclogic-community/releases/download/v2.3.1/PLCLogic_LCRTX_Lib.zip"><code>PLCLogic_LCRTX_Lib.zip</code></a> system library archive (GitHub Releases).</li>
+            <li>Download the <code>PLCLogic_LCRTX_Lib.zip</code> system library archive (GitHub Releases).</li>
             <li>In <code>SIMATIC Manager</code>, select <code>File → Retrieve...</code> and extract the library into STEP 7 <code>Libraries</code>.</li>
             <li>Open the <code>PLCLogic_LCRTX_Lib</code> library (<code>File → Open → Libraries</code>) and copy the required blocks from <code>LCRTX_comm</code> (<code>SFB 300</code>, <code>SFB 301</code>, <code>SFB 302</code>) or <code>PID Control</code> (<code>SFB 41..43</code>, <code>SFB 58..59</code>, <code>SFB 200..207</code>) into your project's <code>Blocks</code> folder.</li>
             <li>Call the block in <code>OB1</code> or <code>OB35</code> with a dedicated Instance DB (for example, <code>CALL SFB 300, DB300</code> or <code>CALL SFB 302, DB302</code>) — STEP 7 automatically creates the Instance DB with the exact binary size (<code>48 B</code>, <code>50 B</code>, <code>22 B</code>).</li>
@@ -1582,7 +1584,11 @@
           <h3>7.1. Модель безопасности и периметр</h3>
           <ul class="eng-list">
             <li><b>Строгий периметр (Coupling DB DMZ).</b> В пространстве имён <code>ns=2</code> (<code>urn:plclogic:lcrtx:opcua:dmz</code>) видны только переменные <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code>, смонтированные через <code>SFB 302</code> (максимум <code>64</code> слота по <code>16 КБ</code>).</li>
-            <li><b>Шифрование и вход.</b> Политика <code>Basic256Sha256 (SignAndEncrypt)</code>, анонимный доступ отключён (<code>Anonymous OFF</code>). Используются те же учётные записи, что и в SCADA RBAC.</li>
+            <!-- [2026-12-24 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-173: Document AES-128/256 policies, 2D arrays, EU/EURange, and ISA-101 pack -->
+            <li><b>Шифрование и вход.</b> Политики <code>Basic256Sha256</code>, <code>Aes128_Sha256_RsaOaep</code> и <code>Aes256_Sha256_RsaPss</code> (строго <code>SignAndEncrypt</code>), анонимный доступ отключён (<code>Anonymous OFF</code>). Используются те же учётные записи, что и в SCADA RBAC.</li>
+            <li><b>2D‑массивы и инженерные метаданные (<code>v2.3.2</code>).</b> В именах полей <code>ns=2</code> сохраняются запятые индексов (например, <code>ARR1[11,21]</code>). Из проекта <code>.SCP</code> автоматически пробрасываются <code>Description</code>, <code>EngineeringUnits</code> (коды UNECE Rec. 20, иначе <code>-1</code> с текстовым именем) и <code>EURange</code> (для числовых тегов при <code>min &lt; max</code>) без разрыва активных подписок при обновлении <code>.SCP</code>.</li>
+            <!-- [2026-12-25 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-174: Update ISA-101 preset count 12 -> 20 -->
+            <li><b>Графика ISA‑101 2.5D/3D и офлайн‑справка (<code>v2.3.2</code>).</b> В <code>Object Library</code> добавлена категория <code>ISA‑101</code> (20 тактильных 2.5D/3D‑пресетов без зашитых тегов) и компактный мини‑спарклайн (от <code>80×28</code> px при отключённых тулбаре и легенде). Справка доступна локально по адресу <code>/help.html?lang=ru|en</code> из меню <code>Help</code>, <code>VectorDriver (F7)</code> и панели <code>/lcrtx</code>.</li>
             <li><b>Права доступа.</b> Роли <code>L0 Viewer</code> / <code>L1 Operator</code> — только чтение и подписка (при попытке записи возвращается <code>BadUserAccessDenied</code>); роли <code>L2 Engineer</code> / <code>L3 Admin</code> — чтение и запись в блоки с <code>MODE = 2 (RW)</code>.</li>
             <li><b>Доверие сертификатам (TOFU).</b> Новый клиентский сертификат попадает в список ожидания (<code>Rejected</code>). Администратор переводит его в <code>Trusted</code> кнопкой <b>Trust</b> прямо в панели OPC UA.</li>
             <li><b>Честные статусы качества.</b> <code>Good</code> — только при работе ПЛК в <code>RUN</code> и <code>EN_MAP = TRUE</code>; <code>BadWaitingForInitialData</code> — до первого снимка; <code>BadOutOfService</code> — в <code>STOP</code> или при снятом <code>EN_MAP</code>; <code>BadNotWritable</code> — запись в блок <code>MODE = 1 (RO)</code>; <code>BadOutOfRange</code> — <code>NaN/Inf</code> или выход за границы DB.</li>
@@ -1623,7 +1629,11 @@
           <h3>7.1. Security Model &amp; Perimeter</h3>
           <ul class="eng-list">
             <li><b>Strict perimeter (Coupling DB DMZ).</b> Namespace <code>ns=2</code> (<code>urn:plclogic:lcrtx:opcua:dmz</code>) exposes exclusively variables <code>ns=2;s=DB&lt;N&gt;.&lt;Field&gt;</code> mounted via <code>SFB 302</code> (up to <code>64</code> slots × <code>16 KB</code>).</li>
-            <li><b>Encryption &amp; login.</b> Security policy <code>Basic256Sha256 (SignAndEncrypt)</code> with <code>Anonymous OFF</code>. Authenticates against the SCADA RBAC user database.</li>
+            <!-- [2026-12-24 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-173: Document AES-128/256 policies, 2D arrays, EU/EURange, and ISA-101 pack -->
+            <li><b>Encryption &amp; login.</b> Security policies <code>Basic256Sha256</code>, <code>Aes128_Sha256_RsaOaep</code>, and <code>Aes256_Sha256_RsaPss</code> (all <code>SignAndEncrypt</code>) with <code>Anonymous OFF</code>. Authenticates against the SCADA RBAC user database.</li>
+            <li><b>2D arrays &amp; engineering metadata (<code>v2.3.2</code>).</b> Multi‑dimensional array indices preserve commas in <code>ns=2</code> node IDs (e.g., <code>ARR1[11,21]</code>). Matching <code>.SCP</code> tags populate <code>Description</code>, <code>EngineeringUnits</code> (UNECE Rec. 20 codes with <code>-1</code> text fallback), and <code>EURange</code> (numeric tags with <code>min &lt; max</code>); reloading <code>.SCP</code> updates metadata in place without dropping active subscriptions.</li>
+            <!-- [2026-12-25 | Branch: Edge SCADA / ThreadX_SCADA] ARCH-174: Update ISA-101 preset count 12 -> 20 -->
+            <li><b>ISA‑101 2.5D/3D library &amp; offline manual (<code>v2.3.2</code>).</b> <code>Object Library</code> includes the <code>ISA‑101</code> category (20 tag‑free 2.5D/3D presets) and a compact mini‑sparkline (down to <code>80×28</code> px when toolbar and legend are disabled). This manual is served offline at <code>/help.html?lang=ru|en</code> from the <code>Help</code> menu, <code>VectorDriver (F7)</code>, and <code>/lcrtx</code>.</li>
             <li><b>Access rights.</b> <code>L0 Viewer</code> / <code>L1 Operator</code> have read &amp; subscribe access only (writes return <code>BadUserAccessDenied</code>); <code>L2 Engineer</code> / <code>L3 Admin</code> can also write to blocks mounted with <code>MODE = 2 (RW)</code>.</li>
             <li><b>Certificate trust (TOFU).</b> New client certificates land in the <code>Rejected</code> bucket. An administrator approves them with the <b>Trust</b> button directly inside the panel.</li>
             <li><b>Honest StatusCodes.</b> <code>Good</code> only when the PLC is in <code>RUN</code> with <code>EN_MAP = TRUE</code>; <code>BadWaitingForInitialData</code> before the first scan snapshot; <code>BadOutOfService</code> in <code>STOP</code> or when <code>EN_MAP = FALSE</code>; <code>BadNotWritable</code> on <code>MODE = 1 (RO)</code> writes; <code>BadOutOfRange</code> on <code>NaN/Inf</code> or out‑of‑bounds offsets.</li>
@@ -1853,7 +1863,7 @@ df -h /var/lib/scada</pre>
       </section>
 
       <footer class="doc-footer">
-        <span>PLCLogic LC‑RTX‑H &amp; VectorWorX32 · <span class="lang-ru">Ветка документации</span><span class="lang-en">Documentation branch</span> <b>v2.3</b> (<span class="js-ver">2.3.1</span>)</span>
+        <span>PLCLogic LC‑RTX‑H &amp; VectorWorX32 · <span class="lang-ru">Ветка документации</span><span class="lang-en">Documentation branch</span> <b>v2.3</b> (<span class="js-ver">2.3.2</span>)</span>
         <span>© 2018–2026 PLCLogic project</span>
       </footer>
     </div>
@@ -1869,10 +1879,10 @@ df -h /var/lib/scada</pre>
   var STUDIO_LANG_KEY = 'vectorworx_lang';
   var THEME_KEY = 'plclogic_help_theme';
 
-  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3.1')
+  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3.2')
   var liveVer = (typeof window.LCRTX_RELEASE_VER === 'string' && window.LCRTX_RELEASE_VER.trim())
     ? window.LCRTX_RELEASE_VER.trim()
-    : '2.3.1';
+    : '2.3.2';
   var verBadge = document.getElementById('ver-badge');
   if (verBadge) verBadge.textContent = 'v' + liveVer;
   var verNodes = document.querySelectorAll('.js-ver');

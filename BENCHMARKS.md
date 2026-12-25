@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.1)
+# Performance Benchmarks (v2.3.2)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.1`) against real hardware PLCs over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.2`, baseline measurements from `v2.3.1` testbed) over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -68,9 +68,9 @@ Measured with continuous `1 s` logging enabled for every active tag alongside li
 
 **Caveat:** Initial background storage initialization runs asynchronously and does not affect polling cycle time, memory stability (`1 625 MB` flat across all steps), or REST responsiveness.
 
-## Test 5 — Built-in OPC UA Server (`DA` & `HDA`, `Basic256Sha256`, `SFB 302`)
+## Test 5 — Built-in OPC UA Server (`DA` & `HDA`, `Basic256Sha256` / `Aes128_Sha256_RsaOaep` / `Aes256_Sha256_RsaPss`, `SFB 302`)
 
-Verified on the same testbed during `v2.3.1` QA acceptance (`open62541 v1.5.11`, OpenSSL 3.x, access strictly restricted to `DB` blocks explicitly mounted via `SFB 302`).
+Baseline verified on the same testbed during `v2.3.1` QA acceptance; `v2.3.2` adds `Aes128_Sha256_RsaOaep` / `Aes256_Sha256_RsaPss` policies, `Description` / `EngineeringUnits` (UNECE) / `EURange` metadata, 2D array IDs, `128`-node channel scaling, and `VectorDriver` pagination (`8 000+` tags) without rebuilding `libopen62541.so.1.5.11` (`open62541 v1.5.11`, OpenSSL 3.x, access strictly restricted to `DB` blocks explicitly mounted via `SFB 302`).
 
 | Metric | Result | Notes |
 | :--- | :--- | :--- |
