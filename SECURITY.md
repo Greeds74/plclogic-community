@@ -14,9 +14,9 @@
 
 Please report suspected vulnerabilities privately through GitHub Security Advisories in this repository (or open an issue without exploit details requesting a private contact channel). Do not disclose unpatched vulnerabilities publicly.
 
-## Release Security Audit Summary (`v2.3.2`, Linux `amd64` / `arm64`)
+## Release Security Audit Summary (`v2.3.3`, Linux `amd64` / `arm64`)
 
-Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged `libopen62541.so.1.5.11` and hardening flags in `v2.3.2`), Community Docker image (`Debian 12.15`), and live runtime before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
+Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged `libopen62541.so.1.5.11` and hardening flags in `v2.3.3`), Community Docker image (`Debian 12.15`), and live runtime before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
 
 ### Binary Hardening
 
@@ -33,9 +33,11 @@ Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged 
 ### OS Isolation and Network Perimeter
 
 - `systemd` isolation: `Seccomp` filtering, `NoNewPrivs`, read-only system filesystem protection, and minimal runtime privileges.
-- External service ports limited to `HTTPS :443` (`HTTP :80` redirects with `301` to HTTPS) and `S7comm :102`. Optional `OPC UA :4840` is **closed by default** until explicitly enabled by the administrator.
-- **OPC UA security (`v2.3.2`):** `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, and `Aes256_Sha256_RsaPss` (`SignAndEncrypt`), X.509 PKI trust-list management, role-based access control (RBAC), per-IP brute-force rate limiting, and `SFB 302` DMZ isolation (`MODE=1` RO telemetry / `MODE=2` RW mailbox). **HDA (`HistoryRead`)** is strictly read-only (`HistoryUpdate`/`HistoryDelete` disabled), disabled by default (`hda_enabled=false`), gated by `hda_min_role` RBAC, and logged with the `[OPCUA-HDA]` audit tag.
-- **Community zero-DRM posture (`v2.3.2`):** Displays read-only `HWID` with **Copy HWID** in `Help → EXO Licenses`; zero DRM, PKCS#11, Rutoken, or Ed25519 `.plclic` code runs, and `/var/lib/scada/licenses/` is never created.
+- External service ports limited to `HTTPS :443` (`HTTP :80` redirects with `301` to HTTPS) and `S7comm :102`. Optional `OPC UA :4840` and `IEC 60870-5-104 :2404` are **closed by default** until explicitly enabled by the administrator (`enabled=false`, `0` background traffic).
+- **OPC UA security (`v2.3.3`):** `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, and `Aes256_Sha256_RsaPss` (`SignAndEncrypt`), X.509 PKI trust-list management, role-based access control (RBAC), per-IP brute-force rate limiting, and `SFB 302` DMZ isolation (`MODE=1` RO telemetry / `MODE=2` RW mailbox). **HDA (`HistoryRead`)** is strictly read-only (`HistoryUpdate`/`HistoryDelete` disabled), disabled by default (`hda_enabled=false`), gated by `hda_min_role` RBAC, and logged with the `[OPCUA-HDA]` audit tag.
+- **IEC 60870-5-104 & time-sync isolation (`v2.3.3`):** Clock adjustments from `C_CS_NA_1` are executed solely by the isolated `plclogic-sysconfigd` daemon (`SO_PEERCRED` check, `NTP_CONFLICT_ACTIVE` guard, **`0 CAP_SYS_TIME`** on the runtime binary), with honest `IV` flag reporting.
+- **Per-user Runtime/Kiosk policy (`v2.3.3`):** Independent `Start in Runtime` / `Show Editor` flags, `token_ver` session revocation on policy changes, `409 ADMIN_EDITOR_REQUIRED` anti-lockout for `Admin L3`, and clean in-place Sign Out.
+- **Community zero-DRM posture (`v2.3.3`):** Displays read-only `HWID` with **Copy HWID** in `Help → EXO Licenses`; zero DRM, PKCS#11, Rutoken, or Ed25519 `.plclic` code runs, and `/var/lib/scada/licenses/` is never created.
 
 ### TLS, HTTP Headers, and Access Control
 

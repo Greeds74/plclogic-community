@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Attributions
 
-**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.3.2`)**
+**PLCLogic LC-RTX SoftPLC & VectorWorX32 SCADA — Community Edition (`v2.3.3`)**
 
 The binary distributions of PLCLogic Community Edition include or dynamically link against the following third-party open-source components, whose respective licenses and copyrights remain in full force:
 
@@ -31,7 +31,7 @@ Complete license texts and copyright notices for Debian packages included in the
 
 ## 3. Clean-Room Implementation & Trademarks
 
-- The `LC-RTX-H` MC7 Virtual Machine, `S7comm` protocol server/client, `SFB`/`SFC` implementations, and `VectorWorX32` HMI/SCADA engine are **100% original clean-room implementations**.
+- The `LC-RTX-H` MC7 Virtual Machine, `S7comm` protocol server/client, `IEC 60870-5-104` Server/Client (`0` GPL / no `lib60870`), `SFB`/`SFC` implementations, and `VectorWorX32` HMI/SCADA engine are **100% original clean-room implementations**.
 - **SIMATIC®**, **STEP 7®**, **WinLC RTX®**, **S7-300®**, and **S7-400®** are registered trademarks of **Siemens AG**.
 - **PROFINET®** is a registered trademark of **PROFIBUS & PROFINET International (PI)**.
 - Mention of these trademarks is strictly for compatibility and educational reference; PLCLogic Community Edition is an independent product and is neither affiliated with nor endorsed by Siemens AG or PI.

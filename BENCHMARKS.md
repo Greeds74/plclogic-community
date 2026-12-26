@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.2)
+# Performance Benchmarks (v2.3.3)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.2`, baseline measurements from `v2.3.1` testbed) over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.3`, with baseline measurements from `v2.3.1`/`v2.3.2` testbed) over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -81,6 +81,19 @@ Baseline verified on the same testbed during `v2.3.1` QA acceptance; `v2.3.2` ad
 | Schema hot reload | `OK`, zero resubscribe | Added `DB` fields appear live in active client subscriptions |
 | Real-time jitter (`max_jitter_us`) | `335×` reduction | Cut from `45.3 ms` to `134.92 µs` (RK3588) / `335.58 µs` (x86_64 test bench) |
 | Core stability under storm | `0` restarts | `OB1 = 0.58–1.17 µs`, `Jitter(1s) = 6.29–15.62 µs` under 32 sessions + HDA + 3× `STOP/RUN` + hot-reload; port `:4840` closed when disabled |
+
+## Test 6 — IEC 60870-5-104, Precision `C_CS_NA_1` Time Sync & Large-Project Studio UI (`v2.3.3`)
+
+Verified on the `v2.3.3` acceptance testbed (RK3588 `EMBEDDED_RT` + x86_64 `SERVER_IPC`) with live `9 000+`-tag projects and clean-room IEC 60870-5-104 Server/Master traffic (`0` GPL libraries).
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| `Core 6` scan under IEC 104 load | `OB1 = 5.54–6.12 µs` | `Jitter(1s) = 9.2–21.2 µs`, lock-free `1 ms` `SOE` ring (`4096`), `0` restarts |
+| `C_CS_NA_1` step time sync residual | `0.078 ms` | On `2 500 ms` step (`SO_TIMESTAMPNS` + `RTT/2`), isolated `plclogic-sysconfigd` (`0 CAP_SYS_TIME` on runtime) |
+| `VxTagIndex` rebuild (`9 000+` tags) | `~45 ms` | Unified O(1) lookup index across editor, alarms, and tag picker |
+| Tag search & filter (`9 000+` tags) | `~3 ms` | Replaces heavy `<select>` lists with paginated tag picker |
+| `Unified Data Browser` open | `15.6–19.0 ms` | Measured live at `1280×800` and `1920×1080` |
+| `New Alarm` dialog open | `2.6–2.7 ms` | Paginated registries (`50/100/200`) with `WS 31 FPS` live telemetry |
 
 ## Terminology Explained
 
