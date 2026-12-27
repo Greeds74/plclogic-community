@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.3)
+# Performance Benchmarks (v2.3.4)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.3`, with baseline measurements from `v2.3.1`/`v2.3.2` testbed) over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.4`, with baseline measurements from `v2.3.1`–`v2.3.3` testbeds) over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -75,7 +75,7 @@ Baseline verified on the same testbed during `v2.3.1` QA acceptance; `v2.3.2` ad
 | Metric | Result | Notes |
 | :--- | :--- | :--- |
 | Concurrent encrypted sessions | `32 / 32 OK` | `Basic256Sha256 SignAndEncrypt` with active subscriptions; 33rd rejected (`BadTooManySessions`) |
-| OPC UA HDA (`HistoryRead` over `TRB2`) | `10 / 10` aggregates | `ReadRaw` (`isReadModified=false`), `ReadAtTime`, `ReadProcessed`; read-only, off `Core 6`, `<= 4 MB` buffer, `<= 250 ms` step budget, `8/64` ContinuationPoints (`60 s` TTL) |
+| OPC UA HDA (`HistoryRead` over trend historian) | `10 / 10` aggregates | `ReadRaw` (`isReadModified=false`), `ReadAtTime`, `ReadProcessed`; read-only, off `Core 6`, `<= 4 MB` buffer, `<= 250 ms` step budget, `8/64` ContinuationPoints (`60 s` TTL) |
 | Sampling rate clamp | `≥ 50 ms` | Requesting `1.0 ms` is clamped to `RevisedSamplingInterval = 50.0 ms` |
 | Maximum DMZ block size | `16 384 B` | `4 096 × REAL` (`0x0000`); `16 388 B` cleanly rejected with `0x80A5` |
 | Schema hot reload | `OK`, zero resubscribe | Added `DB` fields appear live in active client subscriptions |
@@ -94,6 +94,17 @@ Verified on the `v2.3.3` acceptance testbed (RK3588 `EMBEDDED_RT` + x86_64 `SERV
 | Tag search & filter (`9 000+` tags) | `~3 ms` | Replaces heavy `<select>` lists with paginated tag picker |
 | `Unified Data Browser` open | `15.6–19.0 ms` | Measured live at `1280×800` and `1920×1080` |
 | `New Alarm` dialog open | `2.6–2.7 ms` | Paginated registries (`50/100/200`) with `WS 31 FPS` live telemetry |
+
+## Test 7 — `v2.3.4` Regression & Astra Linux SE 1.8.3 Verification
+
+Verified during `v2.3.4` acceptance (`PLG-RTX-E100-0AA0` on ARM64 RK3588, `PLG-RTX-S200-0AA0` on x86_64, `PLG-RTX-C064-0AA0` on **Astra Linux SE 1.8.3 "Smolensk"**, maximum security mode `MODE=2`, MIC + MAC):
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| Loaded RT jitter (ARM64 RK3588) | `7.42–15.88 µs` | Parity with `v2.3.3` (`8.62–15.92 µs`), `0` restarts |
+| Active S7 tag reactor (`~8k` tags) | `7 996` tags, `0` timeouts | Clean `TSAP 0x0202` OP client polling with native `PLG-RTX-...` reporting |
+| Astra Linux SE 1.8.3 (`MODE=2`, MIC + MAC) | `0` PARSEC denials | `nginx 1.26.3` `nginx -t rc=0` (`0` warnings), `CAP_SYS_TIME=0`, `4/4` packages verified |
+| Mandatory password-change modal lock | `0` background calls | Held `11.52 s` on password-change modal: `0` `HTTP 403`, unlocked in place without reload |
 
 ## Terminology Explained
 

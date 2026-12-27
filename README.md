@@ -2,14 +2,16 @@
 
 STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [Video (YouTube)](https://youtu.be/KYnZ9yF04qw) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
-This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.3`. Runtime source code is not published here.
+This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.4`. Runtime source code is not published here.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID trend" width="100%">
   <br>
   <sub>Two PID loops (<code>SFB 58</code>) with 100 ms trending in VectorWorX32 over local <code>SoftBus</code>.</sub>
+  <br>
+  <sub>Watch <a href="https://youtu.be/KYnZ9yF04qw">Episode 1 on YouTube (3:43, EN/DE/RU subtitles)</a> — live STEP 7 v5.x online monitoring, VectorWorX32 over HTTPS :443, and SFB 58 PID auto-tuning.</sub>
 </p>
 
 <table>
@@ -33,8 +35,9 @@ This repository hosts binary releases, checksums, and setup guides for Community
 - **Web SCADA (`VectorWorX32`)** — browser-based HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, ISA-101 graphics library, user roles, Runtime/Kiosk mode, and 7 UI languages.
 - **Field & telemetry protocols** — `S7comm (:102)`, `PROFINET RT` (L2 in `.deb` and bridged `.ova`), `Modbus TCP (:502)`, `IEC 60870-5-104 (:2404)` server and client with 1 ms SOE and time sync, plus a live DB inspector reading `.MC7` block structures.
 - **OPC UA Server (`opc.tcp://:4840`)** — encrypted access (`SignAndEncrypt`), X.509 certificate management in the Web UI, role-based access control, PLC data exchange via `SFB 302`, and read-only historical access (HDA) over local archives.
-- **Ready-to-run examples** — built-in PID demo project (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects in the web UI, offline bilingual Engineer's Manual, and the STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.3/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
-- **Platform** — runs on Linux (`amd64` and `arm64`); studio and operator screens work in any modern browser on Windows, Linux, or macOS.
+- **Ready-to-run examples** — built-in PID demo project (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects in the web UI, offline bilingual Engineer's Manual, and the STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.4/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
+- **Native identity** — reports `PLG-RTX-C064-0AA0` (`PLCLogic LC-RTX Community`) to SCADA and network scanners while keeping full STEP 7 engineering (`PG`) compatibility.
+- **Platform** — runs on Linux (`amd64` and `arm64`, including verified operation on Astra Linux SE 1.8 "Smolensk" in maximum security mode, MIC + MAC); studio and operator screens work in any modern browser on Windows, Linux, or macOS.
 
 ## Community Edition limits
 
@@ -44,9 +47,9 @@ This repository hosts binary releases, checksums, and setup guides for Community
 
 ## System requirements & hardware sizing
 
-**Software footprint:** native `.deb` is **3.20 MiB** (`amd64`) / **3.31 MiB** (`arm64`), about **13 MiB** installed. No JVM, Node.js, .NET, or external SQL server required.
+**Software footprint:** native `.deb` is **3.21 MiB** (`amd64`) / **3.31 MiB** (`arm64`), about **13 MiB** installed. No JVM, Node.js, .NET, or external SQL server required.
 
-**Supported OS (Linux only, `OpenSSL >= 3.0`, `systemd`):** **Debian 12+**, **Ubuntu 22.04 LTS+**, **Linux Mint 21+**, **Armbian Bookworm+**, **Raspberry Pi OS Bookworm+ (64-bit)**. Not supported: Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `arm64` `.deb` uses `zstd` (`dpkg >= 1.21.18`).
+**Supported OS (Linux only, `OpenSSL >= 3.0`, `systemd`):** **Debian 12+**, **Astra Linux SE 1.8 ("Smolensk", maximum security mode, MIC + MAC)**, **Ubuntu 22.04 LTS+**, **Linux Mint 21+**, **Armbian Bookworm+**, **Raspberry Pi OS Bookworm+ (64-bit)**. Not supported: Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `arm64` `.deb` uses `zstd` (`dpkg >= 1.21.18`).
 
 | Tier | Tags / Historian (`1 s`) | CPU / RAM | Storage (`/var/lib/scada`) |
 | :--- | :--- | :--- | :--- |
@@ -55,41 +58,42 @@ This repository hosts binary releases, checksums, and setup guides for Community
 | **Plant Concentrator** | `10 000 – 50 000` tags (all archived, `≤ 64` ops, `32` OPC UA) | `4–8` cores · `4 GB RAM` (`1 625 MB` RSS @ `50k`) | NVMe SSD (size by retention) |
 | **High-Density Tags** | `50 000 – 250 000` tags (selective historian) | `8` cores · `4–8 GB RAM` (`1 838 MB` RSS @ `250k`) | NVMe SSD |
 
-**`TRB2` historian storage math (`24 bytes / sample`, uncompressed):** `1` tag @ `1 s` ≈ **`2.07 MB/day`** (`~62 MB/month`); `1` tag @ `100 ms` ≈ **`20.7 MB/day`** (`~622 MB/month`); `100` tags @ `1 s` ≈ `207 MB/day`; `1 000` tags @ `1 s` ≈ `2.07 GB/day`.
+**Trend historian storage math (`24 bytes / sample`, uncompressed):** `1` tag @ `1 s` ≈ **`2.07 MB/day`** (`~62 MB/month`); `1` tag @ `100 ms` ≈ **`20.7 MB/day`** (`~622 MB/month`); `100` tags @ `1 s` ≈ `207 MB/day`; `1 000` tags @ `1 s` ≈ `2.07 GB/day`.
 
 > **Wired Ethernet NIC for L2 `PROFINET RT` (`0x8892` / DCP):** Do **not** bridge VirtualBox / VM over Wi-Fi — `802.11` drivers strip or rewrite Layer-2 MAC/EtherType frames, breaking DCP discovery and cyclic `0x8892` I/O. Use a wired Ethernet NIC (or USB-to-Ethernet adapter) in *Bridged* mode. L3 protocols (`HTTPS`, `S7comm :102`, `Modbus TCP :502`, `OPC UA :4840`) work normally over Wi-Fi.
 >
-> **Storage media (`microSD` vs `SSD / NVMe / industrial eMMC`):** Consumer `microSD` cards wear out quickly under continuous `100 ms` / `1 s` `TRB2` historian logging (e.g., `100` tags @ `100 ms` writes `~2.07 GB/day`). Use **NVMe / SATA SSD** or **industrial eMMC** for `/var/lib/scada`.
+> **Storage media (`microSD` vs `SSD / NVMe / industrial eMMC`):** Consumer `microSD` cards wear out quickly under continuous `100 ms` / `1 s` trend historian logging (e.g., `100` tags @ `100 ms` writes `~2.07 GB/day`). Use **NVMe / SATA SSD** or **industrial eMMC** for `/var/lib/scada`.
 
-## Install (v2.3.3)
+## Install (v2.3.4)
 
 Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-**Linux `.deb` (`amd64` 3.20 MiB / `arm64` 3.31 MiB)**
+**Linux `.deb` (`amd64` 3.21 MiB / `arm64` 3.31 MiB)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.3_amd64.deb
-# or ./plclogic-community_2.3.3_arm64.deb on ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.3.4_amd64.deb
+# or ./plclogic-community_2.3.4_arm64.deb on ARM64
 ```
 
-Open `https://<host-ip>/`, sign in with the first-boot password pre-filled on the login page, and set your admin password.
+Open `https://<host-ip>/`, sign in with the first-boot password (or read it with `sudo cat /var/lib/scada/.initial_admin_password` on hardened Linux installs), and set your admin password.
 
-**VirtualBox (`.ova`, 252 MiB)**
+**VirtualBox (`.ova`, 282 MiB)**
 
-Import `PLCLogic_Community_v2.3.3_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
+Import `PLCLogic_Community_v2.3.4_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
 
 **Docker (59 MiB)**
 
-Load `plclogic-lcrtx-community-docker-2.3.3.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
+Load `plclogic-lcrtx-community-docker-2.3.4.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
 
 Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Links & license
 
-- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.3/PLCLogic_LCRTX_Lib.zip)
+- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.4/PLCLogic_LCRTX_Lib.zip)
 - [Engineer's Manual (11 sections, RU/EN, A4 print)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.md`](BENCHMARKS.md) · [`SECURITY.md`](SECURITY.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
+- [YouTube (@PLCLogic_Official)](https://www.youtube.com/@PLCLogic_Official) · [Episode 1 Walkthrough (3:43)](https://youtu.be/KYnZ9yF04qw)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 
 SIMATIC, STEP 7, WinLC RTX, S7-300/400, and PROFINET are registered trademarks of their respective owners. This project is an independent implementation and is not affiliated with Siemens AG.

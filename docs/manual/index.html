@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3.3</title>
+<title>PLCLogic LC-RTX-H &amp; VectorWorX32 — Manual v2.3.4</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -866,9 +866,9 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PL</div>
     <span class="brand-title">PLCLogic LC‑RTX‑H &amp; VectorWorX32</span>
-    <span class="ver-badge" id="ver-badge">v2.3.3</span>
+    <span class="ver-badge" id="ver-badge">v2.3.4</span>
     <select class="ver-select" id="ver-select" aria-label="Manual version">
-      <option value="2.3.3" selected>v2.3.3 (Current)</option>
+      <option value="2.3.4" selected>v2.3.4 (Current)</option>
     </select>
   </div>
 
@@ -943,7 +943,7 @@
         </h1>
         <div class="ph-meta">
           <span><span class="lang-ru">Ветка документации:</span><span class="lang-en">Documentation branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3.3</b></span>
+          <span><span class="lang-ru">Версия сборки:</span><span class="lang-en">Build version:</span> <b class="js-ver">2.3.4</b></span>
           <span><span class="lang-ru">Правообладатель:</span><span class="lang-en">Copyright:</span> <b>PLCLogic project</b></span>
         </div>
       </div>
@@ -981,7 +981,7 @@
         </p>
         <div class="meta-row">
           <span><span class="lang-ru">Ветка:</span><span class="lang-en">Branch:</span> <b>v2.3</b></span>
-          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3.3</b></span>
+          <span><span class="lang-ru">Сборка:</span><span class="lang-en">Build:</span> <b class="js-ver">2.3.4</b></span>
           <span><span class="lang-ru">Языки:</span><span class="lang-en">Languages:</span> <b>RU / EN</b></span>
           <span><span class="lang-ru">Охват:</span><span class="lang-en">Scope:</span> <span class="lang-ru">Community и коммерческие уровни EXO (единый функционал)</span><span class="lang-en">Community &amp; commercial EXO tiers (identical feature set)</span></span>
         </div>
@@ -1897,10 +1897,10 @@ df -h /var/lib/scada</pre>
   var STUDIO_LANG_KEY = 'vectorworx_lang';
   var THEME_KEY = 'plclogic_help_theme';
 
-  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3.3')
+  // 1. Live build version injected by lcrtx_scada_gateway.cpp (or fallback '2.3.4')
   var liveVer = (typeof window.LCRTX_RELEASE_VER === 'string' && window.LCRTX_RELEASE_VER.trim())
     ? window.LCRTX_RELEASE_VER.trim()
-    : '2.3.3';
+    : '2.3.4';
   var verBadge = document.getElementById('ver-badge');
   if (verBadge) verBadge.textContent = 'v' + liveVer;
   var verNodes = document.querySelectorAll('.js-ver');
