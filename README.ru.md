@@ -2,7 +2,7 @@
 
 SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
 
-[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/latest) · [Видео (YouTube)](https://youtu.be/KYnZ9yF04qw) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
+[English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/latest) · [Видео (YouTube)](https://youtu.be/KYnZ9yF04qw) · [Rutube](https://rutube.ru/plst/1991550) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
 В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.4`. Исходный код рантайма здесь не публикуется.
 
@@ -11,7 +11,7 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
   <br>
   <sub>Два контура ПИД-регулирования (<code>SFB 58</code>) с трендом 100 мс в VectorWorX32 через локальную шину <code>SoftBus</code>.</sub>
   <br>
-  <sub>Смотреть <a href="https://youtu.be/KYnZ9yF04qw">серию 1 на YouTube (3:43, субтитры RU/EN/DE)</a> — живой STEP 7 v5.x онлайн, VectorWorX32 по HTTPS :443 и автонастройка ПИД SFB 58.</sub>
+  <sub>Смотреть <a href="https://youtu.be/KYnZ9yF04qw">серию 1 на YouTube</a> или на <a href="https://rutube.ru/plst/1991550">Rutube</a> (3:43, субтитры RU/EN/DE) — живой STEP 7 v5.x онлайн, VectorWorX32 по HTTPS :443 и автонастройка ПИД SFB 58.</sub>
 </p>
 
 <table>
@@ -93,7 +93,7 @@ sudo apt update && sudo apt install ./plclogic-community_2.3.4_amd64.deb
 - [Руководство инженера (11 разделов, RU/EN, печать A4)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.ru.md`](BENCHMARKS.ru.md) · [`SECURITY.ru.md`](SECURITY.ru.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
-- [YouTube (@PLCLogic_Official)](https://www.youtube.com/@PLCLogic_Official) · [Видеообзор, серия 1 (3:43)](https://youtu.be/KYnZ9yF04qw)
+- [YouTube (@PLCLogic_Official)](https://www.youtube.com/@PLCLogic_Official) · [Видеообзор, серия 1 (3:43)](https://youtu.be/KYnZ9yF04qw) · [Rutube (плейлист)](https://rutube.ru/plst/1991550)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 
 SIMATIC, STEP 7, WinLC RTX, S7-300/400 и PROFINET — зарегистрированные товарные знаки их правообладателей. Проект является независимой реализацией и не связан с Siemens AG.
