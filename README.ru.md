@@ -1,6 +1,6 @@
 # PLCLogic LC-RTX и VectorWorX32
 
-SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web SCADA для Linux.
+Программируется и настраивается напрямую из STEP 7 v5.x (`.MC7`) и включает встроенную браузерную Zero-Script Web SCADA на Linux — единый неделимый пакет для двух больших задач.
 
 [English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Серия 1](https://youtu.be/KYnZ9yF04qw) · [Серия 2](https://youtu.be/PASnDmoGglk) · [Rutube](https://rutube.ru/plst/1991550) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
@@ -32,7 +32,7 @@ SoftPLC с поддержкой STEP 7 v5.x (`.MC7`) и браузерная Web
 ## Что внутри
 
 - **SoftPLC (`LC-RTX`)** — выполняет скомпилированные блоки STEP 7 v5.x (`.MC7`): `OB`, `FB`, `FC`, `DB`, с онлайн-мониторингом, таблицами VAT и встроенными `SFB 58` (PID / PWM) и `SFB 206`.
-- **Web SCADA (`VectorWorX32`)** — редактор мнемосхем и операторский режим в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, библиотека символов ISA-101, роли пользователей, режим Runtime/Kiosk и 7 языков интерфейса.
+- **Zero-Script Web SCADA (`VectorWorX32`)** — декларативный редактор мнемосхем и операторский режим в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, библиотека символов ISA-101, роли пользователей, режим Runtime/Kiosk и 7 языков интерфейса. Вся логика, расчёты и блокировки выполняются в `LC-RTX` (с онлайн-отладкой в STEP 7) — без VBS/JS-скриптов на экранах.
 - **Промышленные протоколы** — `S7comm (:102)`, `PROFINET RT` (L2 в `.deb` и в `.ova` с сетевым мостом), `Modbus TCP (:502)`, `МЭК 60870-5-104 (:2404)` (сервер и клиент, SOE 1 мс, синхронизация времени) и инспектор DB с чтением структур из `.MC7`.
 - **OPC UA Server (`opc.tcp://:4840`)** — шифрование (`SignAndEncrypt`), управление сертификатами X.509 в веб-интерфейсе, разграничение доступа, обмен с ПЛК через `SFB 302` и чтение архивов (HDA).
 - **Примеры и документация** — встроенный демопроект ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`), встроенное руководство инженера (RU/EN) и библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.4/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).

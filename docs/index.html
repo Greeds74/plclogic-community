@@ -1106,7 +1106,7 @@
             <h1>PLCLogic LC-RTX &amp; VectorWorX32 SCADA</h1>
             <p class="hero-subtitle" data-i18n="hero_sub">Community Edition v2.3.4 — STEP 7 v5.x (MC7) SoftPLC and HTML5 Web SCADA for Linux</p>
             <p class="hero-copy" data-i18n="hero_p1">
-              An independent runtime that executes standard STEP 7 v5.x (.MC7) user blocks directly on Linux (amd64 / arm64; intentionally no Windows runtime port), paired with a browser-based HMI editor and operator server over HTTPS :443. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.
+              Programmed and configured directly from STEP 7 v5.x (.MC7) on Linux (amd64 / arm64; intentionally no Windows runtime port) with built-in browser-based Zero-Script Web SCADA over HTTPS :443 — one indivisible package for two core plant tasks, with all logic running in the PLC core and no screen scripts. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.
             </p>
             <p class="hero-copy" data-i18n="hero_p2">
               Delivered as native ~3.2 MiB Linux .deb packages (amd64 and arm64), a ready-to-boot VirtualBox appliance (.ova), and a Docker OCI image. No hardware dongle, no activation key, no expiration timer. External field I/O is limited to 64 bytes; internal logic and local SoftBus visualization have no quota.
@@ -1393,9 +1393,9 @@
             <p data-i18n="con_3_p">Supports S7comm (:102), OPC UA Server (:4840, DA &amp; HDA over trend historian, off by default), IEC 60870-5-104 (Server :2404 with 1 ms SOE and Master up to 128 outstations, off by default), Modbus TCP/RTU (:502), and L2 PROFINET IO RT (0x8892 in native .deb and .ova Bridged mode).</p>
           </div>
           <div class="concept-card">
-            <div class="concept-tag" data-i18n="con_4_k">04 · SOFTBUS &amp; SCADA</div>
-            <h3 data-i18n="con_4_t">Co-Located VectorWorX32 HTML5 Runtime</h3>
-            <p data-i18n="con_4_p">SoftPLC and browser SCADA share one node over unlimited local SoftBus (127.0.0.1:102). Fast tag browsing across 9,000+ tags, 100 ms historical trends, and per-user Runtime/Kiosk mode.</p>
+            <div class="concept-tag" data-i18n="con_4_k">04 · ZERO-SCRIPT SCADA &amp; SOFTBUS</div>
+            <h3 data-i18n="con_4_t">Zero-Script VectorWorX32 HTML5 Runtime</h3>
+            <p data-i18n="con_4_p">All logic, math, and interlocks execute in LC-RTX and debug online in STEP 7 — zero VBS/JS scripts on HMI screens. VectorWorX32 shares the same node over unlimited local SoftBus (127.0.0.1:102) with 100 ms trends, alarms, and per-user Runtime/Kiosk mode.</p>
           </div>
         </div>
         <div class="concept-foot">
@@ -1989,7 +1989,7 @@ docker compose up -d</pre>
           hero_cat: "Community Edition · Technical Datasheet",
           intended_use_notice: "<strong>Intended Use:</strong> Community Edition v2.3.4 is provided strictly for education, training, and product evaluation. It is <strong>not intended for field deployment or industrial production use</strong>. The authors assume no liability for any damage or consequences resulting from improper or unintended use.",
           hero_sub: "Community Edition v2.3.4 — STEP 7 v5.x (MC7) SoftPLC and HTML5 Web SCADA for Linux",
-          hero_p1: "An independent runtime that executes standard STEP 7 v5.x (.MC7) user blocks directly on Linux (amd64 / arm64; intentionally no Windows runtime port), paired with a browser-based HMI editor and operator server over HTTPS :443. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.",
+          hero_p1: "Programmed and configured directly from STEP 7 v5.x (.MC7) on Linux (amd64 / arm64; intentionally no Windows runtime port) with built-in browser-based Zero-Script Web SCADA over HTTPS :443 — one indivisible package for two core plant tasks, with all logic running in the PLC core and no screen scripts. Intended strictly for education, lab benches, PID loop study, and product evaluation — not for field or industrial use.",
           hero_p2: "Delivered as native ~3.2 MiB Linux .deb packages (amd64 and arm64), a ready-to-boot VirtualBox appliance (.ova), and a Docker OCI image. No hardware dongle, no activation key, no expiration timer. External field I/O is limited to 64 bytes; internal logic and local SoftBus visualization have no quota.",
           cta_deb: "Native .deb — 3.2 MiB",
           cta_ova: "VirtualBox .ova — 282 MiB",
@@ -2078,9 +2078,9 @@ docker compose up -d</pre>
           con_3_k: "03 · SDB & FIELDBUS",
           con_3_t: "Real Field Protocols from HW Config",
           con_3_p: "Supports S7comm (:102), OPC UA Server (:4840, DA & HDA over trend historian, off by default), IEC 60870-5-104 (Server :2404 with 1 ms SOE and Master up to 128 outstations, off by default), Modbus TCP/RTU (:502), and L2 PROFINET IO RT (0x8892 in native .deb and .ova Bridged mode).",
-          con_4_k: "04 · SOFTBUS & SCADA",
-          con_4_t: "Co-Located VectorWorX32 HTML5 Runtime",
-          con_4_p: "SoftPLC and browser SCADA share one node over unlimited local SoftBus (127.0.0.1:102). Fast tag browsing across 9,000+ tags, 100 ms historical trends, and per-user Runtime/Kiosk mode.",
+          con_4_k: "04 · ZERO-SCRIPT SCADA & SOFTBUS",
+          con_4_t: "Zero-Script VectorWorX32 HTML5 Runtime",
+          con_4_p: "All logic, math, and interlocks execute in LC-RTX and debug online in STEP 7 — zero VBS/JS scripts on HMI screens. VectorWorX32 shares the same node over unlimited local SoftBus (127.0.0.1:102) with 100 ms trends, alarms, and per-user Runtime/Kiosk mode.",
           con_more_t: "Detailed technical breakdown: PLCSIM vs LC-RTX vs hardware S7 CPUs, MC7 VM internals, SDB PROFINET, and SoftBus architecture.",
           con_more_a: "LC_RTX_OVERVIEW.md ->",
           dl_title: "Downloads & Commissioning",
@@ -2210,7 +2210,7 @@ docker compose up -d</pre>
           hero_cat: "Редакция Community · Техническое описание",
           intended_use_notice: "<strong>Назначение релиза:</strong> Редакция Community Edition v2.3.4 предназначена исключительно для обучения и ознакомления с продуктом и <strong>не предназначена для полевого и промышленного использования</strong>. Авторы не несут ответственности за любой ущерб и последствия неправильного или нецелевого применения.",
           hero_sub: "Community Edition v2.3.4 — SoftPLC STEP 7 v5.x (MC7) и HTML5 Web SCADA для Linux",
-          hero_p1: "Независимая среда выполнения стандартных блоков STEP 7 v5.x (.MC7) под Linux (amd64 / arm64; порта рантайма под Windows намеренно нет) со встроенным браузерным редактором и сервером визуализации по HTTPS :443. Предназначена сугубо для обучения, учебных стендов, изучения ПИД-регулирования и ознакомления с продуктом — не для полевого и промышленного использования.",
+          hero_p1: "Программируется и настраивается напрямую из STEP 7 v5.x (.MC7) на Linux (amd64 / arm64; порта рантайма под Windows намеренно нет) и включает встроенную браузерную Zero-Script Web SCADA по HTTPS :443 — единый неделимый пакет для двух больших задач, где вся логика выполняется в ядре ПЛК без скриптов на экранах. Предназначена сугубо для обучения, учебных стендов, изучения ПИД-регулирования и ознакомления с продуктом — не для полевого и промышленного использования.",
           hero_p2: "Поставляется в виде компактных нативных пакетов Linux .deb (~3.2 МиБ, amd64 и arm64), готового образа VirtualBox (.ova) и Docker OCI. Без аппаратного ключа, активации и ограничения по сроку. Внешний обмен ввода-вывода ограничен 64 байтами; внутренняя логика и локальная шина SoftBus не ограничиваются.",
           cta_deb: "Нативный .deb — 3.2 МиБ",
           cta_ova: "VirtualBox .ova — 282 МиБ",
@@ -2299,9 +2299,9 @@ docker compose up -d</pre>
           con_3_k: "03 · SDB И ПОЛЕВАЯ ШИНА",
           con_3_t: "Полевые протоколы из HW Config",
           con_3_p: "Поддерживает S7comm (:102), OPC UA Server (:4840, DA и HDA поверх архива трендов, выключен по умолчанию), IEC 60870-5-104 (Server :2404 с 1 мс SOE и Master до 128 КП, выключен по умолчанию), Modbus TCP/RTU (:502) и L2 PROFINET IO RT (0x8892 в нативном .deb и в режиме Bridged .ova).",
-          con_4_k: "04 · SOFTBUS И SCADA",
-          con_4_t: "Единый узел с VectorWorX32 HTML5 SCADA",
-          con_4_p: "SoftPLC и браузерная SCADA работают на одном узле через локальную шину SoftBus (127.0.0.1:102) без ограничений по объёму. Быстрый поиск по проектам на 9 000+ тегов, тренды с шагом 100 мс и режим Runtime/Kiosk для каждой учётной записи.",
+          con_4_k: "04 · ZERO-SCRIPT SCADA И SOFTBUS",
+          con_4_t: "Zero-Script Web SCADA VectorWorX32",
+          con_4_p: "Вся логика, расчёты и блокировки выполняются в LC-RTX и отлаживаются онлайн в STEP 7 — без VBS/JS-скриптов на экранах HMI. VectorWorX32 работает на том же узле через безлимитную шину SoftBus (127.0.0.1:102) с трендами 100 мс, тревогами и режимом Runtime/Kiosk.",
           con_more_t: "Подробный разбор: сравнение PLCSIM / LC-RTX / аппаратных ЦПУ S7, устройство ВМ MC7, SDB PROFINET и шины SoftBus.",
           con_more_a: "LC_RTX_OVERVIEW.md ->",
           dl_title: "Загрузка и ввод в работу",

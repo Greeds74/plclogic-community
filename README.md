@@ -1,6 +1,6 @@
 # PLCLogic LC-RTX & VectorWorX32
 
-STEP 7 v5.x (`.MC7`) SoftPLC and browser-based Web SCADA for Linux.
+Programmed and configured directly from STEP 7 v5.x (`.MC7`) with built-in browser-based Zero-Script Web SCADA on Linux — one indivisible package for two core plant tasks.
 
 [Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Ep. 1](https://youtu.be/KYnZ9yF04qw) · [Ep. 2](https://youtu.be/PASnDmoGglk) · [Rutube](https://rutube.ru/plst/1991550) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
@@ -32,7 +32,7 @@ This repository hosts binary releases, checksums, and setup guides for Community
 ## What's included
 
 - **SoftPLC (`LC-RTX`)** — runs compiled STEP 7 v5.x (`.MC7`) blocks (`OB`, `FB`, `FC`, `DB`) with online monitoring, VAT tables, and built-in `SFB 58` (PID / PWM) and `SFB 206`.
-- **Web SCADA (`VectorWorX32`)** — browser-based HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, ISA-101 graphics library, user roles, Runtime/Kiosk mode, and 7 UI languages.
+- **Zero-Script Web SCADA (`VectorWorX32`)** — declarative browser-based HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, ISA-101 graphics library, user roles, Runtime/Kiosk mode, and 7 UI languages. All control logic, math, and interlocks execute in `LC-RTX` (debugged online in STEP 7) — no VBS/JS screen scripts.
 - **Field & telemetry protocols** — `S7comm (:102)`, `PROFINET RT` (L2 in `.deb` and bridged `.ova`), `Modbus TCP (:502)`, `IEC 60870-5-104 (:2404)` server and client with 1 ms SOE and time sync, plus a live DB inspector reading `.MC7` block structures.
 - **OPC UA Server (`opc.tcp://:4840`)** — encrypted access (`SignAndEncrypt`), X.509 certificate management in the Web UI, role-based access control, PLC data exchange via `SFB 302`, and read-only historical access (HDA) over local archives.
 - **Ready-to-run examples** — built-in PID demo project (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects in the web UI, offline bilingual Engineer's Manual, and the STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.4/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
