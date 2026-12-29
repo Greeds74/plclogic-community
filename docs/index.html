@@ -828,11 +828,24 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .vid-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     .vid-announce {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       border: 1px solid var(--border-strong);
       border-left: 3px solid var(--petrol);
       background: #FFFFFF;
-      padding: 16px 18px;
+      padding: 14px;
       font-size: 13px;
       color: var(--text);
     }
@@ -1759,13 +1772,27 @@ docker compose up -d</pre>
         <div class="docs-grid">
           <div>
             <h3 class="sub-label" data-i18n="vid_head">Video Walkthroughs</h3>
-            <div class="vid-announce">
-              <a class="vid-thumb-link" href="https://youtu.be/KYnZ9yF04qw" target="_blank" rel="noopener">
-                <img src="assets/ep01-youtube-thumb.png" alt="PLCLogic LC-RTX + VectorWorX32 — Episode 1 (YouTube)" loading="lazy">
-              </a>
-              <div class="vid-ep-title" data-i18n="vid_ep1_title">Episode 1 — Live STEP 7 v5.x Online &amp; SFB 58 PID Auto-Tuning (3:43, EN/DE/RU subtitles)</div>
-              <p data-i18n="vid_body">Live walkthrough showing compiled STEP 7 v5.x blocks online on Linux (~3.2 MiB native C/C++ package), VectorWorX32 Web SCADA over HTTPS :443, 7-step SFB 58 PID self-tuning, and Community Edition download options (.deb, .ova, Docker). Episode 2 (bench from scratch and first project) is coming next.</p>
-              <div class="vid-announce-foot" data-i18n-html="vid_foot_html"><a href="https://youtu.be/KYnZ9yF04qw" target="_blank" rel="noopener">Watch Episode 1 on YouTube</a> · <a href="https://rutube.ru/plst/1991550" target="_blank" rel="noopener">Rutube (Playlist)</a> · <a href="https://www.youtube.com/@PLCLogic_Official" target="_blank" rel="noopener">@PLCLogic_Official</a> · <a href="https://github.com/Greeds74/plclogic-community/discussions">GitHub Discussions</a></div>
+            <div class="vid-grid">
+              <div class="vid-announce">
+                <div>
+                  <a class="vid-thumb-link" href="https://youtu.be/KYnZ9yF04qw" target="_blank" rel="noopener">
+                    <img src="assets/ep01-youtube-thumb.png" alt="PLCLogic LC-RTX + VectorWorX32 — Episode 1 (YouTube)" loading="lazy">
+                  </a>
+                  <div class="vid-ep-title" data-i18n="vid_ep1_title">Episode 1 — Live STEP 7 v5.x Online &amp; SFB 58 PID Auto-Tuning (3:43, EN/DE/RU subtitles)</div>
+                  <p data-i18n="vid_body">Live walkthrough showing compiled STEP 7 v5.x blocks online on Linux (~3.2 MiB native C/C++ package), VectorWorX32 Web SCADA over HTTPS :443, 7-step SFB 58 PID self-tuning, and Community Edition download options (.deb, .ova, Docker).</p>
+                </div>
+                <div class="vid-announce-foot" data-i18n-html="vid_foot_html"><a href="https://youtu.be/KYnZ9yF04qw" target="_blank" rel="noopener">Watch Episode 1 on YouTube</a> · <a href="https://rutube.ru/plst/1991550" target="_blank" rel="noopener">Rutube (Playlist)</a></div>
+              </div>
+              <div class="vid-announce">
+                <div>
+                  <a class="vid-thumb-link" href="https://youtu.be/PASnDmoGglk" target="_blank" rel="noopener">
+                    <img src="assets/ep02-youtube-thumb.jpg" alt="PLCLogic LC-RTX + VectorWorX32 — Episode 2 (YouTube)" loading="lazy">
+                  </a>
+                  <div class="vid-ep-title" data-i18n="vid_ep2_title">Episode 2 — 5-Min Linux Quick Start with VirtualBox OVA (4:55, EN/DE/RU)</div>
+                  <p data-i18n="vid_ep2_body">Deploy PLCLogic LC-RTX and VectorWorX32 from the 282 MB VirtualBox OVA image in under 5 minutes without installing Linux or using the CLI: Bridged network setup, DHCP auto-boot, HTTPS login, admin password/PIN change, and adding local LC-RTX in VectorDriver.</p>
+                </div>
+                <div class="vid-announce-foot" data-i18n-html="vid_ep2_foot_html"><a href="https://youtu.be/PASnDmoGglk" target="_blank" rel="noopener">Watch Episode 2 on YouTube</a> · <a href="https://rutube.ru/plst/1991550" target="_blank" rel="noopener">Rutube (Playlist)</a></div>
+              </div>
             </div>
           </div>
 
@@ -2136,8 +2163,11 @@ docker compose up -d</pre>
           docs_title: "Documentation & Support",
           vid_head: "Video Walkthroughs",
           vid_ep1_title: "Episode 1 — Live STEP 7 v5.x Online & SFB 58 PID Auto-Tuning (3:43, EN/DE/RU subtitles)",
-          vid_body: "Live walkthrough showing compiled STEP 7 v5.x blocks online on Linux (~3.2 MiB native C/C++ package), VectorWorX32 Web SCADA over HTTPS :443, 7-step SFB 58 PID self-tuning, and Community Edition download options (.deb, .ova, Docker). Episode 2 (bench from scratch and first project) is coming next.",
-          vid_foot_html: "<a href=\"https://youtu.be/KYnZ9yF04qw\" target=\"_blank\" rel=\"noopener\">Watch Episode 1 on YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (Playlist)</a> · <a href=\"https://www.youtube.com/@PLCLogic_Official\" target=\"_blank\" rel=\"noopener\">@PLCLogic_Official</a> · <a href=\"https://github.com/Greeds74/plclogic-community/discussions\">GitHub Discussions</a>",
+          vid_body: "Live walkthrough showing compiled STEP 7 v5.x blocks online on Linux (~3.2 MiB native C/C++ package), VectorWorX32 Web SCADA over HTTPS :443, 7-step SFB 58 PID self-tuning, and Community Edition download options (.deb, .ova, Docker).",
+          vid_foot_html: "<a href=\"https://youtu.be/KYnZ9yF04qw\" target=\"_blank\" rel=\"noopener\">Watch Episode 1 on YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (Playlist)</a>",
+          vid_ep2_title: "Episode 2 — 5-Min Linux Quick Start with VirtualBox OVA (4:55, EN/DE/RU)",
+          vid_ep2_body: "Deploy PLCLogic LC-RTX and VectorWorX32 from the 282 MB VirtualBox OVA image in under 5 minutes without installing Linux or using the CLI: Bridged network setup, DHCP auto-boot, HTTPS login, admin password/PIN change, and adding local LC-RTX in VectorDriver.",
+          vid_ep2_foot_html: "<a href=\"https://youtu.be/PASnDmoGglk\" target=\"_blank\" rel=\"noopener\">Watch Episode 2 on YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (Playlist)</a>",
           res_head: "Project Documents & Channels",
           lk_man_t: "Engineer's Manual v2.3 (RU / EN · A4 Print)",
           lk_man_d: "Complete 11-section reference: architecture, STEP 7, SFB 300/301/302, OPC UA, diagnostics",
@@ -2354,8 +2384,11 @@ docker compose up -d</pre>
           docs_title: "Документация и поддержка",
           vid_head: "Видеообзоры",
           vid_ep1_title: "Серия 1 — Живой STEP 7 v5.x онлайн и автонастройка ПИД SFB 58 (3:43, субтитры RU/EN/DE)",
-          vid_body: "Живой разбор работы скомпилированных блоков STEP 7 v5.x на Linux (нативный пакет C/C++ ~3,2 МиБ), веб-SCADA VectorWorX32 по HTTPS :443, 7 шагов автонастройки ПИД SFB 58 и способы запуска Community Edition (.deb, ВМ .ova, Docker). Серия 2 (стенд с нуля и первый проект) готовится к выходу.",
-          vid_foot_html: "<a href=\"https://youtu.be/KYnZ9yF04qw\" target=\"_blank\" rel=\"noopener\">Смотреть серию 1 на YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (плейлист)</a> · <a href=\"https://www.youtube.com/@PLCLogic_Official\" target=\"_blank\" rel=\"noopener\">@PLCLogic_Official</a> · <a href=\"https://github.com/Greeds74/plclogic-community/discussions\">GitHub Discussions</a>",
+          vid_body: "Живой разбор работы скомпилированных блоков STEP 7 v5.x на Linux (нативный пакет C/C++ ~3,2 МиБ), веб-SCADA VectorWorX32 по HTTPS :443, 7 шагов автонастройки ПИД SFB 58 и способы запуска Community Edition (.deb, ВМ .ova, Docker).",
+          vid_foot_html: "<a href=\"https://youtu.be/KYnZ9yF04qw\" target=\"_blank\" rel=\"noopener\">Смотреть серию 1 на YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (плейлист)</a>",
+          vid_ep2_title: "Серия 2 — Быстрый старт на Linux за 5 минут с VirtualBox OVA (4:55, RU/EN/DE)",
+          vid_ep2_body: "Развёртывание PLCLogic LC-RTX и VectorWorX32 из готового образа VirtualBox OVA (282 МБ) меньше чем за 5 минут без установки Linux и консоли: настройка сети (Bridged), автозапуск по DHCP, вход по HTTPS, смена пароля/ПИН и подключение локального LC-RTX в VectorDriver.",
+          vid_ep2_foot_html: "<a href=\"https://youtu.be/PASnDmoGglk\" target=\"_blank\" rel=\"noopener\">Смотреть серию 2 на YouTube</a> · <a href=\"https://rutube.ru/plst/1991550\" target=\"_blank\" rel=\"noopener\">Rutube (плейлист)</a>",
           res_head: "Документы и каналы проекта",
           lk_man_t: "Руководство инженера v2.3 (RU / EN · Печать A4)",
           lk_man_d: "Полный справочник из 11 разделов: архитектура, STEP 7, SFB 300/301/302, OPC UA, диагностика",
