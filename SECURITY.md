@@ -14,9 +14,9 @@
 
 Please report suspected vulnerabilities privately through GitHub Security Advisories in this repository (or open an issue without exploit details requesting a private contact channel). Do not disclose unpatched vulnerabilities publicly.
 
-## Release Security Audit Summary (`v2.3.4`, Linux `amd64` / `arm64`)
+## Release Security Audit Summary (`v2.3.5`, Linux `amd64` / `arm64`)
 
-Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged `libopen62541.so.1.5.11` and hardening flags through `v2.3.4`), Community Docker image (`Debian 12.15`), and live runtime including **Astra Linux SE 1.8.3 ("Smolensk", `MODE=2`, MIC + MAC)** before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
+Baseline audit verified across `v2.3.1` `amd64` and `arm64` packages (unchanged `libopen62541.so.1.5.11` and hardening flags through `v2.3.5`), Community Docker image (`Debian 12.15`), and live runtime including **Astra Linux SE 1.8.3 ("Smolensk", `MODE=2`, MIC + MAC)** before release publication (`6/6` ELF hardening checks PASS: `PIE`, `Full RELRO`, `NX`, Stack Canary, `FORTIFY_SOURCE=2`, no `RPATH`/`RUNPATH`).
 
 ### Binary Hardening
 

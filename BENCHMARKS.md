@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.4)
+# Performance Benchmarks (v2.3.5)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.4`, with baseline measurements from `v2.3.1`–`v2.3.3` testbeds) over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.5`, with baseline measurements from `v2.3.1`–`v2.3.4` testbeds) over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -11,6 +11,7 @@ Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.4`, with ba
   - `PLC #1`: 31 data blocks (`DB`), `33.5 KB` total memory.
   - `PLC #2`: 12 data blocks (`DB`), `2.9 KB` total memory.
 - **Edition parity:** Community Edition runs the exact same core runtime engine as the unrestricted embedded edition. Only the external I/O evaluation quota differs (`64 bytes`).
+- **PLC scan scheduler:** Fixed minimum scan tick **`1 ms` (`1 kHz`)** (`OB1` typical execution `< 5 µs` on x86_64 and `~6–12 µs` under load on ARM64; cyclic interrupts `OB30–OB38` / `OB61` / `OB62` from `1 ms`).
 
 ## Test 1 — Baseline Real-World Polling (`8 000` Non-Overlapping `REAL` Tags)
 
@@ -105,6 +106,16 @@ Verified during `v2.3.4` acceptance (`PLG-RTX-E100-0AA0` on ARM64 RK3588, `PLG-R
 | Active S7 tag reactor (`~8k` tags) | `7 996` tags, `0` timeouts | Clean `TSAP 0x0202` OP client polling with native `PLG-RTX-...` reporting |
 | Astra Linux SE 1.8.3 (`MODE=2`, MIC + MAC) | `0` PARSEC denials | `nginx 1.26.3` `nginx -t rc=0` (`0` warnings), `CAP_SYS_TIME=0`, `4/4` packages verified |
 | Mandatory password-change modal lock | `0` background calls | Held `11.52 s` on password-change modal: `0` `HTTP 403`, unlocked in place without reload |
+
+## Test 8 — `v2.3.5` Regression & UI Acceptance
+
+Verified during `v2.3.5` acceptance (ARM64 RK3588, x86_64, `1280×800` and `1920×1080` live browser checks):
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| Loaded RT cycle & jitter (ARM64 RK3588) | `OB1 = 11.96 µs`, `Jitter(1s) = 10.33 µs` | Fixed `1 ms` (`1 kHz`) minimum scan tick, `0` restarts |
+| Live WebSocket operator telemetry | `68.5 FPS` | `0` `console.error`, `0` `pageerror`, `0` `HTTP >= 400` |
+| Analog `Gauge` (`Instruments` library) & `Network Scanner` | `PASS` (`1280×800` & `1920×1080`) | No column truncation, clean EN/RU localization, `Good`/`Bad`/`Stale` quality states verified |
 
 ## Terminology Explained
 
