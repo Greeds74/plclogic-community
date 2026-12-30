@@ -2,7 +2,7 @@
 
 Programmed and configured directly from STEP 7 v5.x (`.MC7`) with built-in browser-based Zero-Script Web SCADA on Linux — one indivisible package for two core plant tasks.
 
-[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Ep. 1](https://youtu.be/KYnZ9yF04qw) · [Ep. 2](https://youtu.be/PASnDmoGglk) · [Rutube](https://rutube.ru/plst/1991550) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
+[Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Ep. 1](https://youtu.be/KYnZ9yF04qw) · [Ep. 2](https://youtu.be/PASnDmoGglk) · [Ep. 3](https://youtu.be/TS_P_2Bhelw) · [Rutube](https://rutube.ru/plst/1991550) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
 This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.6`. Runtime source code is not published here.
 
@@ -11,7 +11,7 @@ This repository hosts binary releases, checksums, and setup guides for Community
   <br>
   <sub>Two PID loops (<code>SFB 58</code>) with 100 ms trending in VectorWorX32 over local <code>SoftBus</code>.</sub>
   <br>
-  <sub>Watch on YouTube: <a href="https://youtu.be/KYnZ9yF04qw">Episode 1 — STEP 7 Online &amp; SFB 58 PID (3:43)</a> · <a href="https://youtu.be/PASnDmoGglk">Episode 2 — 5-Min VirtualBox OVA Quick Start (4:55)</a> · <a href="https://rutube.ru/plst/1991550">Rutube</a> (EN/DE/RU subtitles).</sub>
+  <sub>Watch on YouTube: <a href="https://youtu.be/KYnZ9yF04qw">Episode 1 — STEP 7 Online &amp; SFB 58 PID (3:43)</a> · <a href="https://youtu.be/PASnDmoGglk">Episode 2 — 5-Min VirtualBox OVA Quick Start (4:55)</a> · <a href="https://youtu.be/TS_P_2Bhelw">Episode 3 — STEP 7 Online &amp; Live PID Without STOP (5:28)</a> · <a href="https://rutube.ru/plst/1991550">Rutube</a> (EN/DE/RU subtitles).</sub>
 </p>
 
 <table>
@@ -93,7 +93,7 @@ Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.m
 - [Engineer's Manual (11 sections, RU/EN, A4 print)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.md`](BENCHMARKS.md) · [`SECURITY.md`](SECURITY.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
-- [YouTube (@PLCLogic_Official)](https://www.youtube.com/@PLCLogic_Official) · [Episode 1 Walkthrough (3:43)](https://youtu.be/KYnZ9yF04qw) · [Episode 2: 5-Min OVA Quick Start (4:55)](https://youtu.be/PASnDmoGglk) · [Rutube (Playlist)](https://rutube.ru/plst/1991550)
+- [YouTube (@PLCLogic_Official)](https://www.youtube.com/@PLCLogic_Official) · [Episode 1 Walkthrough (3:43)](https://youtu.be/KYnZ9yF04qw) · [Episode 2: 5-Min OVA Quick Start (4:55)](https://youtu.be/PASnDmoGglk) · [Episode 3: STEP 7 Online & Live PID Without STOP (5:28)](https://youtu.be/TS_P_2Bhelw) · [Rutube (Playlist)](https://rutube.ru/plst/1991550)
 - [`EULA.md`](EULA.md) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 
 SIMATIC, STEP 7, WinLC RTX, S7-300/400, and PROFINET are registered trademarks of their respective owners. This project is an independent implementation and is not affiliated with Siemens AG.
