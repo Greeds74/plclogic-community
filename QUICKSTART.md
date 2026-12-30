@@ -12,7 +12,7 @@ Community Edition `v2.3.6` runs on Linux (`amd64` / `arm64`) with no dongle or l
 | --- | --- | --- | --- |
 | `plclogic-community_2.3.6_amd64.deb` | `3 391 040 B` (`3.23 MiB`) | `xz` · Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Astra Linux SE 1.8 | `ff5cb9a4b1ab740ee69d3426ef80582c7d871701c16db02eb7b3b59e85ede565` |
 | `plclogic-community_2.3.6_arm64.deb` | `3 498 406 B` (`3.34 MiB`) | `zstd` (`dpkg >= 1.21.18`) · Debian 12+, Ubuntu 22.04+, Armbian Bookworm+ | `52df4536e68f096bf1fe916f94faae926a282cc2500f28ec77a658d6d1d9e128` |
-| `PLCLogic_Community_v2.3.6_x86_64.ova` | `~264 MB` (`~252 MiB`) | VirtualBox `x86_64` (`2 vCPU / 2 GB RAM`) | `Published separately on GitHub Releases` |
+| `PLCLogic_Community_v2.3.6_x86_64.ova` | `264 734 720 B` (`252.47 MiB`) | VirtualBox `x86_64` (`2 vCPU / 2 GB RAM`) | `517873c3c8af111638d162a4788555e3f59f2e4c70b680841b7b1177729ca115` |
 | `plclogic-lcrtx-community-docker-2.3.6.tar.gz` | `62 322 417 B` (`59.44 MiB`) | Docker OCI (`linux/amd64`) | `990eb6dd4087511333239dba87937ba172ca95fa3faa94d71c7f4dfddf60e34b` |
 | `PLCLogic_LCRTX_Lib.zip` | `119 727 B` (`0.11 MiB`) | STEP 7 v5.x System Library (`SFB 300/301/302`, PID) | `ed24291741e6cb09951fb2396bd8046b7001029f3b99ab111b1393a6f5f3a2b8` |
 
