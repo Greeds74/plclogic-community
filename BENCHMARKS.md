@@ -1,8 +1,8 @@
-# Performance Benchmarks (v2.3.5)
+# Performance Benchmarks (v2.3.6)
 
 [Русский](BENCHMARKS.ru.md) · [Overview](README.md) · [Security](SECURITY.md)
 
-Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.5`, with baseline measurements from `v2.3.1`–`v2.3.4` testbeds) over a dedicated industrial Ethernet segment.
+Measured performance of the `LC-RTX` / `VectorWorX32` runtime (`v2.3.6`, with baseline measurements from `v2.3.1`–`v2.3.5` testbeds) over a dedicated industrial Ethernet segment.
 
 ## Testbed and Scope
 
@@ -116,6 +116,16 @@ Verified during `v2.3.5` acceptance (ARM64 RK3588, x86_64, `1280×800` and `1920
 | Loaded RT cycle & jitter (ARM64 RK3588) | `OB1 = 11.96 µs`, `Jitter(1s) = 10.33 µs` | Fixed `1 ms` (`1 kHz`) minimum scan tick, `0` restarts |
 | Live WebSocket operator telemetry | `68.5 FPS` | `0` `console.error`, `0` `pageerror`, `0` `HTTP >= 400` |
 | Analog `Gauge` (`Instruments` library) & `Network Scanner` | `PASS` (`1280×800` & `1920×1080`) | No column truncation, clean EN/RU localization, `Good`/`Bad`/`Stale` quality states verified |
+
+## Test 9 — `v2.3.6` Element Library & UI Acceptance
+
+Verified during `v2.3.6` acceptance (ARM64 RK3588, x86_64, `1280×800` and `1920×1080` live browser checks):
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| Loaded RT cycle (ARM64 RK3588) | `OB1 = 0.58 µs` | Fixed `1 ms` (`1 kHz`) minimum scan tick, `0` restarts |
+| Live WebSocket operator telemetry | `31.0–32.3 FPS` (`RTT 2–6 ms`) | `0` `console.error`, `0` `pageerror`, `0` `HTTP >= 400` |
+| 77-item library (`SLD`, `Tile`, `SMART`, `KIT`) | `PASS` (`1280×800` & `1920×1080`) | Multi-channel inspector, upright rotated labels, `—` / `UNINIT` states verified |
 
 ## Terminology Explained
 

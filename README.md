@@ -4,7 +4,7 @@ Programmed and configured directly from STEP 7 v5.x (`.MC7`) with built-in brows
 
 [Русский](README.ru.md) · [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Ep. 1](https://youtu.be/KYnZ9yF04qw) · [Ep. 2](https://youtu.be/PASnDmoGglk) · [Rutube](https://rutube.ru/plst/1991550) · [Manual (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [Quick Start](QUICKSTART.md) · [Overview](LC_RTX_OVERVIEW.md) · [Benchmarks](BENCHMARKS.md) · [Security](SECURITY.md)
 
-This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.5`. Runtime source code is not published here.
+This repository hosts binary releases, checksums, and setup guides for Community Edition `v2.3.6`. Runtime source code is not published here.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID trend" width="100%">
@@ -32,10 +32,10 @@ This repository hosts binary releases, checksums, and setup guides for Community
 ## What's included
 
 - **SoftPLC (`LC-RTX`)** — runs compiled STEP 7 v5.x (`.MC7`) blocks (`OB`, `FB`, `FC`, `DB`) on a fixed `1 ms` (`1 kHz`) minimum scan tick (typical `OB1` execution `< 5 µs`, cyclic interrupts `OB30–OB38` from `1 ms`), with online monitoring, VAT tables, and built-in `SFB 58` (PID / PWM) and `SFB 206`.
-- **Zero-Script Web SCADA (`VectorWorX32`)** — declarative browser-based HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, ISA-101 and analog `Gauge` (`Instruments`) symbol library, user roles, Runtime/Kiosk mode, and 7 UI languages. All control logic, math, and interlocks execute in `LC-RTX` (debugged online in STEP 7) — no VBS/JS screen scripts.
+- **Zero-Script Web SCADA (`VectorWorX32`)** — declarative browser-based HMI editor and operator runtime over `HTTPS :443` with 100 ms historical trends, alarm journal, 77-component element library (native single-line switchgear symbols, multi-channel measurement tiles, `Gauge` instruments, pre-wired `SMART` blocks with `DB`-prefix rebinding, and editable `KIT` assemblies), user roles, Runtime/Kiosk mode, and 7 UI languages. All control logic, math, and interlocks execute in `LC-RTX` (debugged online in STEP 7) — no VBS/JS screen scripts.
 - **Field & telemetry protocols** — `S7comm (:102)`, `PROFINET RT` (L2 in `.deb` and bridged `.ova`), `Modbus TCP (:502)`, `IEC 60870-5-104 (:2404)` server and client with 1 ms SOE and time sync, plus a live DB inspector reading `.MC7` block structures.
 - **OPC UA Server (`opc.tcp://:4840`)** — encrypted access (`SignAndEncrypt`), X.509 certificate management in the Web UI, role-based access control, PLC data exchange via `SFB 302`, and read-only historical access (HDA) over local archives.
-- **Ready-to-run examples** — built-in PID demo project (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects in the web UI, offline bilingual Engineer's Manual, and the STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.5/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
+- **Ready-to-run examples** — built-in PID demo project (`Demo_TCONT_CP_PID.migpkg`), sample STEP 7 `LAD` / `CFC` projects in the web UI, offline bilingual Engineer's Manual, and the STEP 7 v5.x system library [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.6/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
 - **Native identity** — reports `PLG-RTX-C064-0AA0` (`PLCLogic LC-RTX Community`) to SCADA and network scanners while keeping full STEP 7 engineering (`PG`) compatibility.
 - **Platform** — runs on Linux (`amd64` and `arm64`, including verified operation on Astra Linux SE 1.8 "Smolensk" in maximum security mode, MIC + MAC); studio and operator screens work in any modern browser on Windows, Linux, or macOS.
 
@@ -47,7 +47,7 @@ This repository hosts binary releases, checksums, and setup guides for Community
 
 ## System requirements & hardware sizing
 
-**Software footprint:** single native C/C++ binary (`~3.5 MB` `.deb`: **3.22 MiB** `amd64` / **3.33 MiB** `arm64`, about **13 MiB** installed). Zero Electron, JVM, Node.js, .NET, Python runtime, or external SQL server required.
+**Software footprint:** single native C/C++ binary (`~3.5 MB` `.deb`: **3.23 MiB** `amd64` / **3.34 MiB** `arm64`, about **13 MiB** installed). Zero Electron, JVM, Node.js, .NET, Python runtime, or external SQL server required.
 
 **Supported OS (Linux only, `OpenSSL >= 3.0`, `systemd`):** **Debian 12+**, **Astra Linux SE 1.8 ("Smolensk", maximum security mode, MIC + MAC)**, **Ubuntu 22.04 LTS+**, **Linux Mint 21+**, **Armbian Bookworm+**, **Raspberry Pi OS Bookworm+ (64-bit)**. Not supported: Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). `arm64` `.deb` uses `zstd` (`dpkg >= 1.21.18`).
 
@@ -64,32 +64,32 @@ This repository hosts binary releases, checksums, and setup guides for Community
 >
 > **Storage media (`microSD` vs `SSD / NVMe / industrial eMMC`):** Consumer `microSD` cards wear out quickly under continuous `100 ms` / `1 s` trend historian logging (e.g., `100` tags @ `100 ms` writes `~2.07 GB/day`). Use **NVMe / SATA SSD** or **industrial eMMC** for `/var/lib/scada`.
 
-## Install (v2.3.5)
+## Install (v2.3.6)
 
 Download binaries from [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) and verify hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-**Linux `.deb` (`amd64` 3.22 MiB / `arm64` 3.33 MiB)**
+**Linux `.deb` (`amd64` 3.23 MiB / `arm64` 3.34 MiB)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.5_amd64.deb
-# or ./plclogic-community_2.3.5_arm64.deb on ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.3.6_amd64.deb
+# or ./plclogic-community_2.3.6_arm64.deb on ARM64
 ```
 
 Open `https://<host-ip>/`, sign in with the first-boot password (or read it with `sudo cat /var/lib/scada/.initial_admin_password` on hardened Linux installs), and set your admin password.
 
 **VirtualBox (`.ova`, 252 MiB)**
 
-Import `PLCLogic_Community_v2.3.5_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
+Import `PLCLogic_Community_v2.3.6_x86_64.ova`, set adapter 1 to *Bridged*, start the VM, and open `https://<vm-ip>/`.
 
 **Docker (59 MiB)**
 
-Load `plclogic-lcrtx-community-docker-2.3.5.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
+Load `plclogic-lcrtx-community-docker-2.3.6.tar.gz` and start with [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). Container mode supports L3 networking only — use `.deb` or bridged `.ova` if you need L2 `PROFINET RT`.
 
 Detailed walkthrough and STEP 7 connection steps: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Links & license
 
-- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.5/PLCLogic_LCRTX_Lib.zip)
+- [Releases & downloads](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.6/PLCLogic_LCRTX_Lib.zip)
 - [Engineer's Manual (11 sections, RU/EN, A4 print)](https://greeds74.github.io/plclogic-community/manual/?lang=en) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.md`](BENCHMARKS.md) · [`SECURITY.md`](SECURITY.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)

@@ -4,7 +4,7 @@
 
 [English](README.md) · [Релизы](https://github.com/Greeds74/plclogic-community/releases/latest) · [YouTube: Серия 1](https://youtu.be/KYnZ9yF04qw) · [Серия 2](https://youtu.be/PASnDmoGglk) · [Rutube](https://rutube.ru/plst/1991550) · [Руководство (RU/EN)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [Быстрый старт](QUICKSTART.md) · [Обзор архитектуры](LC_RTX_OVERVIEW.md#русская-версия) · [Тесты](BENCHMARKS.ru.md) · [Безопасность](SECURITY.ru.md)
 
-В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.5`. Исходный код рантайма здесь не публикуется.
+В этом репозитории публикуются бинарные выпуски, контрольные суммы и инструкции для Community Edition `v2.3.6`. Исходный код рантайма здесь не публикуется.
 
 <p align="center">
   <img src="docs/assets/demo-pid-live.gif" alt="VectorWorX32 Runtime PID" width="100%">
@@ -32,10 +32,10 @@
 ## Что внутри
 
 - **SoftPLC (`LC-RTX`)** — выполняет скомпилированные блоки STEP 7 v5.x (`.MC7`): `OB`, `FB`, `FC`, `DB` на фиксированном минимальном цикле скана `1 мс` (`1 кГц`; чистое выполнение `OB1 < 5 мкс`, циклические прерывания `OB30–OB38` от `1 мс`), с онлайн-мониторингом, таблицами VAT и встроенными `SFB 58` (PID / PWM) и `SFB 206`.
-- **Zero-Script Web SCADA (`VectorWorX32`)** — декларативный редактор мнемосхем и операторский режим в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, библиотека символов ISA-101 и стрелочный индикатор `Gauge` (`Instruments`), роли пользователей, режим Runtime/Kiosk и 7 языков интерфейса. Вся логика, расчёты и блокировки выполняются в `LC-RTX` (с онлайн-отладкой в STEP 7) — без VBS/JS-скриптов на экранах.
+- **Zero-Script Web SCADA (`VectorWorX32`)** — декларативный редактор мнемосхем и операторский режим в браузере по `HTTPS :443`: тренды с шагом 100 мс, журнал тревог, библиотека из 77 элементов (нативные электросхемы SLD, многоканальные плитки измерений, стрелочный индикатор `Gauge`, готовые блоки `SMART` с перепривязкой префикса `DB` и разборные сборки `KIT`), роли пользователей, режим Runtime/Kiosk и 7 языков интерфейса. Вся логика, расчёты и блокировки выполняются в `LC-RTX` (с онлайн-отладкой в STEP 7) — без VBS/JS-скриптов на экранах.
 - **Промышленные протоколы** — `S7comm (:102)`, `PROFINET RT` (L2 в `.deb` и в `.ova` с сетевым мостом), `Modbus TCP (:502)`, `МЭК 60870-5-104 (:2404)` (сервер и клиент, SOE 1 мс, синхронизация времени) и инспектор DB с чтением структур из `.MC7`.
 - **OPC UA Server (`opc.tcp://:4840`)** — шифрование (`SignAndEncrypt`), управление сертификатами X.509 в веб-интерфейсе, разграничение доступа, обмен с ПЛК через `SFB 302` и чтение архивов (HDA).
-- **Примеры и документация** — встроенный демопроект ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`), встроенное руководство инженера (RU/EN) и библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.5/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
+- **Примеры и документация** — встроенный демопроект ПИД-стенда (`Demo_TCONT_CP_PID.migpkg`), учебные проекты STEP 7 (`LAD` / `CFC`), встроенное руководство инженера (RU/EN) и библиотека STEP 7 v5.x [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.6/PLCLogic_LCRTX_Lib.zip) (`File → Retrieve...`).
 - **Собственный заказной номер** — отдаёт `PLG-RTX-C064-0AA0` (`PLCLogic LC-RTX Community`) для SCADA и сканеров сети при сохранении полной совместимости инженерных подключений (`PG`) из STEP 7.
 - **Платформа** — серверная часть работает на Linux (`amd64` и `arm64`, включая подтверждённую работу на Astra Linux SE 1.8 «Смоленск» в максимальном уровне защищённости, МКЦ + МРД), а студия и экраны оператора открываются в любом современном браузере на Windows, Linux или macOS.
 
@@ -47,7 +47,7 @@
 
 ## Системные требования и расчёт железа
 
-**Объём системы:** единый нативный C/C++ бинарник (`~3,5 МБ` `.deb`: **3,22 МиБ** `amd64` / **3,33 МиБ** `arm64`, около **13 МиБ** на диске после установки). Без Electron, JVM, Node.js, .NET, Python и внешней СУБД.
+**Объём системы:** единый нативный C/C++ бинарник (`~3,5 МБ` `.deb`: **3,23 МиБ** `amd64` / **3,34 МиБ** `arm64`, около **13 МиБ** на диске после установки). Без Electron, JVM, Node.js, .NET, Python и внешней СУБД.
 
 **Поддерживаемые ОС (только Linux, `OpenSSL >= 3.0`, `systemd`):** **Debian 12+**, **Astra Linux SE 1.8 («Смоленск», максимальный уровень защищённости, МКЦ + МРД)**, **Ubuntu 22.04 LTS+**, **Linux Mint 21+**, **Armbian Bookworm+**, **Raspberry Pi OS Bookworm+ (64-bit)**. Не поддерживаются: Debian 11, Ubuntu 20.04, Linux Mint 20.x (`OpenSSL 1.1.1`). Пакет `arm64` `.deb` упакован с `zstd` (`dpkg >= 1.21.18`).
 
@@ -64,32 +64,32 @@
 >
 > **Накопитель (`microSD` против `SSD / NVMe / industrial eMMC`):** дешёвые бытовые карты `microSD` быстро выходят из строя при постоянной записи трендов `100 мс` / `1 с` (`100` тегов @ `100 мс` пишут `~2,07 ГБ/сут`). Для `/var/lib/scada` используйте **NVMe / SATA SSD** или **промышленную eMMC**.
 
-## Установка (v2.3.5)
+## Установка (v2.3.6)
 
 Скачайте нужный файл со страницы [Releases](https://github.com/Greeds74/plclogic-community/releases/latest) и сверьте хеш по [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-**Linux `.deb` (`amd64` 3,22 МиБ / `arm64` 3,33 МиБ)**
+**Linux `.deb` (`amd64` 3,23 МиБ / `arm64` 3,34 МиБ)**
 
 ```bash
-sudo apt update && sudo apt install ./plclogic-community_2.3.5_amd64.deb
-# или ./plclogic-community_2.3.5_arm64.deb для ARM64
+sudo apt update && sudo apt install ./plclogic-community_2.3.6_amd64.deb
+# или ./plclogic-community_2.3.6_arm64.deb для ARM64
 ```
 
 Откройте `https://<host-ip>/`, войдите с паролем первого запуска (на защищённых сборках Linux его можно прочитать командой `sudo cat /var/lib/scada/.initial_admin_password`) и задайте постоянный пароль администратора.
 
 **VirtualBox (`.ova`, 252 МиБ)**
 
-Импортируйте `PLCLogic_Community_v2.3.5_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
+Импортируйте `PLCLogic_Community_v2.3.6_x86_64.ova`, переключите сетевой адаптер 1 в режим *Сетевой мост (Bridged)*, запустите ВМ и откройте `https://<vm-ip>/`.
 
 **Docker (59 МиБ)**
 
-Загрузите `plclogic-lcrtx-community-docker-2.3.5.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
+Загрузите `plclogic-lcrtx-community-docker-2.3.6.tar.gz` и запустите через [`docker-compose.yml`](docker-compose.yml) (`docker compose up -d`). В контейнере работает только L3-сеть — для L2 `PROFINET RT` используйте `.deb` или `.ova` в режиме моста.
 
 Подробная инструкция и подключение STEP 7: [`QUICKSTART.md`](QUICKSTART.md).
 
 ## Ссылки и лицензия
 
-- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.5/PLCLogic_LCRTX_Lib.zip)
+- [Релизы и загрузки](https://github.com/Greeds74/plclogic-community/releases) · [`SHA256SUMS.txt`](SHA256SUMS.txt) · [`PLCLogic_LCRTX_Lib.zip`](https://github.com/Greeds74/plclogic-community/releases/download/v2.3.6/PLCLogic_LCRTX_Lib.zip)
 - [Руководство инженера (11 разделов, RU/EN, печать A4)](https://greeds74.github.io/plclogic-community/manual/?lang=ru) · [`QUICKSTART.md`](QUICKSTART.md)
 - [`BENCHMARKS.ru.md`](BENCHMARKS.ru.md) · [`SECURITY.ru.md`](SECURITY.ru.md)
 - [Issues](https://github.com/Greeds74/plclogic-community/issues) · [Discussions](https://github.com/Greeds74/plclogic-community/discussions)
